@@ -37,4 +37,6 @@ Thumbs.db
 .ipynb_checkpoints/
 
 # Documents
-/docs
+/docs/*
+!/docs/daily/
+!/src/componergy/daily/config.py
