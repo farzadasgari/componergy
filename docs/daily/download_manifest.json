@@ -1,0 +1,52 @@
+[
+  {
+    "name": "CenPop2020_Mean_BG06.txt",
+    "url": "https://www2.census.gov/geo/docs/reference/cenpop2020/blkgrp/CenPop2020_Mean_BG06.txt",
+    "destination": "data/daily/raw/census/CenPop2020_Mean_BG06.txt",
+    "bytes": 1121417,
+    "sha256": "dec7901b491fb43e84de015336e8a517301f81130bead29f90de4a1baefc34fc",
+    "downloaded_at": "2026-11-29T11:24:02+00:00",
+    "etag": null,
+    "last_modified": "Tue, 16 Nov 2021 14:38:32 GMT"
+  },
+  {
+    "name": "huc4_1802_1804_raw.geojson",
+    "url": "https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/2/query?where=huc4+IN+%28%271802%27%2C%271803%27%2C%271804%27%29&outFields=huc4%2Cname%2Careaacres%2Cstates&returnGeometry=true&outSR=4326&geometryPrecision=5&f=geojson",
+    "destination": "data/daily/raw/wbd/huc4_1802_1804_raw.geojson",
+    "bytes": 2368966,
+    "sha256": "7795841221722a4c0b0a5afb76a9e1dbf59bf8eb99e31914fc3988f936a7c854",
+    "downloaded_at": "2026-11-29T11:24:08+00:00",
+    "etag": "W/\"1790612508\"",
+    "last_modified": null
+  },
+  {
+    "name": "wsihist.html",
+    "url": "https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST",
+    "destination": "data/daily/raw/dwr/wsihist.html",
+    "bytes": 95805,
+    "sha256": "25d538a497b24485e9bb9bfc044b1bf5b760ef3906aa43df33e395d6addd1019",
+    "downloaded_at": "2026-11-29T11:24:23+00:00",
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "name": "eia8602025.zip",
+    "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+    "destination": "data/daily/raw/eia860/eia8602025.zip",
+    "bytes": 23622347,
+    "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+    "downloaded_at": "2026-11-29T11:24:53+00:00",
+    "etag": "\"0337a424041dd1:0\"",
+    "last_modified": "Thu, 10 Sep 2026 16:20:14 GMT"
+  },
+  {
+    "name": "RNGWHHDd.xls",
+    "url": "https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+    "destination": "data/daily/raw/eia_gas/RNGWHHDd.xls",
+    "bytes": 296448,
+    "sha256": "07e6d824468acb67ddae87ad2d8eba3789b1d5b5d9e4d15e92eec2641e4e15ce",
+    "downloaded_at": "2026-11-29T11:25:16+00:00",
+    "etag": "\"80cbde1fe67cdd1:0\"",
+    "last_modified": "Wed, 25 Nov 2026 14:06:11 GMT"
+  }
+]
