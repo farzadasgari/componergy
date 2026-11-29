@@ -25,6 +25,8 @@ dependencies = [
     "regionmask",
     "shapely",
     "openpyxl",
+    "holidays",
+    "xlrd",
 ]
 
 [project.optional-dependencies]
