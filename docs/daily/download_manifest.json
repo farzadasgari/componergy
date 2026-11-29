@@ -48,5 +48,105 @@
     "downloaded_at": "2026-11-29T11:25:16+00:00",
     "etag": "\"80cbde1fe67cdd1:0\"",
     "last_modified": "Wed, 25 Nov 2026 14:06:11 GMT"
+  },
+  {
+    "name": "ncdd-202606-version.txt",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202606-version.txt",
+    "destination": "data/daily/raw/climate_new/ncdd-202606-version.txt",
+    "bytes": 224,
+    "sha256": "cb1bbae1ac987851a1624263313ffbdb8773ded3b47d0f9a2d5783603fef9711",
+    "downloaded_at": "2026-11-29T12:00:29+00:00",
+    "etag": "\"e0-65ace0d5856c0\"",
+    "last_modified": "Sun, 06 Sep 2026 10:34:53 GMT"
+  },
+  {
+    "name": "ncdd-202607-version.txt",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202607-version.txt",
+    "destination": "data/daily/raw/climate_new/ncdd-202607-version.txt",
+    "bytes": 224,
+    "sha256": "2a79535ed80b7a6f1bfde444d850f11171c4242b945181b2b0e99a32247287b1",
+    "downloaded_at": "2026-11-29T12:00:30+00:00",
+    "etag": "\"e0-65d29a3356b81\"",
+    "last_modified": "Tue, 06 Oct 2026 10:41:13 GMT"
+  },
+  {
+    "name": "ncdd-202608-version.txt",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202608-version.txt",
+    "destination": "data/daily/raw/climate_new/ncdd-202608-version.txt",
+    "bytes": 224,
+    "sha256": "c311ffae84120c60f3b7595930b25ae3428dec52c5468a0afd905025c7bd4b43",
+    "downloaded_at": "2026-11-29T12:00:31+00:00",
+    "etag": "\"e0-65f85c919eb65\"",
+    "last_modified": "Thu, 05 Nov 2026 11:27:49 GMT"
+  },
+  {
+    "name": "ncdd-202609-version.txt",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202609-version.txt",
+    "destination": "data/daily/raw/climate_new/ncdd-202609-version.txt",
+    "bytes": 224,
+    "sha256": "84c38d74123dd4eb7b37c1a4450abe845d5faf8cc955c65021f2da561316c8ee",
+    "downloaded_at": "2026-11-29T12:00:32+00:00",
+    "etag": "\"e0-65f85dd9546f4\"",
+    "last_modified": "Thu, 05 Nov 2026 11:33:33 GMT"
+  },
+  {
+    "name": "ncdd-202609-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202609-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_new/ncdd-202609-grd-scaled.nc",
+    "bytes": 56968337,
+    "sha256": "4d6aa71e3789c19eda000ba75142f0de5018d91f20d25347407fb5cc2809b317",
+    "downloaded_at": "2026-11-29T12:05:20+00:00",
+    "etag": "\"3654491-65f85dd927064\"",
+    "last_modified": "Thu, 05 Nov 2026 11:33:32 GMT"
+  },
+  {
+    "name": "ncdd-202307-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2023/ncdd-202307-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_current/ncdd-202307-grd-scaled.nc",
+    "bytes": 56802006,
+    "sha256": "48985f6e9828bf9cdbbb400c040cd8a1a433b801bc6310a0a3eff1b55495eb8b",
+    "downloaded_at": "2026-11-29T12:18:47+00:00",
+    "etag": "\"362bad6-651a462d6e1c0\"",
+    "last_modified": "Tue, 12 May 2026 20:05:35 GMT"
+  },
+  {
+    "name": "ncdd-202605-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202605-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_current/ncdd-202605-grd-scaled.nc",
+    "bytes": 59224710,
+    "sha256": "f39fda5a9aa5a15e0cf1ccb8c62b6b64789af3c50d78308bf670b734a798589c",
+    "downloaded_at": "2026-11-29T12:22:56+00:00",
+    "etag": "\"387b286-6585e68726d8c\"",
+    "last_modified": "Thu, 06 Aug 2026 10:32:42 GMT"
+  },
+  {
+    "name": "ncdd-202606-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202606-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_current/ncdd-202606-grd-scaled.nc",
+    "bytes": 56898814,
+    "sha256": "b9f8d9c407fe9bbfdc0c90ed602274d96d4ae104a5a5bfc61f7762950311bb9d",
+    "downloaded_at": "2026-11-29T12:24:01+00:00",
+    "etag": "\"36434fe-65ace0d55f178\"",
+    "last_modified": "Sun, 06 Sep 2026 10:34:53 GMT"
+  },
+  {
+    "name": "ncdd-202607-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202607-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_current/ncdd-202607-grd-scaled.nc",
+    "bytes": 57088568,
+    "sha256": "97742d61c1288f4ba958cbb9b4bf495ee7e9f7e66c26277fb13facc20d339355",
+    "downloaded_at": "2026-11-29T12:24:54+00:00",
+    "etag": "\"3671a38-65d29a33269f9\"",
+    "last_modified": "Tue, 06 Oct 2026 10:41:13 GMT"
+  },
+  {
+    "name": "ncdd-202608-grd-scaled.nc",
+    "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/grids/2026/ncdd-202608-grd-scaled.nc",
+    "destination": "data/daily/raw/climate_current/ncdd-202608-grd-scaled.nc",
+    "bytes": 57188551,
+    "sha256": "fe7fd66cbda64b84ba7d37ab72da74b2fd771f9e883ea4b7df4eb929899a155e",
+    "downloaded_at": "2026-11-29T12:25:52+00:00",
+    "etag": "\"368a0c7-65f85c916f1ad\"",
+    "last_modified": "Thu, 05 Nov 2026 11:27:49 GMT"
   }
 ]
