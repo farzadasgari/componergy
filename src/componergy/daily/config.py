@@ -1,0 +1,66 @@
+from pathlib import Path
+
+import numpy as np
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+DATA_DAILY = REPO_ROOT / "data" / "daily"
+DATA_RAW = DATA_DAILY / "raw"
+DATA_INTERMEDIATE = DATA_DAILY / "intermediate"
+DATA_PROCESSED = DATA_DAILY / "processed"
+
+OUTPUTS_DAILY = REPO_ROOT / "outputs" / "daily"
+OUT_TABLES = OUTPUTS_DAILY / "tables"
+OUT_FIGURES = OUTPUTS_DAILY / "figures"
+OUT_LOGS = OUTPUTS_DAILY / "logs"
+
+DOCS_DAILY = REPO_ROOT / "docs" / "daily"
+PREREG_PATH = REPO_ROOT / "prereg" / "PREREG.md"
+DOWNLOAD_MANIFEST_PATH = DOCS_DAILY / "download_manifest.json"
+
+SEASON_MONTHS = (6, 7, 8, 9)
+
+BASELINE_START_YEAR = 1951
+BASELINE_END_YEAR = 2025
+HOLDOUT_YEAR = 2026
+HOLDOUT_END = "2026-09-30"
+
+SEED_RESAMPLING = 42
+SEED_COPULA = 0
+
+LOCAL_TZ = "America/Los_Angeles"
+EVENING_START_HOUR = 17
+EVENING_END_HOUR = 21
+
+CDD_BASE_C = 18.3
+CDD_BASE_SENSITIVITY_C = 19.4
+
+HEAT_REF_PCT = 0.95
+DRYNESS_REF_PCT = 0.90
+CENTER_PCT = 0.50
+TYPICAL_LOW_PCT = 0.25
+TYPICAL_HIGH_PCT = 0.75
+
+CLIM_WINDOW_DAYS = 15
+
+EIA930_DEMAND_START = "2015-07-01"
+EIA930_SOURCE_START = "2018-07-01"
+
+PREREG_HASH = None
+
+
+def ensure_dirs():
+    for d in (
+        DATA_RAW,
+        DATA_INTERMEDIATE,
+        DATA_PROCESSED,
+        OUT_TABLES,
+        OUT_FIGURES,
+        OUT_LOGS,
+        DOCS_DAILY,
+    ):
+        d.mkdir(parents=True, exist_ok=True)
+
+
+def season_mask(index):
+    return np.isin(index.month, SEASON_MONTHS)
