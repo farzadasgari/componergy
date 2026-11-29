@@ -16,3 +16,5 @@ cartopy
 openpyxl
 regionmask
 shapely
+holidays
+xlrd
