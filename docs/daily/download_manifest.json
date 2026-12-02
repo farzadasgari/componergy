@@ -148,5 +148,15 @@
     "downloaded_at": "2026-11-29T12:25:52+00:00",
     "etag": "\"368a0c7-65f85c916f1ad\"",
     "last_modified": "Thu, 05 Nov 2026 11:27:49 GMT"
+  },
+  {
+    "name": "cb_2020_us_county_500k.zip",
+    "url": "https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_county_500k.zip",
+    "destination": "data/daily/raw/census/cb_2020_us_county_500k.zip",
+    "bytes": 12587934,
+    "sha256": "1a45c87a5a0c322514c9d5c9ebcba5eb9df313bd38962f6db56107ba0ccacc6f",
+    "downloaded_at": "2026-12-02T19:08:15+00:00",
+    "etag": null,
+    "last_modified": "Fri, 19 May 2023 18:44:35 GMT"
   }
 ]
