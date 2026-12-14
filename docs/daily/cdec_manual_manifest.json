@@ -1,0 +1,226 @@
+[
+  {
+    "path": "data/daily/raw/cdec/ALM.csv",
+    "bytes": 760053,
+    "sha256": "f35804397127889b0c036eaacdf0b18e0c510f49f346d9c477f9b29a010b22ce",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/BER.csv",
+    "bytes": 760640,
+    "sha256": "ef69dde5fbbce7a3c8a1fc7cdfd9ac01ef7828e04a7ea3936cc53e5e9b3f037b",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/BLB.csv",
+    "bytes": 747529,
+    "sha256": "b823c2fec6f5087b5d803d94d176e2719a8a69c75fb3e2b43062330895bd55a0",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/BUC.csv",
+    "bytes": 747733,
+    "sha256": "9008cf48a9ce580f9cd63936b6551cad8c0f4a4a72b0eb37ee410ae3f0dc4a64",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/BUL.csv",
+    "bytes": 757717,
+    "sha256": "7b37351685324ae1b9320cdad726881d4b7d803ecc5d9223bf77bc3880146283",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/CFW.csv",
+    "bytes": 92154,
+    "sha256": "4bb6e54395f3f05717d6c0392b5da4c70f6540c31d5f644eb95863dd85f1682e",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/CMN.csv",
+    "bytes": 754547,
+    "sha256": "b1ca18313e832f7dfabef45b1af11d6f00d157dcb31378c227ef90c3fbabdde7",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/DNP.csv",
+    "bytes": 766830,
+    "sha256": "e537f697c7c7febf36ef4aa77c0c36a48cda784931e3ae2cfdf48291c9ed4c52",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/EXC.csv",
+    "bytes": 754661,
+    "sha256": "a8b52407d35d45b6fe0ede070b3638875616acbe89773ca5908c0eecaed635fa",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/FMD.csv",
+    "bytes": 643572,
+    "sha256": "24d76a09664da0b8de64ffe4b89b0dcae079884c84adb8758f53c1c69b567c75",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/FOL.csv",
+    "bytes": 759524,
+    "sha256": "2549b41555eab5e08562fc14eb9352720ce17e2a7b325c0b9548ea95cb49cb7d",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/HHL.csv",
+    "bytes": 648247,
+    "sha256": "4e4ab6e880980e2a8f402274834f9730138844b67121ed27e5cc198f29a53928",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/HID.csv",
+    "bytes": 742831,
+    "sha256": "de408b0f288eeebfcb4761f36b76affdf0fd419cf5f024a047356e1ab542aebf",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/HTH.csv",
+    "bytes": 754067,
+    "sha256": "bdc6ef7d4a8b2a4fea43cc4feefa6a5022bde1905a21a2cc4259e105ec5f67c3",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/INV.csv",
+    "bytes": 750447,
+    "sha256": "019e467074590b2d8b37f1cd2ccc2909ac953f54a71b42ae04d2697d2e5d5ce0",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/ISB.csv",
+    "bytes": 754533,
+    "sha256": "8e4fb5e69bd5c1a6ce19b377248dbf5b93370e2e05ca42a04175602348264ad7",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/MIL.csv",
+    "bytes": 757460,
+    "sha256": "e4b56f91ddad5e21652451bdc608edcb77a4b90ddea9112c723696e49136289d",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/NHG.csv",
+    "bytes": 754998,
+    "sha256": "79171c1db752ccd95f9ab2132ab69510ed526fc22321ac5183c58da2f62fca94",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/NML.csv",
+    "bytes": 769160,
+    "sha256": "49aa40c74f28f0a35f3ccd2b4554eb11212643f27d4197b2cdabea8bbb72dd0b",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/ORO.csv",
+    "bytes": 772384,
+    "sha256": "99708171240f7fc31d034e05d839228a7f5ac6f2e60e85bc48649762836ca1cb",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/PAR.csv",
+    "bytes": 752774,
+    "sha256": "eef5e847a10db3c5551c083a53e3dca756bc9390dc215482ece5fd69341981c9",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/PNF.csv",
+    "bytes": 757571,
+    "sha256": "b7691144223cde963c33b9df29bbecb7d7360dd30c836387adeb8b8f96a84822",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/SCC.csv",
+    "bytes": 741209,
+    "sha256": "eabf4219f7109eceaa89f5e1b9179bee584724df53c96ac7e703d2dc7b4b5d35",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/SHA.csv",
+    "bytes": 772634,
+    "sha256": "0c77f639096a3c098d5c97ff1838c25ccab0bd77c73af39a82ddc92f8ca9db8c",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/SNL.csv",
+    "bytes": 766625,
+    "sha256": "fc217eebdf9b5688d93d5529458c3f315c78a4c45a079c70fe34065f81cb38b7",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/SWV.csv",
+    "bytes": 93258,
+    "sha256": "ad68b44708efc616c651a08a3b990a6645d775f38db330b0d8c4cbd50cfc55c4",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/TRM.csv",
+    "bytes": 745586,
+    "sha256": "0f54e8ea80adba9be097ebec24b942f32727a832d7bb5f59842122c315faf01b",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/UNV.csv",
+    "bytes": 753748,
+    "sha256": "7744fefb31508332d1e75ff727fcc6437bae394df717ab87c8db9acf6832fcea",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/WHI.csv",
+    "bytes": 758829,
+    "sha256": "5bcc859005c77a3fc2dfe4c83b61ec9a765e35c5f13237b7ca729c9be44107fe",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/meta/cdec_daily_reservoir_stations.pdf",
+    "bytes": 172317,
+    "sha256": "7866ca0432042254e734354f40acdcdad9f0feb900e3e8cfdf51585017154cbc",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/meta/cdec_hourly_reservoir_stations.pdf",
+    "bytes": 121513,
+    "sha256": "28a1b9e980925fe43099e6bf873dc28f60e55be188a22929a7ec0c49819ddd1f",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  },
+  {
+    "path": "data/daily/raw/cdec/meta/cdec_monthly_reservoir_stations.pdf",
+    "bytes": 171504,
+    "sha256": "bd9c15d966cfddf61f4d2a4d745957472eab16ceee66fc06d54121199369e435",
+    "access": "manual browser download",
+    "access_dates": "2026-12-02 to 2026-12-03"
+  }
+]
