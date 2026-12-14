@@ -1,0 +1,365 @@
+import ast
+import io
+import socket
+import tokenize
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import pytest
+from shapely.geometry import box
+
+from componergy.daily import config
+from componergy.daily.data import cdec
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("network access attempted")
+
+    monkeypatch.setattr(socket, "socket", refuse)
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
+
+
+def row(station="SHA", duration="D", sensor="15", day="20200101 0000", obs=None, value="100", flag="", units="AF"):
+    value = f'"{value}"' if "," in value else value
+    return ",".join([station, duration, sensor, "STORAGE", day, obs or day, value, flag, units])
+
+
+def write_csv(path, rows, header=cdec.HEADER):
+    path.write_text("\r\n".join([",".join(header)] + rows) + "\r\n", encoding="utf-8")
+    return path
+
+
+def daily(values, start="2000-01-01"):
+    return pd.Series(np.asarray(values, dtype="float64"), index=pd.date_range(start, periods=len(values)), name="X")
+
+
+def test_t1_header_and_unit_guards(tmp_path):
+    good = write_csv(tmp_path / "SHA.csv", [row(), row(day="20200102 0000", value="---", units="---")])
+    cdec.check_header(good)
+    frame, info = cdec.load_station(good, "SHA")
+    assert frame.at[pd.Timestamp("2020-01-01"), "value"] == 100
+    assert info["rows"] == 2 and info["missing_value_rows"] == 1
+    assert len(frame) == len(cdec.DAYS)
+    wrong = write_csv(tmp_path / "bad.csv", [row()], header=cdec.HEADER[:-1] + ["UNIT"])
+    with pytest.raises(cdec.StopCondition, match="header"):
+        cdec.check_header(wrong)
+    for kwargs in ({"units": "CFS"}, {"units": ""}, {"units": "---"}, {"station": "ORO"}, {"duration": "H"}, {"sensor": "6"}):
+        path = write_csv(tmp_path / "SHA.csv", [row(**kwargs)])
+        with pytest.raises(cdec.StopCondition):
+            cdec.load_station(path, "SHA")
+
+
+def test_t1_duplicate_days(tmp_path):
+    same = write_csv(tmp_path / "SHA.csv", [row(), row(obs="20200102 0000")])
+    frame, info = cdec.load_station(same, "SHA")
+    assert info["duplicate_rows_collapsed"] == 1 and frame["value"].notna().sum() == 1
+    differing = write_csv(tmp_path / "SHA.csv", [row(), row(value="101")])
+    with pytest.raises(cdec.StopCondition, match="duplicate"):
+        cdec.load_station(differing, "SHA")
+
+
+def test_t2_r7_guard_reads_no_value(tmp_path, monkeypatch):
+    late = write_csv(tmp_path / "ORO.csv", [row("ORO", day="20260101 0000", value="7654321")])
+    fine = write_csv(tmp_path / "SHA.csv", [row(day="20251231 0000", obs="20260101 0000")])
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("values were read")
+
+    monkeypatch.setattr(cdec, "read_table", forbidden)
+    monkeypatch.setattr(cdec, "load_station", forbidden)
+    assert cdec.date_guard([fine]) == {"SHA": 1}
+    assert list(cdec.read_dates(late).columns) == ["DATE TIME", "OBS DATE"]
+    with pytest.raises(cdec.StopCondition) as error:
+        cdec.date_guard([fine, late])
+    message = str(error.value)
+    assert "ORO.csv" in message and "2026-01-01" in message
+    assert "7654321" not in message and "SHA.csv" not in message
+    obs_late = write_csv(tmp_path / "BER.csv", [row("BER", day="20251231 0000", obs="20260102 0000")])
+    with pytest.raises(cdec.StopCondition, match="BER.csv: 2026-01-02"):
+        cdec.date_guard([obs_late])
+
+
+def test_t3_extra_or_missing_csv_stops(tmp_path):
+    for station in cdec.FILE_IDS:
+        (tmp_path / f"{station}.csv").write_text("x")
+    assert len(cdec.check_file_set(tmp_path)) == 29
+    extra = tmp_path / "ORO_early.csv"
+    extra.write_text("x")
+    with pytest.raises(cdec.StopCondition, match="ORO_early"):
+        cdec.check_file_set(tmp_path)
+    extra.unlink()
+    (tmp_path / "SWV.csv").unlink()
+    with pytest.raises(cdec.StopCondition, match="SWV"):
+        cdec.check_file_set(tmp_path)
+
+
+def test_t3_manifest_is_written_once_and_stops_on_change(tmp_path):
+    raw = tmp_path / "raw"
+    (raw / "meta").mkdir(parents=True)
+    (raw / "SHA.csv").write_text("a")
+    (raw / "meta" / "r.pdf").write_text("b")
+    manifest = tmp_path / "manifest.json"
+    entries = cdec.manifest_entries(raw)
+    assert len(entries) == 2 and entries[0]["access"] == "manual browser download"
+    assert cdec.write_manifest(entries, manifest) is True
+    before = manifest.read_bytes()
+    assert cdec.write_manifest(cdec.manifest_entries(raw), manifest) is False
+    assert manifest.read_bytes() == before
+    (raw / "SHA.csv").write_text("c")
+    with pytest.raises(cdec.StopCondition, match="SHA.csv"):
+        cdec.write_manifest(cdec.manifest_entries(raw), manifest)
+
+
+def test_t4_value_parsing_and_non_positive():
+    day = pd.Timestamp("2000-01-01")
+    assert cdec.parse_value("1,234,567", "X", day) == 1234567
+    assert np.isnan(cdec.parse_value("---", "X", day))
+    assert np.isnan(cdec.parse_value("", "X", day))
+    for text in ("abc", "nan", "inf", "1e5"):
+        with pytest.raises(cdec.StopCondition):
+            cdec.parse_value(text, "X", day)
+    values, step, counts, _ = cdec.clean_series(daily([1000, -9999, 1000, -5, 1000, 0, 1000]))
+    assert (counts["cln2_minus9999"], counts["cln2_other_negative"], counts["cln2_zero"]) == (1, 1, 1)
+    assert step.tolist() == ["", "CLN2", "", "CLN2", "", "CLN2", ""]
+    assert values.notna().sum() == 4
+
+
+def test_t5_low_and_high_rules_keep_real_extremes():
+    base = np.full(2000, 1000.0)
+    drawdown = np.concatenate([np.linspace(1000, 100, 200), np.linspace(100, 1000, 200)])
+    flood = np.concatenate([np.linspace(1000, 1300, 30), np.linspace(1300, 1000, 30)])
+    series = daily(np.concatenate([base, drawdown, base, flood, base]))
+    values, step, counts, _ = cdec.clean_series(series)
+    assert counts["cln3"] == counts["cln4"] == counts["cln5"] == 0
+    assert values.min() == 100 and values.max() == 1300
+    series.iloc[10] = 1.0
+    series.iloc[20] = 99999.0
+    values, step, counts, _ = cdec.clean_series(series)
+    assert step.iloc[10] == "CLN3" and step.iloc[20] == "CLN4"
+
+
+def test_t6_spikes():
+    spread = 1000.0
+    one = cdec.spike_mask([500, 500, 900, 500, 500], spread)
+    assert one.tolist() == [False, False, True, False, False]
+    two = cdec.spike_mask([500, 500, 100, 120, 500, 500], spread)
+    assert two.tolist() == [False, False, True, True, False, False]
+    assert not cdec.spike_mask([500, 500, 900, 900, 900, 500, 500], spread).any()
+    assert not cdec.spike_mask([500, 500, 900, 900, 900], spread).any()
+    assert not cdec.spike_mask([900, 500, 500, 500, 900], spread).any()
+    assert not cdec.spike_mask([500, 900, 100, 500], spread).any()
+    assert not cdec.spike_mask([500, 900, 600], spread).any()
+    base = list(np.linspace(100, 1100, 400))
+    base[200] += 400
+    values, step, counts, _ = cdec.clean_series(daily(base))
+    assert counts["cln5"] == 1 and step.iloc[200] == "CLN5"
+
+
+def test_t7_forward_fill_is_causal():
+    series = daily([10, 11] + [np.nan] * 7 + [50] + [np.nan] * 8 + [60, np.nan])
+    filled, flags = cdec.forward_fill(series)
+    assert filled.iloc[2:9].tolist() == [11.0] * 7 and flags.iloc[2:9].all()
+    assert filled.iloc[10:18].isna().all() and not flags.iloc[10:18].any()
+    assert np.isnan(filled.iloc[-1])
+    assert np.isnan(cdec.forward_fill(daily([np.nan, 5]))[0].iloc[0])
+    changed = series.copy()
+    changed.iloc[9] = 9999
+    again, _ = cdec.forward_fill(changed)
+    assert again.iloc[2:9].tolist() == filled.iloc[2:9].tolist()
+    linear = cdec.linear_fill(series)
+    assert linear.iloc[2] == pytest.approx(11 + 39 / 8)
+    assert linear.iloc[10:18].isna().all() and np.isnan(linear.iloc[-1])
+    assert not np.allclose(linear.iloc[2:9], filled.iloc[2:9])
+
+
+def test_t8_mask_inside_outside_boundary():
+    mask = gpd.GeoDataFrame({"huc4": ["1802", "1803"]}, geometry=[box(-121, 36, -120, 37), box(-121, 37, -120, 38)], crs=4326)
+    stations = pd.DataFrame(
+        {
+            "station_id": ["AAA", "BBB", "CCC", "DDD", "EEE"],
+            "latitude": [36.5, 39.0, 36.5, 37.0, np.nan],
+            "longitude": [-120.5, -120.5, -121.0, -120.5, np.nan],
+        }
+    )
+    out = cdec.mask_test(stations, mask)
+    assert out["in_mask"].iloc[:4].tolist() == [True, False, False, True]
+    assert pd.isna(out["in_mask"].iloc[4])
+    assert out["huc4"].iloc[0] == "1802" and out["huc4"].iloc[1] == ""
+    km = out["km_to_mask_boundary"]
+    assert km.iloc[0] < 0 < km.iloc[1] and km.iloc[2] == pytest.approx(0, abs=0.01)
+
+
+def test_t9_baseline_branches_and_tie():
+    share = {year: 1.0 for year in range(1990, 2026)}
+    assert cdec.choose_baseline(share) == ((1991, 2020), "default_1991_2020")
+    share[2000] = 0.5
+    assert cdec.choose_baseline(share) == ((2001, 2025), "longest_run")
+    tie = {year: 1.0 for year in range(1970, 2026)}
+    tie.update({1995: 0.0, 1969: 0.0})
+    for year in range(2021, 2026):
+        tie[year] = 1.0
+    assert cdec.choose_baseline(tie) == ((1996, 2025), "longest_run")
+    equal = {year: 1.0 for year in range(1980, 2026)}
+    equal.update({1980: 0.0, 2001: 0.0, 2022: 0.0})
+    assert cdec.choose_baseline(equal) == ((2002, 2021), "longest_run")
+    two = {year: 0.0 for year in range(1960, 2026)}
+    for year in list(range(1970, 1990)) + list(range(2000, 2020)):
+        two[year] = 1.0
+    assert cdec.choose_baseline(two) == ((2000, 2019), "longest_run")
+    assert cdec.choose_baseline({year: 0.0 for year in range(1990, 2026)}) == (None, "none")
+
+
+def panel_frame():
+    return pd.DataFrame({s: np.ones(len(cdec.DAYS)) for s in cdec.PRODUCT_IDS}, index=cdec.DAYS)
+
+
+def test_t10_admission_and_joint_check():
+    frame = panel_frame()
+    frame.loc["2010-01-01":"2010-01-10", "UNV"] = np.nan
+    frame.loc["2010-02-01":"2010-02-03", "WHI"] = np.nan
+    in_mask = {s: True for s in cdec.PRODUCT_IDS}
+    in_mask["HHL"] = False
+    main, dropped = cdec.admit(frame, in_mask)
+    assert {d["station"] for d in dropped} == {"UNV", "HHL"}
+    assert "WHI" in main and len(main) == 25
+    assert cdec.passes_years(cdec.yearly_share(frame, main), cdec.ADMISSION_YEARS)
+    frame.loc["2011-03-01":"2011-03-03", "BLB"] = np.nan
+    frame.loc["2011-04-01":"2011-04-03", "FMD"] = np.nan
+    assert not cdec.passes_years(cdec.yearly_share(frame, main), cdec.ADMISSION_YEARS)
+    frame.loc["2015-01-01":"2015-01-31", "SHA"] = np.nan
+    with pytest.raises(cdec.StopCondition, match="SHA"):
+        cdec.admit(frame, in_mask)
+
+
+def test_t11_totals():
+    cleaned = panel_frame()
+    cleaned[cdec.SNL] = 1000.0
+    cleaned.loc["2005-01-01", "UNV"] = np.nan
+    cleaned.loc["2006-01-01":"2006-01-20", "ORO"] = np.nan
+    pairs = {s: cdec.forward_fill(cleaned[s]) for s in cleaned}
+    filled = pd.DataFrame({s: v[0] for s, v in pairs.items()})
+    flags = pd.DataFrame({s: v[1] for s, v in pairs.items()}).astype("int8")
+    in_mask = {s: True for s in cdec.PRODUCT_IDS}
+    members = cdec.total_members(list(cdec.PANEL), in_mask)
+    totals, _ = cdec.build_totals(cleaned, filled, flags, members)
+    assert totals.at["2005-01-01", "total_af"] == 27
+    assert totals.at["2005-01-01", "n_filled"] == 1
+    assert np.isnan(totals.at["2005-01-01", "total_af_nofill"])
+    assert np.isnan(totals.at["2006-01-05", "total_af"])
+    assert totals.at["2006-01-05", "n_reporting"] == 26
+    assert totals.at["2006-01-05", "total_af_groupA_noBER_ff31"] == 12
+    assert totals.at["2007-01-01", "total_af"] == 27
+    assert totals.at["2007-01-01", "total_af_plusSNL"] == 1027
+    assert totals.at["2007-01-01", "total_af_noISB_SCC"] == 25
+    for name, listed in members.items():
+        assert cdec.SWV not in listed
+        assert not set(listed) & set(cdec.SAN_LUIS_DUPLICATES)
+        assert (cdec.SNL in listed) == (name == "total_af_plusSNL")
+    assert "BER" not in members["total_af_groupA_noBER_ff31"]
+    assert not set(cdec.FILE_IDS) & set(cdec.SAN_LUIS_DUPLICATES)
+    assert len(cdec.FILE_IDS) == 29 and len(cdec.PANEL) == 27
+
+
+SOURCES = [
+    config.REPO_ROOT / "src" / "componergy" / "daily" / "data" / "cdec.py",
+    config.REPO_ROOT / "scripts" / "daily" / "run_cdec.py",
+    Path(__file__),
+]
+NETWORK = {"requests", "urllib", "urllib3", "http", "httpx", "socket", "ftplib", "aiohttp", "smtplib"}
+
+
+def test_t12_no_comments_docstrings_or_network_imports():
+    for path in SOURCES:
+        text = path.read_text(encoding="utf-8")
+        tokens = tokenize.generate_tokens(io.StringIO(text).readline)
+        assert not [t for t in tokens if t.type == tokenize.COMMENT], path
+        tree = ast.parse(text)
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                assert ast.get_docstring(node) is None, path
+        if path == Path(__file__):
+            continue
+        names = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names += [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom):
+                names += [node.module or ""] + [a.name for a in node.names]
+        assert not {n.split(".")[0] for n in names} & NETWORK, path
+        assert not [n for n in names if n.split(".")[-1] == "fetch"], path
+
+
+REPORT_SAMPLE = "\n".join(
+    [
+        "                                  SORTED NORTH TO SOUTH BY RIVER BASIN",
+        "STATION                    ID             LATITUDE   LONGITUDE COUNTY          OPERATOR AGENCY",
+        "                                 (FEET)",
+        " EAST BAY",
+        "",
+        "                                                               CONTRA",
+        "BRIONES DAM                BIO     588 37.915100-122.207001                    East Bay Municipal Utility District",
+        "                                                               COSTA",
+        "SAN ANTONIO RESERVOIR,",
+        "                           SAT     468 37.573002 121.848000    ALAMEDA         San Francisco County",
+        "ALAMEDA CO",
+    ]
+)
+
+
+def test_station_report_parser():
+    stations, problems = cdec.parse_station_report(REPORT_SAMPLE)
+    assert problems == []
+    assert stations["station_id"].tolist() == ["BIO", "SAT"]
+    assert stations["county"].tolist() == ["CONTRA COSTA", "ALAMEDA"]
+    assert stations["name"].tolist() == ["BRIONES DAM", "SAN ANTONIO RESERVOIR, ALAMEDA CO"]
+    assert stations["river_basin"].tolist() == ["EAST BAY", "EAST BAY"]
+    fixed, notes = cdec.fix_coordinates(stations)
+    assert fixed["longitude"].iloc[1] == pytest.approx(-121.848) and len(notes) == 1
+    _, bad = cdec.parse_station_report(REPORT_SAMPLE + "\nODD ROW ABCD 12 37.5000-121.5000")
+    assert bad
+
+
+def test_ledger_append_is_idempotent(tmp_path):
+    path = tmp_path / "ledger.md"
+    path.write_text("| Date | Tier |\n|---|---|\n", encoding="utf-8")
+    assert cdec.append_ledger(path) == 4
+    first = path.read_bytes()
+    assert cdec.append_ledger(path) == 0
+    assert path.read_bytes() == first
+
+
+real_files = pytest.mark.skipif(
+    not all((cdec.RAW_DIR / f"{s}.csv").exists() for s in cdec.FILE_IDS), reason="raw CDEC files absent"
+)
+
+
+@pytest.fixture(scope="module")
+def real_data():
+    paths = cdec.check_file_set(cdec.RAW_DIR)
+    for path in paths:
+        cdec.check_header(path)
+    cdec.date_guard(paths)
+    raw, cleaned, step = {}, {}, {}
+    for station, path in zip(cdec.FILE_IDS, paths):
+        frame, _ = cdec.load_station(path, station)
+        raw[station] = frame["value"].rename(station)
+        cleaned[station], step[station], _, _ = cdec.clean_series(raw[station])
+    return raw, cleaned, step
+
+
+@real_files
+def test_t13_real_extremes_survive_and_known_errors_removed(real_data):
+    checks = cdec.known_value_checks(*real_data)
+    assert [c for c in checks["A6"] if not c["ok"]] == []
+    assert [c for c in checks["A7"] if not c["ok"]] == []
+
+
+@real_files
+def test_t14_september_1990_glitch_removed(real_data):
+    checks = cdec.known_value_checks(*real_data)
+    assert [c for c in checks["A8"] if not c["ok"]] == []
