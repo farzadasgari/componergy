@@ -53,6 +53,14 @@ SCREEN_MONTHS = (pd.Period("2023-06", freq="M"), pd.Period("2024-09", freq="M"))
 CLOSURE_FIRST = datetime.date(2018, 7, 1)
 BATTERY_YEARS = tuple(range(2020, 2026))
 
+PHASE_D_WINDOW = (datetime.date(2023, 10, 1), datetime.date(2024, 5, 31))
+PHASE_D_SPLIT = datetime.date(2023, 12, 13)
+DEMAND_RESPONSE_FIRST = datetime.date(2022, 6, 4)
+AGREEMENT_LIMIT_MW = 200
+OFFSET_YEARS = tuple(range(2020, 2024))
+D_TERMS = ("demand", "solar", "wind", "natural_gas", "hydro", "nuclear", "net_imports")
+D_RULE_TERMS = ("demand", "solar", "wind", "hydro", "nuclear")
+
 NG = "Net Generation (MW) from "
 EIA_COLUMNS = {
     "demand": ["Demand (MW) (Adjusted)"],
@@ -1083,3 +1091,191 @@ def probe_demand(environ=None, session=None, sleep=time.sleep):
     }
     eia930.write_json(report, config.CAISO_DEMAND_PROBE_LOG)
     return report, made
+
+
+def present_days(kind):
+    requested = date_list()
+    missing = eia930.read_json(config.CAISO_BULK_LOG).get(KINDS[kind], {})
+    cached = _cached_days(requested, kind)
+    unaccounted = [d for d in requested if d not in cached and d.isoformat() not in missing]
+    if unaccounted:
+        raise Stop(f"{len(unaccounted)} requested {kind} dates are neither downloaded nor listed as missing")
+    return sorted(cached)
+
+
+def build_demand_response(days):
+    parts = []
+    for day in [d for d in days if d >= DEMAND_RESPONSE_FIRST]:
+        labels, values = read_day(raw_path(day, "demand"))
+        if "demand_response" not in values.columns:
+            raise Stop(f"{day.isoformat()}: no demand_response column")
+        total = values[demand_column(values.columns)] + values["demand_response"].fillna(0)
+        frame = pd.DataFrame({"with_response": total, "response": values["demand_response"].fillna(0)})
+        frame.loc[total.isna(), "response"] = np.nan
+        parts.append(hourly_day(day, labels, frame))
+    return pd.concat(parts).sort_index()
+
+
+def term_differences(eia, caiso, demand):
+    at = eia.reindex(caiso.index)
+    pairs = {
+        "demand": (demand["demand"].reindex(caiso.index), at["demand"]),
+        "solar": (caiso["solar"], at["solar"]),
+        "wind": (caiso["wind"], at["wind"]),
+        "natural_gas": (caiso["natural_gas"], at["gas"]),
+        "hydro": (parts_sum(caiso, HYDRO_PARTS), at["hydro"]),
+        "nuclear": (caiso["nuclear"], at["nuclear"]),
+        "net_imports": (caiso["imports"], -at["interchange"]),
+    }
+    return pd.DataFrame({term: pairs[term][0] - pairs[term][1] for term in D_TERMS}, index=caiso.index)
+
+
+def differences_by_hour(differences):
+    grid = pd.DatetimeIndex(np.concatenate([utc_hours_of(d).to_numpy() for d in jjas_days()]))
+    at = differences.reindex(grid)
+    start = local_start(grid)
+    tables = {}
+    for term in at.columns:
+        table = at[term].groupby([start.hour, start.year]).median().unstack().round(0)
+        table.columns = [str(year) for year in table.columns]
+        tables[term] = table.rename_axis("hour").reset_index()
+    return tables
+
+
+def differences_split(differences):
+    start = local_start(differences.index)
+    first, last = (pd.Timestamp(day) for day in PHASE_D_WINDOW)
+    split = pd.Timestamp(PHASE_D_SPLIT)
+    periods = (
+        (f"{PHASE_D_WINDOW[0]}..{PHASE_D_SPLIT - datetime.timedelta(days=1)}", (start >= first) & (start < split)),
+        (f"{PHASE_D_SPLIT}..{PHASE_D_WINDOW[1]}", (start >= split) & (start < last + pd.Timedelta(days=1))),
+    )
+    rows = []
+    for term in differences.columns:
+        for name, inside in periods:
+            values = differences.loc[inside, term]
+            rows.append(
+                {
+                    "term": term,
+                    "period": name,
+                    "hours": int(values.count()),
+                    "median_caiso_minus_eia_mw": round(float(values.median()), 1),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def r_eia(eia, hydro_fill, hours):
+    hydro = with_fill(eia["hydro"], hydro_fill, hours)
+    return eia["demand"] - (hydro + eia["solar"] + eia["wind"] + eia["nuclear"] + eia["other"])
+
+
+def r_comparison(caiso_series, eia_series):
+    at = caiso_series.reindex(eia_series.index)
+    start = local_start(eia_series.index)
+    evening = (start.hour >= config.EVENING_START_HOUR) & (start.hour < config.EVENING_END_HOUR)
+    labels = pd.Series(halfyear(start), index=eia_series.index)
+    name = "median_caiso_minus_eia_mw"
+    tables = []
+    for hours, mask in (("all", np.ones(len(at), dtype=bool)), ("17-21", evening)):
+        table = agreement(at[mask], eia_series[mask], labels[mask], name)
+        table.insert(1, "window", hours)
+        tables.append(table[["halfyear", "window", "hours", "correlation", name]])
+    return pd.concat(tables).sort_values(["halfyear", "window"], ascending=[True, False]).reset_index(drop=True)
+
+
+def demand_response_comparison(eia, demand, response):
+    frame = pd.DataFrame(
+        {
+            "current": demand["demand"].reindex(response.index),
+            "with_response": response["with_response"],
+            "response": response["response"],
+            "eia": eia["demand"].reindex(response.index),
+        }
+    ).dropna()
+    return pd.DataFrame(
+        [
+            {
+                "from": DEMAND_RESPONSE_FIRST.isoformat(),
+                "hours": len(frame),
+                "hours_with_nonzero_demand_response": int((frame["response"] != 0).sum()),
+                "median_current_minus_eia_mw": round(float((frame["current"] - frame["eia"]).median()), 1),
+                "median_current_plus_response_minus_eia_mw": round(
+                    float((frame["with_response"] - frame["eia"]).median()), 1
+                ),
+            }
+        ]
+    )
+
+
+def agreement_limit(tables):
+    rows = []
+    for term in D_RULE_TERMS:
+        cells = tables[term].set_index("hour")
+        over = cells.abs() > AGREEMENT_LIMIT_MW
+        recent = [str(year) for year in OFFSET_YEARS if str(year) in cells.columns]
+        rows.append(
+            {
+                "term": term,
+                "cells": int(cells.count().sum()),
+                "max_abs_median_mw": round(float(cells.abs().max().max()), 0),
+                "cells_over_limit": int(over.sum().sum()),
+                "cells_over_limit_2020_2023": int(over[recent].sum().sum()),
+                "years_over_limit": " ".join(year for year in cells.columns if over[year].any()),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def markdown_table(frame):
+    def cell(value):
+        if pd.isna(value):
+            return "-"
+        if isinstance(value, float) and value.is_integer():
+            return str(int(value))
+        return str(value)
+
+    lines = ["| " + " | ".join(str(c) for c in frame.columns) + " |", "|" + "---|" * len(frame.columns)]
+    for row in frame.itertuples(index=False):
+        lines.append("| " + " | ".join(cell(v) for v in row) + " |")
+    return "\n".join(lines)
+
+
+def phase_d_sections(result):
+    sections = [
+        (f"D1 median CAISO minus EIA-930, JJAS, {term}, MW by Pacific hour", table)
+        for term, table in result["by_hour"].items()
+    ]
+    sections.append(("D1 split at the gas notice, all hours", result["split"]))
+    sections.append(("D2 R_caiso against R_EIA by half-year, difference is R_caiso minus R_EIA", result["r"]))
+    sections.append(("D3 demand response, all hours", result["response"]))
+    sections.append((f"Rule check: D1 cells with absolute median above {AGREEMENT_LIMIT_MW} MW", result["limit"]))
+    return sections
+
+
+def phase_d():
+    caiso, _ = build_hourly(present_days("fuelsource"))
+    demand_days = present_days("demand")
+    demand, _ = build_demand(demand_days)
+    aligned, periods, _, _ = align_eia(eia_table(), caiso, demand)
+    fill = pd.read_csv(config.CAISO_HYDRO_FILL_PATH)
+    filled = fill.set_index(pd.DatetimeIndex(fill["utc_time"]))["hydro_mw"]
+    differences = term_differences(aligned, caiso, demand)
+    by_hour = differences_by_hour(differences)
+    eia_r = r_eia(aligned, filled, gap_hours(periods["fuel"]))
+    result = {
+        "by_hour": by_hour,
+        "split": differences_split(differences),
+        "r": r_comparison(caiso_r(caiso, demand)["r_caiso_mw"], eia_r),
+        "response": demand_response_comparison(aligned, demand, build_demand_response(demand_days)),
+        "limit": agreement_limit(by_hour),
+    }
+    log = {"task": "S1g", "phase": "D"}
+    for term, table in by_hour.items():
+        log[f"d1_{term}"] = _table(table, f"caiso_d1_{term}.csv")
+    for key, name in (("split", "d1_split"), ("r", "d2_r"), ("response", "d3_demand_response"), ("limit", "d_rule")):
+        log[name] = _table(result[key], f"caiso_{name}.csv")
+    body = "\n\n".join(f"### {title}\n\n{markdown_table(table)}" for title, table in phase_d_sections(result))
+    atomic.write_text(body + "\n", config.CAISO_PHASE_D_REPORT)
+    eia930.write_json(log, config.CAISO_PHASE_D_LOG)
+    return result
