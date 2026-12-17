@@ -1,5 +1,6 @@
 import ast
 import io
+import json
 import socket
 import tokenize
 from pathlib import Path
@@ -87,7 +88,7 @@ def test_t2_r7_guard_reads_no_value(tmp_path, monkeypatch):
 def test_t3_extra_or_missing_csv_stops(tmp_path):
     for station in cdec.FILE_IDS:
         (tmp_path / f"{station}.csv").write_text("x")
-    assert len(cdec.check_file_set(tmp_path)) == 29
+    assert len(cdec.check_file_set(tmp_path)) == 42
     extra = tmp_path / "ORO_early.csv"
     extra.write_text("x")
     with pytest.raises(cdec.StopCondition, match="ORO_early"):
@@ -164,8 +165,9 @@ def test_t7_forward_fill_is_causal():
     series = daily([10, 11] + [np.nan] * 7 + [50] + [np.nan] * 8 + [60, np.nan])
     filled, flags = cdec.forward_fill(series)
     assert filled.iloc[2:9].tolist() == [11.0] * 7 and flags.iloc[2:9].all()
-    assert filled.iloc[10:18].isna().all() and not flags.iloc[10:18].any()
-    assert np.isnan(filled.iloc[-1])
+    assert filled.iloc[10:17].tolist() == [50.0] * 7 and flags.iloc[10:17].all()
+    assert np.isnan(filled.iloc[17]) and not flags.iloc[17]
+    assert filled.iloc[-1] == 60 and flags.iloc[-1]
     assert np.isnan(cdec.forward_fill(daily([np.nan, 5]))[0].iloc[0])
     changed = series.copy()
     changed.iloc[9] = 9999
@@ -226,7 +228,7 @@ def test_t10_admission_and_joint_check():
     in_mask["HHL"] = False
     main, dropped = cdec.admit(frame, in_mask)
     assert {d["station"] for d in dropped} == {"UNV", "HHL"}
-    assert "WHI" in main and len(main) == 25
+    assert "WHI" in main and len(main) == 38
     assert cdec.passes_years(cdec.yearly_share(frame, main), cdec.ADMISSION_YEARS)
     frame.loc["2011-03-01":"2011-03-03", "BLB"] = np.nan
     frame.loc["2011-04-01":"2011-04-03", "FMD"] = np.nan
@@ -247,22 +249,24 @@ def test_t11_totals():
     in_mask = {s: True for s in cdec.PRODUCT_IDS}
     members = cdec.total_members(list(cdec.PANEL), in_mask)
     totals, _ = cdec.build_totals(cleaned, filled, flags, members)
-    assert totals.at["2005-01-01", "total_af"] == 27
+    assert totals.at["2005-01-01", "total_af"] == 40
     assert totals.at["2005-01-01", "n_filled"] == 1
     assert np.isnan(totals.at["2005-01-01", "total_af_nofill"])
-    assert np.isnan(totals.at["2006-01-05", "total_af"])
-    assert totals.at["2006-01-05", "n_reporting"] == 26
-    assert totals.at["2006-01-05", "total_af_groupA_noBER_ff31"] == 12
-    assert totals.at["2007-01-01", "total_af"] == 27
-    assert totals.at["2007-01-01", "total_af_plusSNL"] == 1027
-    assert totals.at["2007-01-01", "total_af_noISB_SCC"] == 25
+    assert totals.at["2006-01-05", "total_af"] == 40
+    assert np.isnan(totals.at["2006-01-10", "total_af"])
+    assert totals.at["2006-01-10", "n_reporting"] == 39
+    assert totals.at["2006-01-10", "total_af_groupA_noBER_ff31"] == 12
+    assert totals.at["2007-01-01", "total_af"] == 40
+    assert totals.at["2007-01-01", "total_af_plusSNL"] == 1040
+    assert totals.at["2007-01-01", "total_af_noISB_SCC"] == 38
+    assert totals.at["2007-01-01", "total_af_panel24"] == 24
     for name, listed in members.items():
         assert cdec.SWV not in listed
         assert not set(listed) & set(cdec.SAN_LUIS_DUPLICATES)
         assert (cdec.SNL in listed) == (name == "total_af_plusSNL")
     assert "BER" not in members["total_af_groupA_noBER_ff31"]
     assert not set(cdec.FILE_IDS) & set(cdec.SAN_LUIS_DUPLICATES)
-    assert len(cdec.FILE_IDS) == 29 and len(cdec.PANEL) == 27
+    assert len(cdec.FILE_IDS) == 42 and len(cdec.PANEL) == 40
 
 
 SOURCES = [
@@ -324,10 +328,148 @@ def test_station_report_parser():
     assert bad
 
 
+def test_t15t_causal_fill_limits():
+    series = daily([np.nan, np.nan, 10] + [np.nan] * 7 + [20] + [np.nan] * 8 + [30])
+    filled, flags = cdec.forward_fill(series)
+    assert filled.iloc[:2].isna().all() and not flags.iloc[:2].any()
+    assert filled.iloc[3:10].tolist() == [10.0] * 7 and flags.iloc[3:10].all()
+    assert filled.iloc[11:18].tolist() == [20.0] * 7 and flags.iloc[11:18].all()
+    assert np.isnan(filled.iloc[18]) and not flags.iloc[18]
+    assert filled.iloc[19] == 30
+
+
+def test_t15t_causality_on_cut_series():
+    random = np.random.default_rng(1)
+    values = random.uniform(1, 100, 1500)
+    for start, length in zip(random.integers(0, 1480, 90), random.integers(1, 20, 90)):
+        values[start : start + length] = np.nan
+    series = daily(values)
+    cuts = random.choice(np.arange(1, len(series)), 60, replace=False)
+    full, flags = cdec.forward_fill(series)
+    for d in cuts:
+        part, part_flags = cdec.forward_fill(series.iloc[:d])
+        assert part.equals(full.iloc[:d]) and part_flags.equals(flags.iloc[:d])
+    assert cdec.causality_failures(series, cuts) == []
+
+
+RES_SAMPLE = "\n".join(
+    [
+        "Ending at midnight - 01/02/2000",
+        "                                                        WATER STORAGE",
+        "   Reservoir             Capacity       Elevation    Storage",
+        "                 StaID",
+        "    Name                   (AF)            (FT)        (AF)",
+        "MERCED RIVER",
+        "MC CLURE",
+        "               EXC       1,111,000          ---      987,654          9",
+        "(EXCHEQUER)",
+        "\f                                                        WATER STORAGE",
+        "   Reservoir             Capacity       Elevation    Storage",
+        "                 StaID",
+        "TUOLUMNE RIVER",
+        "CHERRY",
+        "               CHV        222,000           ---    876,543        -999",
+        "VALLEY",
+        "DON PEDRO      DNP       3,333,000      765.43 2,345,678          9",
+        "SOUTH COAST",
+        "PYRAMID          PYM      444,000      9,999.99    345,678",
+    ]
+)
+
+
+def test_t16t_res_parser_on_synthetic_layout():
+    frame = cdec.parse_res_report(RES_SAMPLE)
+    assert frame["sta_id"].tolist() == ["EXC", "CHV", "DNP", "PYM"]
+    assert frame["capacity_af"].tolist() == [1111000, 222000, 3333000, 444000]
+    assert frame["basin_heading"].tolist() == ["MERCED RIVER", "TUOLUMNE RIVER", "TUOLUMNE RIVER", "SOUTH COAST"]
+    with pytest.raises(cdec.StopCondition, match="unparsed") as error:
+        cdec.parse_res_report(RES_SAMPLE + "\nODD ROW ABCD     555,000    765,432")
+    assert "765,432" not in str(error.value)
+    with pytest.raises(cdec.StopCondition, match="repeated"):
+        cdec.parse_res_report(RES_SAMPLE + "\nDON PEDRO      DNP       3,333,000")
+
+
+def test_t17t_res_parser_returns_only_id_capacity_and_basin():
+    frame = cdec.parse_res_report(RES_SAMPLE)
+    assert list(frame.columns) == ["sta_id", "capacity_af", "basin_heading"]
+    kept = frame.to_csv(index=False).replace(",", "")
+    for hidden in ("987654", "876543", "2345678", "765.43", "345678\n"):
+        assert hidden not in kept
+
+
+@pytest.mark.skipif(not cdec.RES_PDF.exists(), reason="RES report absent")
+def test_t16t_res_parser_on_real_report():
+    frame = cdec.parse_res_report(cdec.pdf_text(cdec.RES_PDF)).set_index("sta_id")
+    assert {s: int(frame.at[s, "capacity_af"]) for s in cdec.RES_SPOT_VALUES} == {
+        "SHA": 4552000, "ORO": 3424753, "CHV": 273500, "EXC": 1024600, "SNL": 2041000,
+    }
+
+
+def test_t18t_file_set_of_42(tmp_path):
+    for station in cdec.FILE_IDS:
+        (tmp_path / f"{station}.csv").write_text("x")
+    assert len(cdec.check_file_set(tmp_path)) == 42
+    assert len(cdec.GROUP_C) == 13 and set(cdec.GROUP_C) <= set(cdec.FILE_IDS)
+    for station in cdec.GROUP_C:
+        (tmp_path / f"{station}.csv").unlink()
+        with pytest.raises(cdec.StopCondition, match=station):
+            cdec.check_file_set(tmp_path)
+        (tmp_path / f"{station}.csv").write_text("x")
+
+
+def test_t19t_panel24_members():
+    expected = set(cdec.GROUP_A + cdec.GROUP_B) - {"INV", "CFW", "PAR"}
+    assert set(cdec.PANEL24) == expected and len(cdec.PANEL24) == 24
+    in_mask = {s: True for s in cdec.PRODUCT_IDS}
+    members = cdec.total_members(list(cdec.PANEL), in_mask)
+    assert members["total_af_panel24"] == list(cdec.PANEL24)
+
+
+def test_t20t_rating_codes_are_missing_and_other_text_stops(tmp_path):
+    day = pd.Timestamp("2000-01-01")
+    for text in ("BRT", "ART", " BRT "):
+        assert np.isnan(cdec.parse_value(text, "X", day))
+    for text in ("brt", "BRTX", "ARF", "N/A"):
+        with pytest.raises(cdec.StopCondition, match="non-numeric"):
+            cdec.parse_value(text, "X", day)
+    path = write_csv(
+        tmp_path / "ANT.csv",
+        [
+            row("ANT", value="BRT"),
+            row("ANT", day="20200102 0000", value="ART"),
+            row("ANT", day="20200103 0000", value="ART"),
+            row("ANT", day="20200104 0000"),
+        ],
+    )
+    frame, info = cdec.load_station(path, "ANT")
+    assert info["rating_codes"] == {"BRT": 1, "ART": 2} and info["missing_value_rows"] == 3
+    assert info["rating_code_days"] == ["2020-01-01", "2020-01-02", "2020-01-03"]
+    assert frame["value"].notna().sum() == 1
+    with pytest.raises(cdec.StopCondition, match="UNITS"):
+        cdec.load_station(write_csv(tmp_path / "ANT.csv", [row("ANT", value="BRT", units="CFS")]), "ANT")
+
+
+def test_manifest_appends_only_declared_inputs(tmp_path):
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "SHA.csv").write_text("a")
+    manifest = tmp_path / "manifest.json"
+    cdec.write_manifest(cdec.manifest_entries(raw), manifest)
+    first = json.loads(manifest.read_text(encoding="utf-8"))
+    (raw / "CHV.csv").write_text("b")
+    assert cdec.write_manifest(cdec.manifest_entries(raw), manifest) is True
+    both = json.loads(manifest.read_text(encoding="utf-8"))
+    assert both[0] == first[0] and both[1]["access_dates"] == "2026-12-16 onward"
+    assert cdec.write_manifest(cdec.manifest_entries(raw), manifest) is False
+    (raw / "XXX.csv").write_text("c")
+    with pytest.raises(cdec.StopCondition, match="XXX.csv"):
+        cdec.write_manifest(cdec.manifest_entries(raw), manifest)
+
+
 def test_ledger_append_is_idempotent(tmp_path):
     path = tmp_path / "ledger.md"
     path.write_text("| Date | Tier |\n|---|---|\n", encoding="utf-8")
-    assert cdec.append_ledger(path) == 4
+    assert cdec.append_ledger(path) == 8
     first = path.read_bytes()
     assert cdec.append_ledger(path) == 0
     assert path.read_bytes() == first
