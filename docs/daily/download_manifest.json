@@ -378,5 +378,15 @@
     "downloaded_at": "2026-12-17T11:25:28+00:00",
     "etag": "\"0bb8ed738ddd1:0\"",
     "last_modified": "Wed, 16 Dec 2026 15:41:34 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2020-07-15",
+    "url": "https://www.caiso.com/outlook/history/20200715/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20200715_fuelsource.csv",
+    "bytes": 17523,
+    "sha256": "ba8296cc6280fc4ac26c12ed3d40eb72b48e4a24be8c77aea8a7bca14496185a",
+    "downloaded_at": "2026-12-17T11:55:24+00:00",
+    "etag": "\"0e68e57e2550aa7db90af788b3d4d81f\"",
+    "last_modified": "Wed, 11 Dec 2024 18:51:49 GMT"
   }
 ]
