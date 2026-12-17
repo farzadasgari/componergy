@@ -26,6 +26,13 @@ EIA930_LOG = OUT_LOGS / "s1f_eia930.json"
 CAISO_RAW_DIR = DATA_RAW / "caiso"
 CAISO_ROBOTS_LOG = OUT_LOGS / "s1g_robots.json"
 CAISO_PROBE_LOG = OUT_LOGS / "s1g_probe.json"
+CAISO_BULK_LOG = OUT_LOGS / "s1g_download.json"
+CAISO_CHECKS_LOG = OUT_LOGS / "s1g_checks.json"
+CAISO_HOURLY_PATH = DATA_PROCESSED / "caiso_fuel_hourly.csv"
+CAISO_HYDRO_FILL_PATH = DATA_PROCESSED / "caiso_hydro_fill.csv"
+CAISO_DEMAND_PATH = DATA_PROCESSED / "caiso_demand_hourly.csv"
+CAISO_R_PATH = DATA_PROCESSED / "caiso_r_hourly.csv"
+CAISO_DEMAND_PROBE_LOG = OUT_LOGS / "s1g_probe_demand.json"
 
 SEASON_MONTHS = (6, 7, 8, 9)
 
