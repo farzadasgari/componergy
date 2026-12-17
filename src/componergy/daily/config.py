@@ -23,6 +23,10 @@ EIA930_CISO_PATH = DATA_INTERMEDIATE / "eia930_ciso_rows.csv"
 EIA930_ROBOTS_LOG = OUT_LOGS / "s1f_robots.json"
 EIA930_LOG = OUT_LOGS / "s1f_eia930.json"
 
+CAISO_RAW_DIR = DATA_RAW / "caiso"
+CAISO_ROBOTS_LOG = OUT_LOGS / "s1g_robots.json"
+CAISO_PROBE_LOG = OUT_LOGS / "s1g_probe.json"
+
 SEASON_MONTHS = (6, 7, 8, 9)
 
 BASELINE_START_YEAR = 1951
