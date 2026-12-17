@@ -158,5 +158,225 @@
     "downloaded_at": "2026-12-02T19:08:15+00:00",
     "etag": null,
     "last_modified": "Fri, 19 May 2023 18:44:35 GMT"
+  },
+  {
+    "name": "eia.gov robots.txt",
+    "url": "https://www.eia.gov/robots.txt",
+    "destination": "outputs/daily/logs/s1f_robots.json",
+    "bytes": 718,
+    "sha256": "0e3264650ea99daf72b4aa98233e64b3d1583b1480c2a3755857c41a20743c16",
+    "downloaded_at": "2026-12-17T11:13:52+00:00",
+    "etag": null,
+    "last_modified": "Wed, 22 Oct 2025 10:21:59 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2015_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2015_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2015_Jul_Dec.csv",
+    "bytes": 30973894,
+    "sha256": "865870fbaeb8cc82081707ece53fb3f03b1ef78eab3e63143728c3ef671e629f",
+    "downloaded_at": "2026-12-17T11:14:19+00:00",
+    "etag": "\"8042fba7738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:39:37 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2016_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2016_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2016_Jan_Jun.csv",
+    "bytes": 30566131,
+    "sha256": "19e19e0becf86e9d3984d2e4199e8a77a33671a9cc27967562d383473a85cd10",
+    "downloaded_at": "2026-12-17T11:14:44+00:00",
+    "etag": "\"033f6aa738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:39:42 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2016_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2016_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2016_Jul_Dec.csv",
+    "bytes": 30992986,
+    "sha256": "9c5f376580ac794450d117e371e2694fbe6d53f75eacdf67e8ebe943b2003e5a",
+    "downloaded_at": "2026-12-17T11:15:10+00:00",
+    "etag": "\"8023f1ad738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:39:47 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2017_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2017_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2017_Jan_Jun.csv",
+    "bytes": 30416510,
+    "sha256": "68abe29cd6196bc3c73d1b28531b8a77464615ecbff7e79282c32e52ddb5d981",
+    "downloaded_at": "2026-12-17T11:15:35+00:00",
+    "etag": "\"014ecb0738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:39:52 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2017_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2017_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2017_Jul_Dec.csv",
+    "bytes": 31018149,
+    "sha256": "2097bc2737ffc4e1689f6ed3c5a5f16814187cfafead3e7e672f8342b793d163",
+    "downloaded_at": "2026-12-17T11:16:01+00:00",
+    "etag": "\"804e7b3738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:39:57 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2018_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2018_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2018_Jan_Jun.csv",
+    "bytes": 30287937,
+    "sha256": "d8435a41ee74b7fa234014e3c749eb278fca86fc8dfcc3348a8f0a1607fda296",
+    "downloaded_at": "2026-12-17T11:16:25+00:00",
+    "etag": "\"0f5e1b6738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:02 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2018_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2018_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2018_Jul_Dec.csv",
+    "bytes": 44213835,
+    "sha256": "fadc93f9b574c2460594bc98e7c39014c942233eb1447455cb62c9b0a1a63fc1",
+    "downloaded_at": "2026-12-17T11:17:02+00:00",
+    "etag": "\"07c75ba738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:08 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2019_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2019_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2019_Jan_Jun.csv",
+    "bytes": 43369791,
+    "sha256": "02548d6bc49f3cffba1e66eb83a42e1d40194b1301f0f872baf2945e615af1b0",
+    "downloaded_at": "2026-12-17T11:17:38+00:00",
+    "etag": "\"039be738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:14 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2019_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2019_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2019_Jul_Dec.csv",
+    "bytes": 44134576,
+    "sha256": "5ec5c85be997c6c56bdcf42be3443a4bb6eb0851d704065c11c02eac0d3c48d1",
+    "downloaded_at": "2026-12-17T11:18:13+00:00",
+    "etag": "\"08a9cc1738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:20 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2020_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2020_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2020_Jan_Jun.csv",
+    "bytes": 42970027,
+    "sha256": "fff83ed20365e69933bdd6ebde06afaa8083930c613363c438844b0fd52034cf",
+    "downloaded_at": "2026-12-17T11:18:49+00:00",
+    "etag": "\"01130c5738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:26 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2020_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2020_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2020_Jul_Dec.csv",
+    "bytes": 43635740,
+    "sha256": "47788a718c26eae5a2453e3471c2b9e7d1a11062a0de70e2dca803163de5a754",
+    "downloaded_at": "2026-12-17T11:19:24+00:00",
+    "etag": "\"098c3c8738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:32 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2021_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2021_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2021_Jan_Jun.csv",
+    "bytes": 43073764,
+    "sha256": "40b183f333e0f3edc1b9a2ed48b792eff00fd477915dae79ce5784e862380f7f",
+    "downloaded_at": "2026-12-17T11:19:59+00:00",
+    "etag": "\"01f57cc738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:38 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2021_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2021_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2021_Jul_Dec.csv",
+    "bytes": 43438192,
+    "sha256": "66afadcab6865f74cebd6db82e363a66976846241c040cba66baf240afcd669b",
+    "downloaded_at": "2026-12-17T11:20:34+00:00",
+    "etag": "\"0a6eacf738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:44 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2022_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2022_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2022_Jan_Jun.csv",
+    "bytes": 42567904,
+    "sha256": "d3d315a0c29d9527a1c64cf6ddcdcc5c0b7281fddd99199bd70f06d242e503d5",
+    "downloaded_at": "2026-12-17T11:21:09+00:00",
+    "etag": "\"80c316d4738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:51 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2022_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2022_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2022_Jul_Dec.csv",
+    "bytes": 42909865,
+    "sha256": "267575c29ef40f386bcf3bc3993013b9ce13a3a154b89b702559a75dd742976d",
+    "downloaded_at": "2026-12-17T11:21:44+00:00",
+    "etag": "\"804aaad7738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:40:57 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2023_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2023_Jan_Jun.csv",
+    "bytes": 41981693,
+    "sha256": "a0e14e9c07ab4cc1de3e384c7be890b0c61d9de3fe04ad3ae5ec739f1f35ec1b",
+    "downloaded_at": "2026-12-17T11:22:18+00:00",
+    "etag": "\"80d13ddb738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:03 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2023_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2023_Jul_Dec.csv",
+    "bytes": 42574041,
+    "sha256": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2",
+    "downloaded_at": "2026-12-17T11:22:53+00:00",
+    "etag": "\"8058d1de738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:09 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2024_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2024_Jan_Jun.csv",
+    "bytes": 41742812,
+    "sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+    "downloaded_at": "2026-12-17T11:23:27+00:00",
+    "etag": "\"80df64e2738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:15 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2024_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2024_Jul_Dec.csv",
+    "bytes": 47928993,
+    "sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+    "downloaded_at": "2026-12-17T11:24:06+00:00",
+    "etag": "\"8066f8e5738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:21 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2025_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2025_Jan_Jun.csv",
+    "bytes": 47565054,
+    "sha256": "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+    "downloaded_at": "2026-12-17T11:24:45+00:00",
+    "etag": "\"08424ea738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:28 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2025_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2025_Jul_Dec.csv",
+    "bytes": 48256021,
+    "sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+    "downloaded_at": "2026-12-17T11:25:28+00:00",
+    "etag": "\"0bb8ed738ddd1:0\"",
+    "last_modified": "Wed, 16 Dec 2026 15:41:34 GMT"
   }
 ]
