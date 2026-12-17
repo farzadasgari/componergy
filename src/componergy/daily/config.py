@@ -33,6 +33,8 @@ CAISO_HYDRO_FILL_PATH = DATA_PROCESSED / "caiso_hydro_fill.csv"
 CAISO_DEMAND_PATH = DATA_PROCESSED / "caiso_demand_hourly.csv"
 CAISO_R_PATH = DATA_PROCESSED / "caiso_r_hourly.csv"
 CAISO_DEMAND_PROBE_LOG = OUT_LOGS / "s1g_probe_demand.json"
+CAISO_PHASE_D_LOG = OUT_LOGS / "s1g_phase_d.json"
+CAISO_PHASE_D_REPORT = OUT_TABLES / "caiso_phase_d_report.md"
 
 SEASON_MONTHS = (6, 7, 8, 9)
 
