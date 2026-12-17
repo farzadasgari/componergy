@@ -5,6 +5,8 @@ import io
 import socket
 import tokenize
 
+import numpy as np
+import pandas as pd
 import pytest
 
 from componergy.daily import config
@@ -24,6 +26,7 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(socket, "create_connection", refuse)
     monkeypatch.setattr(config, "REPO_ROOT", tmp_path)
     monkeypatch.setattr(config, "CAISO_RAW_DIR", tmp_path / "raw")
+    monkeypatch.setattr(config, "CAISO_BULK_LOG", tmp_path / "logs" / "download.json")
     monkeypatch.setattr(config, "DOWNLOAD_MANIFEST_PATH", tmp_path / "manifest.json")
     monkeypatch.setattr(config, "CAISO_ROBOTS_LOG", tmp_path / "logs" / "robots.json")
     monkeypatch.setattr(config, "CAISO_PROBE_LOG", tmp_path / "logs" / "probe.json")
@@ -176,6 +179,245 @@ def test_html_instead_of_csv_stops():
     with pytest.raises(caiso_fuel.Stop, match="HTML"):
         caiso_fuel.probe(ENVIRON, session=session, sleep=lambda s: None)
     assert not caiso_fuel.raw_path(caiso_fuel.PROBE_DATE).exists()
+
+
+def run_download(days, session, environ=ENVIRON):
+    return caiso_fuel.download(days, environ=environ, session=session, sleep=lambda s: None)
+
+
+def test_date_list():
+    days = caiso_fuel.date_list()
+    assert len(days) == len(set(days)) == 1312 + 244
+    assert days[0] == datetime.date(2018, 6, 1)
+    assert days[-1] == datetime.date(2025, 9, 30)
+
+
+def test_2026_in_the_request_list_stops_before_any_request():
+    session = FakeSession()
+    with pytest.raises(caiso_fuel.Stop):
+        run_download([datetime.date(2020, 7, 15), datetime.date(2026, 6, 1)], session)
+    assert session.urls == []
+
+
+def test_download_records_missing_days_and_does_not_ask_again():
+    good, gone = datetime.date(2020, 7, 1), datetime.date(2020, 7, 2)
+    session = FakeSession(
+        pages={
+            caiso_fuel.history_url(good): FakeResponse(200, CSV, {"Content-Type": "text/csv"}),
+            caiso_fuel.history_url(gone): FakeResponse(404),
+        }
+    )
+    assert run_download([good, gone], session) == 3
+    assert eia930.read_json(config.CAISO_BULK_LOG)["missing"][gone.isoformat()]["status"] == 404
+    again = FakeSession()
+    assert run_download([good, gone], again, environ={}) == 0
+    assert again.urls == []
+
+
+@pytest.mark.parametrize("status", [403, 500])
+def test_refusal_or_repeated_server_error_stops(status):
+    day = datetime.date(2020, 7, 1)
+    session = FakeSession(pages={caiso_fuel.history_url(day): FakeResponse(status)})
+    with pytest.raises(caiso_fuel.Stop):
+        run_download([day], session)
+    assert len(session.urls) == (2 if status == 403 else 1 + eia930.RETRIES + 1)
+
+
+def clock_labels(skip=()):
+    return [f"{m // 60}:{m % 60:02d}" for m in range(0, 1440, 5) if m // 60 not in skip]
+
+
+def frame_of(labels, blank_hour=None):
+    values = pd.DataFrame({"large_hydro": np.arange(len(labels), dtype=float)})
+    if blank_hour is not None:
+        values[[label.startswith(f"{blank_hour}:") for label in labels]] = np.nan
+    return values
+
+
+def test_twelve_values_make_one_hour_labelled_at_its_end():
+    day = datetime.date(2020, 7, 15)
+    labels = clock_labels()
+    hourly = caiso_fuel.hourly_day(day, labels, frame_of(labels))
+    assert len(hourly) == 24
+    assert hourly.index[0] == pd.Timestamp("2020-07-15 08:00")
+    assert hourly["large_hydro"].iloc[0] == np.arange(12).mean()
+    assert hourly["large_hydro"].iloc[1] == np.arange(12, 24).mean()
+    assert set(hourly["n_5min"]) == {12}
+
+
+def test_trailing_midnight_row_of_the_next_day_is_dropped():
+    day = datetime.date(2020, 7, 15)
+    labels = clock_labels() + ["0:00"]
+    values = frame_of(labels)
+    hourly = caiso_fuel.hourly_day(day, labels, values)
+    assert set(hourly["n_5min"]) == {12}
+    assert hourly["large_hydro"].iloc[0] == np.arange(12).mean()
+    with pytest.raises(caiso_fuel.Stop):
+        caiso_fuel.hourly_day(day, ["0:00", "0:00", "0:05"], frame_of([0, 1, 2]))
+
+
+def test_spring_forward_day_has_23_unique_hours():
+    day = datetime.date(2020, 3, 8)
+    labels = clock_labels()
+    hourly = caiso_fuel.hourly_day(day, labels, frame_of(labels, blank_hour=2))
+    assert len(hourly) == 23
+    assert hourly.index.is_unique
+    assert set(hourly["n_5min"]) == {12}
+    with pytest.raises(caiso_fuel.Stop):
+        caiso_fuel.hourly_day(day, labels, frame_of(labels))
+
+
+def test_fall_back_day_has_25_hours_and_the_ambiguous_ones_are_empty():
+    day = datetime.date(2020, 11, 1)
+    labels = clock_labels()
+    hourly = caiso_fuel.hourly_day(day, labels, frame_of(labels))
+    assert len(hourly) == 25
+    assert hourly.index.is_unique
+    empty = hourly.index[hourly["n_5min"] == 0]
+    assert list(empty) == [pd.Timestamp("2020-11-01 09:00"), pd.Timestamp("2020-11-01 10:00")]
+    assert hourly["large_hydro"].isna().sum() == 2
+
+
+def test_day_file_is_read_with_snake_case_names(tmp_path):
+    path = tmp_path / "day.csv"
+    path.write_bytes(b"Time,Natural gas,Large hydro\n0:00,1,\n")
+    labels, values = caiso_fuel.read_day(path)
+    assert labels == ["0:00"]
+    assert list(values.columns) == ["natural_gas", "large_hydro"]
+    path.write_bytes(b"Time,Natural gas\n0:00,x\n")
+    with pytest.raises(caiso_fuel.Stop):
+        caiso_fuel.read_day(path)
+
+
+def test_shift_detection_finds_one_hour():
+    index = pd.date_range("2019-07-01", periods=400, freq="h")
+    base = pd.Series(np.random.default_rng(42).normal(size=400), index=index)
+    late = caiso_fuel.shift_series(base, -1)
+    correlations, hours = caiso_fuel.shift_correlations(base, late)
+    assert caiso_fuel.best_shift(correlations) == 1
+    assert correlations[1] == pytest.approx(1.0)
+    assert hours > 390
+    assert caiso_fuel.best_shift({-1: 0.5, 0: 0.9, 1: 0.9}) is None
+
+
+def test_low_or_conflicting_shift_stops():
+    names = [*caiso_fuel.SHIFT_WINDOWS, "pooled"]
+    good = {"window": names, "best_shift": [0, 0, 0], "r_shift_+0": [0.95, 0.95, 0.95]}
+    assert caiso_fuel.chosen_shift(pd.DataFrame(good)) == 0
+    for change in ({"best_shift": [0, 1, 0]}, {"r_shift_+0": [0.95, 0.85, 0.95]}):
+        with pytest.raises(caiso_fuel.Stop):
+            caiso_fuel.chosen_shift(pd.DataFrame({**good, **change}))
+
+
+def test_fill_uses_only_the_declared_offset():
+    table = pd.DataFrame(
+        {"halfyear": ["2019H1", "2019H2", "2020H2", "2021H1"], "median_eia_minus_caiso_mw": [900.0, 10.0, 30.0, 900.0]}
+    )
+    offset = caiso_fuel.adjacent_offset(table, "median_eia_minus_caiso_mw")
+    assert offset == 20.0
+    part = pd.Series(100.0, index=pd.date_range("2019-10-01 20:00", "2019-10-02 01:00", freq="h"))
+    hours = caiso_fuel.gap_hours()
+    fill = caiso_fuel.gap_fill(part, offset, "hydro_mw", "rule", hours)
+    assert fill["utc_time"].min() == caiso_fuel.GAP_FIRST
+    assert set(fill["hydro_mw"]) == {120.0}
+    eia = pd.Series([1.0, np.nan, np.nan], index=pd.to_datetime(["2019-10-01 21:00", "2019-10-01 22:00", "2021-01-01 00:00"]))
+    out = caiso_fuel.with_fill(eia, fill.set_index("utc_time")["hydro_mw"], hours)
+    assert out.iloc[0] == 1.0 and out.iloc[1] == 120.0 and np.isnan(out.iloc[2])
+
+
+def test_jjas_grid_starts_in_july_2018():
+    grid = caiso_fuel.jjas_grid()
+    assert grid.is_unique
+    assert grid[0] == pd.Timestamp("2018-07-01 08:00")
+    assert len(grid) == (92 + 7 * 122) * 24
+
+
+def test_demand_files_are_a_separate_kind():
+    day = datetime.date(2020, 7, 15)
+    assert caiso_fuel.history_url(day, "demand").endswith("/outlook/history/20200715/demand.csv")
+    assert caiso_fuel.raw_path(day, "demand") != caiso_fuel.raw_path(day)
+    session = FakeSession(pages={caiso_fuel.history_url(day, "demand"): FakeResponse(404)})
+    assert caiso_fuel.download([day], environ=ENVIRON, session=session, sleep=lambda s: None, kind="demand") == 2
+    log = eia930.read_json(config.CAISO_BULK_LOG)
+    assert day.isoformat() in log["missing_demand"]
+    assert "missing" not in log
+
+
+def test_demand_column_and_clock_match():
+    assert caiso_fuel.demand_column(["day_ahead_forecast", "current_demand"]) == "current_demand"
+    assert caiso_fuel.demand_column(["current_demand", "demand_response"]) == "current_demand"
+    with pytest.raises(caiso_fuel.Stop):
+        caiso_fuel.demand_column(["day_ahead_forecast"])
+    labels = clock_labels()
+    assert caiso_fuel.clock_of(labels + ["00:00"]) == caiso_fuel.clock_of(labels)
+
+
+def stamped(days, shift_from, shifts):
+    index = pd.date_range("2022-06-01 08:00", periods=24 * days, freq="h")
+    date = caiso_fuel.local_start(index).normalize()
+    truth = pd.Series(np.random.default_rng(42).normal(size=len(index) + 48),
+                      index=pd.date_range(index[0] - pd.Timedelta(hours=24), periods=len(index) + 48, freq="h"))
+    k = np.where(date < pd.Timestamp(shift_from), shifts[0], shifts[1])
+    values = truth.reindex(index - pd.to_timedelta(k, unit="h")).to_numpy()
+    return pd.Series(values, index=index), truth, date
+
+
+def test_change_date_is_found_to_the_day_and_restamping_restores_the_clock():
+    stamps, truth, date = stamped(40, "2022-06-15", (-1, 0))
+    daily = caiso_fuel.daily_shift(stamps, truth, date)
+    periods = caiso_fuel.periods_of(daily)
+    assert [p["shift"] for p in periods] == [-1, 0]
+    assert periods[1]["first_day"] == pd.Timestamp("2022-06-15")
+    assert periods[1]["last_day_before"] == pd.Timestamp("2022-06-14")
+    aligned = caiso_fuel.restamp(stamps, date, periods)
+    assert aligned.index.is_unique
+    correlations, _ = caiso_fuel.shift_correlations(aligned, truth)
+    assert caiso_fuel.best_shift(correlations) == 0
+    assert correlations[0] > 0.99
+
+
+def test_isolated_odd_days_do_not_make_a_period():
+    days = pd.date_range("2021-01-01", periods=30, freq="D")
+    daily = pd.Series(0, index=days)
+    daily.iloc[[5, 6, 20]] = 1
+    assert [p["shift"] for p in caiso_fuel.periods_of(daily)] == [0]
+    with pytest.raises(caiso_fuel.Stop):
+        caiso_fuel.periods_of(pd.Series([0, 1] * 10, index=days[:20]))
+
+
+def test_solar_weighted_time_gives_the_same_shift():
+    index = pd.date_range("2022-06-01 08:00", periods=72, freq="h")
+    hour = caiso_fuel.local_start(index).hour
+    truth = pd.Series(np.clip(np.sin((hour - 6) / 12 * np.pi), 0, None) * 100, index=index)
+    late = caiso_fuel.shift_series(truth, 1).reindex(index).fillna(0.0)
+    found = caiso_fuel.solar_time_shift(late, truth, caiso_fuel.local_start(index).normalize())
+    assert set(found) == {1}
+
+
+def test_caiso_only_r_and_closure():
+    index = pd.date_range("2024-07-01 08:00", periods=2, freq="h")
+    caiso = pd.DataFrame({name: 1.0 for name in (*caiso_fuel.R_SUPPLY, *caiso_fuel.R_REST)}, index=index)
+    caiso.loc[index[1], "other"] = np.nan
+    demand = pd.DataFrame({"demand": [20.0, 20.0]}, index=index)
+    out = caiso_fuel.caiso_r(caiso, demand)
+    assert out["r_caiso_mw"].iloc[0] == 20.0 - 9
+    assert out["closure_caiso_mw"].iloc[0] == 20.0 - 9 - 4
+    assert out.iloc[1].isna().all()
+
+
+def test_gas_screen_ranks_the_december_2023_step():
+    index = pd.date_range("2023-06-01 08:00", "2024-10-01 06:00", freq="h")
+    caiso = pd.DataFrame({"natural_gas": 90.0, "other": 10.0, "n_5min": 12}, index=index)
+    caiso.loc[caiso_fuel.local_start(index) >= pd.Timestamp("2023-12-01"), "other"] = 30.0
+    table, result = caiso_fuel.gas_screen(caiso)
+    assert len(table) == 16
+    assert result["n_changes"] == 15
+    assert result["rank_abs"] == 1
+    assert result["change_nov_to_dec_2023_pct_points"] == 15.0
+    assert result["share_zero_every_month"] is False
+    _, empty = caiso_fuel.gas_screen(caiso.assign(other=0.0))
+    assert empty["share_zero_every_month"] is True
+    assert empty["rank_abs"] is None
 
 
 def test_no_comments_or_docstrings():
