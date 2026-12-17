@@ -22,7 +22,12 @@ from componergy.daily.data import atomic
 
 GROUP_A = ("SHA", "ORO", "BER", "ALM", "FOL", "BUL", "NML", "DNP", "EXC", "MIL", "CMN", "PNF", "ISB")
 GROUP_B = ("UNV", "WHI", "HHL", "BLB", "INV", "FMD", "CFW", "HTH", "NHG", "PAR", "BUC", "HID", "TRM", "SCC")
-PANEL = GROUP_A + GROUP_B
+GROUP_C = ("CHV", "BRD", "DAV", "ENG", "LON", "TUL", "DON", "FRD", "ICH", "LBS", "KES", "ANT", "NAT")
+PANEL = GROUP_A + GROUP_B + GROUP_C
+PANEL24 = (
+    "SHA", "ORO", "BER", "ALM", "FOL", "BUL", "NML", "DNP", "EXC", "MIL", "CMN", "PNF", "ISB",
+    "UNV", "WHI", "HHL", "BLB", "FMD", "HTH", "NHG", "BUC", "HID", "TRM", "SCC",
+)
 SNL = "SNL"
 SWV = "SWV"
 SAN_LUIS_DUPLICATES = ("LUS", "SLF")
@@ -84,10 +89,19 @@ GLITCH_WINDOW = (pd.Timestamp("1990-09-09"), pd.Timestamp("1990-09-22"))
 
 ACCESS = "manual browser download"
 ACCESS_DATES = "2026-12-02 to 2026-12-03"
+NEW_ACCESS_DATES = "2026-12-16 onward"
+RES_PDF_NAME = "cdec_reservoir_storage_summary.pdf"
+NEW_INPUT_NAMES = frozenset([f"{station}.csv" for station in GROUP_C] + [RES_PDF_NAME])
+CAPACITY_SOURCE = "CDEC RES report, 2026-12-15"
+RES_SPOT_VALUES = {"SHA": 4552000, "ORO": 3424753, "CHV": 273500, "EXC": 1024600, "SNL": 2041000}
+RES_COLUMNS = ["sta_id", "capacity_af", "basin_heading"]
+CAUSALITY_CUTS = 50
+RATING_CODES = ("BRT", "ART")
 
 RAW_DIR = config.DATA_RAW / "cdec"
 REPORT_PDF = RAW_DIR / "meta" / "cdec_daily_reservoir_stations.pdf"
 MASK_PATH = config.DATA_INTERMEDIATE / "huc4_ca_mask.geojson"
+RES_PDF = RAW_DIR / "meta" / RES_PDF_NAME
 MANIFEST_PATH = config.DOCS_DAILY / "cdec_manual_manifest.json"
 LEDGER_PATH = config.DOCS_DAILY / "forking_paths.md"
 LOG_PATH = config.OUT_LOGS / "s1e_cdec_offline.json"
@@ -109,6 +123,7 @@ TABLES = {
         "cleaning_counts",
         "annual_max",
         "completeness",
+        "res_capacity",
     )
 }
 
@@ -130,6 +145,9 @@ PAGE_HEADER = re.compile(r"^\s*STATION\s+ID\s+LATITUDE\s+LONGITUDE\s+COUNTY\s+OP
 BASIN_LINE = re.compile(r"^ \S")
 SEGMENT = re.compile(r"\S+(?: \S+)*")
 NUMBER = re.compile(r"^[+-]?(\d+(\.\d*)?|\.\d+)$")
+RES_ROW = re.compile(r"(?<![A-Z0-9])(?P<id>(?=\d{0,2}[A-Z])[A-Z0-9]{3})\s+(?P<capacity>\d{1,3}(?:,\d{3})+)(?!\S)")
+RES_BASIN = re.compile(r"^(?P<basin>[A-Z][A-Z .'&-]* (?:RIVER|CREEK|COAST))\s*$")
+RES_DATA_LIKE = re.compile(r"\d{1,3}(?:,\d{3})+|---")
 
 
 class StopCondition(Exception):
@@ -174,7 +192,7 @@ def manifest_entries(raw_dir):
             "bytes": path.stat().st_size,
             "sha256": sha256_of(path),
             "access": ACCESS,
-            "access_dates": ACCESS_DATES,
+            "access_dates": NEW_ACCESS_DATES if path.name in NEW_INPUT_NAMES else ACCESS_DATES,
         }
         for path in input_files(raw_dir)
     ]
@@ -183,16 +201,17 @@ def manifest_entries(raw_dir):
 def write_manifest(entries, path):
     path = Path(path)
     if path.exists():
-        previous = {e["path"]: e for e in json.loads(path.read_text(encoding="utf-8"))}
+        recorded = json.loads(path.read_text(encoding="utf-8"))
+        previous = {e["path"]: e for e in recorded}
         current = {e["path"]: e for e in entries}
-        differing = sorted(
-            name
-            for name in set(previous) | set(current)
-            if name not in previous or name not in current or previous[name]["sha256"] != current[name]["sha256"]
-        )
+        differing = [name for name in previous if current.get(name) != previous[name]]
+        added = [e for e in entries if e["path"] not in previous]
+        differing += [e["path"] for e in added if Path(e["path"]).name not in NEW_INPUT_NAMES]
         if differing:
-            raise StopCondition(f"files differ from {path.name}: {differing}")
-        return False
+            raise StopCondition(f"files differ from {path.name}: {sorted(differing)}")
+        if not added:
+            return False
+        entries = recorded + added
     atomic.write_text(json.dumps(entries, indent=2) + "\n", path)
     return True
 
@@ -240,7 +259,7 @@ def is_missing_text(text):
 
 def parse_value(text, station, day):
     text = text.strip()
-    if is_missing_text(text):
+    if is_missing_text(text) or text in RATING_CODES:
         return np.nan
     stripped = text.replace(",", "")
     if not NUMBER.match(stripped):
@@ -279,6 +298,8 @@ def load_station(path, station):
         "duplicate_rows_collapsed": int(frame.index.duplicated().sum()),
         "rows_before_1990": int((frame.index < FIRST_DAY).sum()),
         "data_flags": {k or "blank": int(v) for k, v in sorted(frame["flag"].value_counts().items())},
+        "rating_codes": {code: int((frame["text"] == code).sum()) for code in RATING_CODES},
+        "rating_code_days": [f"{d:%Y-%m-%d}" for d in sorted(frame.index[frame["text"].isin(RATING_CODES)])],
     }
     frame = frame[~frame.index.duplicated()]
     info["days_without_row"] = int(len(DAYS.difference(frame.index)))
@@ -358,8 +379,13 @@ def short_gaps(series, max_gap):
 
 
 def forward_fill(series, max_gap=FILL_DAYS):
-    fill = short_gaps(series, max_gap)
-    return series.where(~fill, series.ffill()), fill
+    carried = series.ffill(limit=max_gap)
+    return carried, series.isna() & carried.notna()
+
+
+def causality_failures(series, cuts, max_gap=FILL_DAYS):
+    filled, _ = forward_fill(series, max_gap)
+    return [int(d) for d in cuts if not forward_fill(series.iloc[:d], max_gap)[0].equals(filled.iloc[:d])]
 
 
 def linear_fill(series, max_gap=FILL_DAYS):
@@ -522,6 +548,7 @@ def total_members(main, in_mask):
         "total_af_groupA": group_a,
         "total_af_groupA_noBER_ff31": [s for s in group_a if s != "BER"],
         "total_af_noISB_SCC": [s for s in main if s not in ("ISB", "SCC")],
+        "total_af_panel24": list(PANEL24),
     }
 
 
@@ -543,6 +570,7 @@ def build_totals(cleaned, filled, fill_flags, members):
     totals["total_af_groupA"] = total_of(filled, members["total_af_groupA"])
     totals["total_af_groupA_noBER_ff31"] = total_of(ff31, members["total_af_groupA_noBER_ff31"])
     totals["total_af_noISB_SCC"] = total_of(filled, members["total_af_noISB_SCC"])
+    totals["total_af_panel24"] = total_of(filled, members["total_af_panel24"])
     return totals, ff31
 
 
@@ -556,6 +584,54 @@ def correlations(first, second, window):
         "r_levels": float(levels["a"].corr(levels["b"])) if len(levels) > 1 else None,
         "days_changes": int(len(changes)),
         "r_7day_changes": float(changes["a"].corr(changes["b"])) if len(changes) > 1 else None,
+    }
+
+
+def median_ratio(first, second, window):
+    ratio = (first / second).loc[window[0] : window[1]].dropna()
+    return float(ratio.median()) if len(ratio) else None
+
+
+def capacity_findings(meta, capacity, main):
+    inside = set(meta.loc[meta["in_mask"].fillna(False).astype(bool), "station_id"])
+    main_listed = [s for s in main if s in capacity]
+    others = sorted(s for s in inside if s in capacity and s not in main and s != SNL)
+    unlisted = sorted(inside - set(capacity))
+    main_total = sum(capacity[s] for s in main_listed)
+    other_total = sum(capacity[s] for s in others)
+    return {
+        "main_set_capacity_af": int(main_total),
+        "main_set_without_capacity": [s for s in main if s not in capacity],
+        "in_mask_res_not_in_main": {s: int(capacity[s]) for s in others},
+        "in_mask_res_not_in_main_capacity_af": int(other_total),
+        "share_of_main_set_capacity": other_total / main_total if main_total else None,
+        "in_mask_not_in_res_count": len(unlisted),
+        "in_mask_not_in_res": unlisted,
+    }
+
+
+def fill_change(cleaned, fill_flags, filled, main):
+    old = {s: short_gaps(cleaned[s], FILL_DAYS) for s in cleaned.columns}
+    days = {}
+    for station in cleaned.columns:
+        new = fill_flags[station].astype(bool)
+        days[station] = {
+            "newly_filled": int((new & ~old[station]).sum()),
+            "no_longer_filled": int((old[station] & ~new).sum()),
+        }
+    before = pd.DataFrame(
+        {s: cleaned[s].where(~old[s], cleaned[s].ffill()) for s in main}, index=cleaned.index
+    )
+    first = total_of(before, main)
+    second = total_of(filled, main)
+    change = ((second - first).abs() / first).dropna()
+    return {
+        "days_changed": days,
+        "total_af_max_relative_change": float(change.max()) if len(change) else None,
+        "total_af_max_change_date": f"{change.idxmax():%Y-%m-%d}" if len(change) else None,
+        "total_af_days_compared": int(len(change)),
+        "total_af_days_gained": int((first.isna() & second.notna()).sum()),
+        "total_af_days_lost": int((first.notna() & second.isna()).sum()),
     }
 
 
@@ -684,6 +760,30 @@ def fix_coordinates(stations):
     return stations, notes
 
 
+def parse_res_report(text):
+    rows = []
+    problems = []
+    basin = ""
+    for number, line in enumerate(text.split("\n"), start=1):
+        line = line.replace("\f", "").rstrip()
+        match = RES_ROW.search(line)
+        if match:
+            rows.append((match["id"], int(match["capacity"].replace(",", "")), basin))
+            continue
+        heading = RES_BASIN.match(line)
+        if heading:
+            basin = heading["basin"]
+        elif RES_DATA_LIKE.search(line):
+            problems.append(number)
+    if problems:
+        raise StopCondition(f"RES report: unparsed data rows at text lines {problems}")
+    frame = pd.DataFrame(rows, columns=RES_COLUMNS)
+    repeated = sorted(set(frame.loc[frame["sta_id"].duplicated(), "sta_id"]))
+    if frame.empty or repeated:
+        raise StopCondition(f"RES report: {len(frame)} rows, repeated StaID {repeated}")
+    return frame
+
+
 def require_panel_rows(stations):
     wanted = PANEL + (SNL,)
     counts = stations["station_id"].value_counts()
@@ -695,11 +795,13 @@ def require_panel_rows(stations):
         raise StopCondition(f"panel or SNL without coordinates: {sorted(missing['station_id'])}")
 
 
-def station_role(station):
+def station_role(station, in_mask=True):
     if station in GROUP_A:
         return "panel_A"
     if station in GROUP_B:
         return "panel_B"
+    if station in GROUP_C:
+        return "panel_C" if in_mask else "group_C_out_of_mask"
     if station == SNL:
         return "snl_sensitivity"
     if station in SAN_LUIS_DUPLICATES:
@@ -752,14 +854,14 @@ def pdf_text(path):
     return result.stdout.decode("utf-8")
 
 
-def with_capacity_columns(table):
+def with_capacity_columns(table, capacity):
     out = table.copy()
-    out["approx_capacity_af"] = ""
-    out["capacity_source"] = ""
+    out["approx_capacity_af"] = [str(capacity[s]) if s in capacity else "" for s in out["station_id"]]
+    out["capacity_source"] = [CAPACITY_SOURCE if s in capacity else "" for s in out["station_id"]]
     return out
 
 
-def station_tables(meta):
+def station_tables(meta, capacity):
     listed = ["station_id", "name", "operator", "latitude", "longitude", "county", "huc4", "role"]
     inside = meta["in_mask"].fillna(False).astype(bool)
     outside = meta["in_mask"].notna() & ~inside
@@ -767,8 +869,8 @@ def station_tables(meta):
     near = meta[outside & (meta["km_to_mask_boundary"] <= NEAR_MASK_KM)]
     return {
         "station_meta": meta,
-        "in_mask_not_in_panel": with_capacity_columns(meta[inside & ~meta["station_id"].isin(PANEL)][listed]),
-        "panel_capacity": with_capacity_columns(panel[listed]),
+        "in_mask_not_in_panel": with_capacity_columns(meta[inside & ~meta["station_id"].isin(PANEL)][listed], capacity),
+        "panel_capacity": with_capacity_columns(panel[listed], capacity),
         "near_mask": near,
     }
 
@@ -838,6 +940,34 @@ LEDGER_ROWS = (
         "None",
         "SNL enters total_af_plusSNL only",
     ),
+    (
+        "2026.12.16",
+        "T0",
+        "D5 station set, option C: the pre-declared 10% rule (2026.12.14, decided before the omitted list was seen) could not be checked from CDEC sources, because the station reports carry no capacity. An unverified estimate put the omitted share near 18%, so the pre-declared fallback was taken: every in-mask station in CDEC's Daily Reservoir Storage Summary was added (13 stations), under unchanged mask and admission rules. ALM, HHL and FMD stay in the panel.",
+        "No outcome data",
+        "D5 station set extended by group C",
+    ),
+    (
+        "2026.12.16",
+        "T0",
+        "CLN6 made causal (forward fill of up to 7 days, whatever follows), after CC noted on 2026.12.14 that the S1e fill depended on later data. CLN4 and CLN5 use later data, but they are quality control on the raw record and create no values (S1e section 2a).",
+        "No outcome data",
+        "D5 gap fill rule",
+    ),
+    (
+        "2026.12.16",
+        "T0",
+        "R7 note: the RES report page shows storage for 2026-12-15. Only its capacity column is used. Claude saw a few 2026-12-15 storage values while checking the report layout and did not use them. To be listed in the freeze attestation.",
+        "No grid outcome (post-lock reservoir storage values seen, not used)",
+        "Only StaID and capacity are parsed from the RES report",
+    ),
+    (
+        "2026.12.16",
+        "T0",
+        "26 CDEC rating-table codes (BRT/ART, read as below/above rating table) in FRD and ANT, 1995-2000, treated as missing; all fall before the 2001-2025 baseline and admission years.",
+        "No outcome data",
+        "CLN1 treats BRT and ART VALUE tokens as missing; any other non-numeric text stays a STOP",
+    ),
 )
 
 
@@ -854,7 +984,7 @@ def append_ledger(path, rows=LEDGER_ROWS):
 
 
 def figure(totals, observed, filled_flags, baseline, path):
-    fig, (top, bottom) = plt.subplots(2, 1, figsize=(15, 12), height_ratios=[2, 3], sharex=False)
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(15, 14), height_ratios=[2, 4], sharex=False)
     for column, label in (("total_af", "main set"), ("total_af_plusSNL", "main set plus SNL"), ("total_af_groupA", "group A")):
         top.plot(totals.index, totals[column] / 1e6, linewidth=0.8, label=label)
     top.axvspan(pd.Timestamp(f"{baseline[0]}-01-01"), pd.Timestamp(f"{baseline[1]}-12-31"), color="0.9", label="baseline")
@@ -904,10 +1034,10 @@ def run():
 
     paths = check_file_set(RAW_DIR)
     entries = manifest_entries(RAW_DIR)
-    write_manifest(entries, MANIFEST_PATH)
     for path in paths:
         check_header(path)
     out["obs_date_2026_01_01"] = date_guard(paths)
+    out["manifest_written"] = write_manifest(entries, MANIFEST_PATH)
     frames, infos = {}, {}
     for station, path in zip(FILE_IDS, paths):
         frames[station], infos[station] = load_station(path, station)
@@ -923,16 +1053,27 @@ def run():
         f"{r.station_id}: {r.county!r}" for r in stations.itertuples() if r.county and r.county not in known
     )
     require_panel_rows(stations)
+    res = parse_res_report(pdf_text(RES_PDF))
+    atomic.write_csv(res, TABLES["res_capacity"], index=False)
+    out["res_capacity"] = res
+    capacity = dict(zip(res["sta_id"], res["capacity_af"].astype(int)))
     meta = mask_test(stations, gpd.read_file(MASK_PATH))
-    meta["role"] = meta["station_id"].map(station_role)
+    inside = meta["in_mask"].fillna(False).astype(bool)
+    meta["role"] = [station_role(s, m) for s, m in zip(meta["station_id"], inside)]
     out["meta"] = meta
-    for name, table in station_tables(meta).items():
+    for name, table in station_tables(meta, capacity).items():
         atomic.write_csv(table, TABLES[name], index=False)
+    out["res_not_in_station_report"] = sorted(set(capacity) - set(meta["station_id"]))
+    known_ids = set(PANEL) | {SNL} | set(SAN_LUIS_DUPLICATES)
+    unexpected = sorted(set(meta.loc[inside, "station_id"]) & set(capacity) - known_ids)
+    if unexpected:
+        raise StopCondition(f"in-mask RES stations outside the panel: {unexpected}")
     pairs = duplicate_pairs(meta)
     if pairs:
         raise StopCondition(f"possible duplicate panel stations: {pairs}")
     in_mask = {s: bool(meta.loc[meta["station_id"] == s, "in_mask"].iloc[0]) for s in PANEL + (SNL,)}
     out["in_mask"] = in_mask
+    out["group_C_out_of_mask"] = [s for s in GROUP_C if not in_mask[s]]
 
     raw, cleaned, step, filled, fill_flags = {}, {}, {}, {}, {}
     removed, low_runs, counts_rows, annual, completeness = [], [], [], [], []
@@ -954,6 +1095,7 @@ def run():
                 "rows_before_1990": info["rows_before_1990"],
                 "duplicate_rows_collapsed": info["duplicate_rows_collapsed"],
                 "cln1_missing_rows": info["missing_value_rows"],
+                **{f"cln1_{code.lower()}_rows": info["rating_codes"][code] for code in RATING_CODES},
                 **counts,
                 "removed_total": int((step[station] != "").sum()),
                 "cln6_filled_days": int(fill_flags[station].sum()),
@@ -963,6 +1105,11 @@ def run():
                 "obs_date_2026_01_01_rows": out["obs_date_2026_01_01"][station],
             }
         )
+    out["rating_codes"] = {
+        s: {**infos[s]["rating_codes"], "first": infos[s]["rating_code_days"][0], "last": infos[s]["rating_code_days"][-1]}
+        for s in FILE_IDS
+        if infos[s]["rating_code_days"]
+    }
     removed_columns = [
         "station", "date", "raw_value", "step", "previous_valid_date", "previous_valid_value",
         "next_valid_date", "next_valid_value", "data_flag",
@@ -1009,6 +1156,8 @@ def run():
     out["C_groupA_noBER_ff31"] = share_nober
 
     findings = []
+    if out["group_C_out_of_mask"]:
+        findings.append(f"group C stations outside the mask, in no total: {out['group_C_out_of_mask']}")
     snl_share = yearly_share(filled, [SNL], ADMISSION_YEARS)
     usable = {name: True for name in members}
     usable["total_af_plusSNL"] = in_mask[SNL] and passes_years(snl_share, ADMISSION_YEARS)
@@ -1028,9 +1177,22 @@ def run():
 
     sensitivities = [c for c in members if c != "total_af"]
     out["vs_sensitivity"] = {c: correlations(totals["total_af"], totals[c], ANALYSIS_WINDOW) for c in sensitivities}
+    out["vs_sensitivity"]["total_af_panel24"]["median_ratio"] = median_ratio(
+        totals["total_af"], totals["total_af_panel24"], ANALYSIS_WINDOW
+    )
+    out["capacity_findings"] = capacity_findings(meta, capacity, main)
+    out["fill_change"] = fill_change(cleaned, fill_flags, filled, main)
+    random = np.random.default_rng(0)
+    cuts = random.integers(1, len(DAYS), CAUSALITY_CUTS)
+    out["causality_failures"] = {s: bad for s in PRODUCT_IDS if (bad := causality_failures(cleaned[s], cuts))}
+    if out["causality_failures"]:
+        raise StopCondition(f"A13 causality failed: {out['causality_failures']}")
+    spot = {s: capacity.get(s) for s in RES_SPOT_VALUES}
+    out["res_spot"] = spot
+    if spot != RES_SPOT_VALUES:
+        raise StopCondition(f"A14 RES spot values differ: {spot}")
     swv = correlations(totals["total_af"], filled[SWV], SWV_WINDOW)
-    ratio = (totals["total_af"] / filled[SWV]).loc[SWV_WINDOW[0] : SWV_WINDOW[1]].dropna()
-    swv["median_ratio"] = float(ratio.median()) if len(ratio) else None
+    swv["median_ratio"] = median_ratio(totals["total_af"], filled[SWV], SWV_WINDOW)
     out["vs_swv"] = swv
     out["linear_max_relative_difference"] = {
         "all_days": relative_difference(totals),
@@ -1040,8 +1202,10 @@ def run():
     out["removed_vs_exploratory"] = {
         s: {"removed": int(counts_table.at[s, "removed_total"]), "exploratory": EXPLORATORY_REMOVED.get(s, "0 to 12")}
         for s in FILE_IDS
+        if s not in GROUP_C
     }
-    listed = station_tables(meta)["in_mask_not_in_panel"]
+    out["group_C_removed"] = counts_table.loc[list(GROUP_C)].reset_index()
+    listed = station_tables(meta, capacity)["in_mask_not_in_panel"]
     out["in_mask_not_in_panel_count"] = int(len(listed))
 
     previous = {p.name: sha256_of(p) for p in PROCESSED_CSVS if p.exists()}
