@@ -18,6 +18,11 @@ DOCS_DAILY = REPO_ROOT / "docs" / "daily"
 PREREG_PATH = REPO_ROOT / "prereg" / "PREREG.md"
 DOWNLOAD_MANIFEST_PATH = DOCS_DAILY / "download_manifest.json"
 
+EIA930_RAW_DIR = DATA_RAW / "eia930"
+EIA930_CISO_PATH = DATA_INTERMEDIATE / "eia930_ciso_rows.csv"
+EIA930_ROBOTS_LOG = OUT_LOGS / "s1f_robots.json"
+EIA930_LOG = OUT_LOGS / "s1f_eia930.json"
+
 SEASON_MONTHS = (6, 7, 8, 9)
 
 BASELINE_START_YEAR = 1951
