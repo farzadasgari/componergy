@@ -420,6 +420,92 @@ def test_gas_screen_ranks_the_december_2023_step():
     assert empty["rank_abs"] is None
 
 
+def frames(start, periods):
+    index = pd.date_range(start, periods=periods, freq="h")
+    caiso = pd.DataFrame(
+        {
+            "solar": 10.0,
+            "wind": 5.0,
+            "geothermal": 1.0,
+            "biomass": 1.0,
+            "biogas": 1.0,
+            "small_hydro": 2.0,
+            "large_hydro": 8.0,
+            "nuclear": 4.0,
+            "other": 0.0,
+            "natural_gas": 30.0,
+            "coal": 0.0,
+            "imports": 12.0,
+            "batteries": 0.0,
+        },
+        index=index,
+    )
+    demand = pd.DataFrame({"demand": 100.0}, index=index)
+    eia = pd.DataFrame(
+        {
+            "demand": 90.0,
+            "solar": 9.0,
+            "wind": 5.0,
+            "gas": 20.0,
+            "hydro": 7.0,
+            "nuclear": 4.0,
+            "other": 3.0,
+            "interchange": -15.0,
+        },
+        index=index,
+    )
+    return eia, caiso, demand
+
+
+def test_term_differences_are_caiso_minus_eia():
+    eia, caiso, demand = frames("2023-12-12 09:00", 48)
+    differences = caiso_fuel.term_differences(eia, caiso, demand)
+    assert differences.iloc[0].to_dict() == {
+        "demand": 10.0,
+        "solar": 1.0,
+        "wind": 0.0,
+        "natural_gas": 10.0,
+        "hydro": 3.0,
+        "nuclear": 0.0,
+        "net_imports": -3.0,
+    }
+    split = caiso_fuel.differences_split(differences)
+    assert len(split) == 14
+    assert split[split["term"] == "demand"]["hours"].tolist() == [24, 24]
+
+
+def test_r_comparison_drops_blank_other_and_uses_evening_hours():
+    eia, caiso, demand = frames("2021-07-01 08:00", 24 * 10)
+    demand["demand"] += np.arange(len(demand))
+    eia["demand"] += np.arange(len(eia))
+    eia.loc[eia.index[:24], "other"] = np.nan
+    series = caiso_fuel.r_eia(eia, pd.Series(dtype=float), pd.DatetimeIndex([]))
+    table = caiso_fuel.r_comparison(caiso_fuel.caiso_r(caiso, demand)["r_caiso_mw"], series)
+    assert table["window"].tolist() == ["all", "17-21"]
+    assert table["hours"].tolist() == [216, 36]
+    assert table["median_caiso_minus_eia_mw"].tolist() == [6.0, 6.0]
+
+
+def test_demand_response_is_blank_as_zero():
+    day = datetime.date(2022, 7, 1)
+    path = caiso_fuel.raw_path(day, "demand")
+    path.parent.mkdir(parents=True)
+    path.write_text("Time,Current demand,Demand response\n00:00,100,\n00:05,100,20\n01:00,100,\n")
+    out = caiso_fuel.build_demand_response([datetime.date(2022, 6, 3), day])
+    first = out.iloc[0]
+    assert first["with_response"] == 110.0
+    assert first["response"] == 10.0
+    assert out.iloc[1]["response"] == 0.0
+
+
+def test_agreement_limit_counts_cells_over_200():
+    table = pd.DataFrame({"hour": [0, 1], "2019": [250.0, 0.0], "2021": [0.0, -201.0]})
+    out = caiso_fuel.agreement_limit({term: table for term in caiso_fuel.D_RULE_TERMS})
+    assert out["cells_over_limit"].tolist() == [2] * 5
+    assert out["cells_over_limit_2020_2023"].tolist() == [1] * 5
+    assert out["years_over_limit"].iloc[0] == "2019 2021"
+
+
 def test_no_comments_or_docstrings():
     source = inspect.getsource(caiso_fuel)
     tokens = tokenize.generate_tokens(io.StringIO(source).readline)
