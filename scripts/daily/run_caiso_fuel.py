@@ -53,7 +53,7 @@ def report_checks(log):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Probe the CAISO fuel-mix history")
-    parser.add_argument("--phase", choices=("probe", "probe-demand", "download", "check", "b"), default="probe")
+    parser.add_argument("--phase", choices=("probe", "probe-demand", "download", "check", "b", "d"), default="probe")
     args = parser.parse_args(argv)
     try:
         if args.phase == "probe-demand":
@@ -68,6 +68,10 @@ def main(argv=None):
             print(f"[requests] this run: {made}")
         if args.phase in ("check", "b"):
             report_checks(caiso_fuel.check())
+        if args.phase == "d":
+            for title, table in caiso_fuel.phase_d_sections(caiso_fuel.phase_d()):
+                print(f"[{title}]")
+                print(table.to_string(index=False))
         if args.phase != "probe":
             return
         result, requests_made = caiso_fuel.probe()
