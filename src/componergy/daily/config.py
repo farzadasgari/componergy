@@ -38,6 +38,10 @@ CAISO_DEMAND_PROBE_LOG = OUT_LOGS / "s1g_probe_demand.json"
 CAISO_PHASE_D_LOG = OUT_LOGS / "s1g_phase_d.json"
 CAISO_PHASE_D_REPORT = OUT_TABLES / "caiso_phase_d_report.md"
 
+CAISO_EARLY_RAW_DIR = CAISO_RAW_DIR / "renewables_watch"
+CAISO_EARLY_ROBOTS_LOG = OUT_LOGS / "s1i_robots.json"
+CAISO_EARLY_PROBE_LOG = OUT_LOGS / "s1i_probe.json"
+
 CDEC_TOTAL_PATH = DATA_PROCESSED / "cdec_storage_total.csv"
 CDEC_BASELINE_PATH = DATA_PROCESSED / "cdec_baseline.json"
 MONTHLY_CLIMATE_PATH = REPO_ROOT / "data" / "processed" / "california_monthly_climate.nc"
