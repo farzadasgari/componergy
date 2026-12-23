@@ -1,23 +1,99 @@
 import datetime
 import hashlib
 import json
+import logging
 import os
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 import requests
 
 from componergy.daily import config
+from componergy.daily.data import robots
 
 USER_AGENT = "componergy-daily"
 CHUNK_BYTES = 1024 * 1024
+USER_AGENT_ENV = "COMPONERGY_USER_AGENT"
+MAX_REDIRECTS = 5
+REDIRECTS = (301, 302, 303, 307, 308)
+
+LOGGER = logging.getLogger(__name__)
 
 _MANIFEST_LOCK = threading.Lock()
+_ROBOTS_LOCK = threading.Lock()
+_ROBOTS_CACHE = {}
 
 
 class DatasetNotAvailableError(Exception):
     pass
+
+
+class RobotsError(Exception):
+    pass
+
+
+def request_user_agent():
+    value = os.environ.get(USER_AGENT_ENV, "").strip()
+    if not value:
+        raise RobotsError(f"{USER_AGENT_ENV} is not set; no request made")
+    return value
+
+
+def _load_robots(origin, agent, timeout):
+    url = f"{origin}/robots.txt"
+    try:
+        response = requests.get(url, headers={"User-Agent": agent}, timeout=timeout)
+    except requests.RequestException as exc:
+        raise RobotsError(f"{url}: request failed: {type(exc).__name__}")
+    try:
+        status = response.status_code
+        if status == 404:
+            return ""
+        if status != 200:
+            raise RobotsError(f"{url}: HTTP {status}")
+        text = response.content.decode("utf-8", errors="replace")
+        if "html" in response.headers.get("Content-Type", "").lower() or text.lstrip().startswith("<"):
+            raise RobotsError(f"{url}: returned an HTML page, not a robots file")
+        return text
+    finally:
+        response.close()
+
+
+def check_allowed(url, timeout=120):
+    agent = request_user_agent()
+    parts = urlsplit(url)
+    origin = f"{parts.scheme}://{parts.netloc}"
+    with _ROBOTS_LOCK:
+        if origin not in _ROBOTS_CACHE:
+            _ROBOTS_CACHE[origin] = _load_robots(origin, agent, timeout)
+        text = _ROBOTS_CACHE[origin]
+    decision = robots.decide(text, agent, url)
+    LOGGER.info("robots %s %s rule=%s", "allowed" if decision["allowed"] else "disallowed", url, decision["rule"])
+    if not decision["allowed"]:
+        raise RobotsError(f"robots.txt disallows {url}: {decision['rule']}")
+    return agent
+
+
+def _open(url, params, timeout):
+    target = _final_url(url, params)
+    for hop in range(MAX_REDIRECTS + 1):
+        agent = check_allowed(target, timeout)
+        response = requests.get(
+            url if hop == 0 else target,
+            params=params if hop == 0 else None,
+            headers={"User-Agent": agent},
+            stream=True,
+            timeout=timeout,
+            allow_redirects=False,
+        )
+        location = response.headers.get("Location")
+        if response.status_code not in REDIRECTS or not location:
+            return response
+        response.close()
+        target = urljoin(target, location)
+    raise requests.HTTPError(f"too many redirects for {url}")
 
 
 def _repo_relative(path):
@@ -45,20 +121,14 @@ def _now_utc():
 
 
 def _stream_once(url, params, tmp_path, timeout):
-    response = requests.get(
-        url,
-        params=params,
-        headers={"User-Agent": USER_AGENT},
-        stream=True,
-        timeout=timeout,
-    )
+    response = _open(url, params, timeout)
     try:
         status = response.status_code
         if status == 404:
             raise DatasetNotAvailableError(f"404 Not Found: {url}")
         if status == 429 or status >= 500:
             return None, status
-        if status >= 400:
+        if status >= 300:
             raise requests.HTTPError(f"HTTP {status} for {url}")
         digest = hashlib.sha256()
         size = 0
