@@ -4,6 +4,7 @@ import argparse
 from componergy.daily.data import weights
 
 TOLERANCE = 1e-12
+FIRST_RUN = "FIRST RUN"
 
 
 def acceptance(results):
@@ -43,10 +44,18 @@ def acceptance(results):
         ),
         (
             "7 climatology cache reused and weight arrays identical to the previous run",
-            bool(info["reused"]) and results["identical_to_previous"] is True,
+            FIRST_RUN
+            if results["identical_to_previous"] is None
+            else bool(info["reused"]) and results["identical_to_previous"] is True,
             f"reused={info['reused']} identical={results['identical_to_previous']}",
         ),
     ]
+
+
+def status_of(ok):
+    if ok == FIRST_RUN:
+        return FIRST_RUN
+    return "PASS" if ok else "FAIL"
 
 
 def main(argv=None):
@@ -57,7 +66,7 @@ def main(argv=None):
     print(f"[weights] land cells: {results['n_land']}; precipitation units: {results['info']['units']}")
     print(results["sanity"].to_string(index=False))
     for label, ok, detail in acceptance(results):
-        print(f"[acceptance] {'PASS' if ok else 'FAIL'} {label}: {detail}")
+        print(f"[acceptance] {status_of(ok)} {label}: {detail}")
 
 
 if __name__ == "__main__":
