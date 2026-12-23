@@ -1,5 +1,6 @@
 import hashlib
 import json
+import socket
 import threading
 
 import pytest
@@ -16,12 +17,27 @@ class FakeResponse:
         self.headers = headers or {}
         self.closed = False
 
+    @property
+    def content(self):
+        return self.body
+
     def iter_content(self, chunk_size=1):
         for start in range(0, len(self.body), 7):
             yield self.body[start : start + 7]
 
     def close(self):
         self.closed = True
+
+
+@pytest.fixture(autouse=True)
+def gate(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("real network access in a test")
+
+    monkeypatch.setattr(socket, "socket", refuse)
+    monkeypatch.setattr(socket, "create_connection", refuse)
+    monkeypatch.setenv(fetch.USER_AGENT_ENV, "componergy-test (test@example.test)")
+    monkeypatch.setattr(fetch, "_ROBOTS_CACHE", {})
 
 
 @pytest.fixture
@@ -36,11 +52,17 @@ def manifest(tmp_path, monkeypatch):
     return path
 
 
-def install(monkeypatch, responses):
+def install(monkeypatch, responses, robots_response=None, robots_calls=None):
     calls = []
     queue = list(responses)
 
-    def fake_get(url, params=None, headers=None, stream=None, timeout=None):
+    def fake_get(url, params=None, headers=None, stream=None, timeout=None, allow_redirects=True):
+        if url.endswith("/robots.txt"):
+            if robots_calls is not None:
+                robots_calls.append({"url": url, "headers": headers})
+            if isinstance(robots_response, Exception):
+                raise robots_response
+            return robots_response or FakeResponse(404)
         calls.append({"url": url, "params": params, "headers": headers, "stream": stream})
         item = queue.pop(0)
         if isinstance(item, Exception):
@@ -68,7 +90,7 @@ def test_successful_download(tmp_path, monkeypatch, no_sleep):
     assert entry["url"] == "https://example.test/f?a=1"
     assert entry["name"] == "file.bin"
     assert entry["downloaded_at"].endswith("+00:00")
-    assert calls[0]["headers"]["User-Agent"] == "componergy-daily"
+    assert calls[0]["headers"]["User-Agent"] == "componergy-test (test@example.test)"
     assert calls[0]["stream"] is True
 
 
@@ -187,3 +209,63 @@ def test_fetch_and_record_twice_keeps_one_entry(tmp_path, manifest, monkeypatch,
     fetch.fetch_and_record("https://example.test/f", destination)
     assert manifest.read_text() == before
     assert len(json.loads(before)) == 1
+
+
+DENY = b"User-agent: *\nDisallow: /private\n"
+
+
+def test_robots_fetched_once_per_host_and_404_allows(tmp_path, monkeypatch, no_sleep, caplog):
+    robots_calls = []
+    calls = install(monkeypatch, [FakeResponse(200, b"a"), FakeResponse(200, b"b")], robots_calls=robots_calls)
+    with caplog.at_level("INFO", logger=fetch.__name__):
+        fetch.fetch_file("https://example.test/a", tmp_path / "a")
+        fetch.fetch_file("https://example.test/b", tmp_path / "b")
+    assert [c["url"] for c in robots_calls] == ["https://example.test/robots.txt"]
+    assert len(calls) == 2
+    assert "robots allowed https://example.test/a" in caplog.text
+
+
+def test_disallowed_path_raises_without_request_or_retry(tmp_path, monkeypatch, no_sleep):
+    calls = install(monkeypatch, [], robots_response=FakeResponse(200, DENY))
+    with pytest.raises(fetch.RobotsError, match="disallows"):
+        fetch.fetch_file("https://example.test/private/f", tmp_path / "f")
+    assert calls == []
+    assert not (tmp_path / "f").exists()
+
+
+def test_redirect_to_disallowed_path_is_refused(tmp_path, monkeypatch, no_sleep):
+    calls = install(
+        monkeypatch,
+        [FakeResponse(302, headers={"Location": "/private/f"})],
+        robots_response=FakeResponse(200, DENY),
+    )
+    with pytest.raises(fetch.RobotsError):
+        fetch.fetch_file("https://example.test/f", tmp_path / "f")
+    assert len(calls) == 1
+
+
+def test_allowed_redirect_is_followed(tmp_path, monkeypatch, no_sleep):
+    calls = install(monkeypatch, [FakeResponse(302, headers={"Location": "/g"}), FakeResponse(200, b"ok")])
+    fetch.fetch_file("https://example.test/f", tmp_path / "f")
+    assert [c["url"] for c in calls] == ["https://example.test/f", "https://example.test/g"]
+    assert (tmp_path / "f").read_bytes() == b"ok"
+
+
+@pytest.mark.parametrize(
+    "robots_response",
+    [FakeResponse(500), FakeResponse(403), FakeResponse(200, b"<html></html>"), requests.ConnectionError("boom")],
+)
+def test_unreadable_robots_refuses(tmp_path, monkeypatch, no_sleep, robots_response):
+    calls = install(monkeypatch, [], robots_response=robots_response)
+    with pytest.raises(fetch.RobotsError):
+        fetch.fetch_file("https://example.test/f", tmp_path / "f")
+    assert calls == []
+
+
+def test_unset_user_agent_raises_before_any_request(tmp_path, monkeypatch, no_sleep):
+    robots_calls = []
+    calls = install(monkeypatch, [], robots_calls=robots_calls)
+    monkeypatch.delenv(fetch.USER_AGENT_ENV)
+    with pytest.raises(fetch.RobotsError, match="not set"):
+        fetch.fetch_file("https://example.test/f", tmp_path / "f")
+    assert calls == [] and robots_calls == []
