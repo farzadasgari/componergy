@@ -38,6 +38,22 @@ CAISO_DEMAND_PROBE_LOG = OUT_LOGS / "s1g_probe_demand.json"
 CAISO_PHASE_D_LOG = OUT_LOGS / "s1g_phase_d.json"
 CAISO_PHASE_D_REPORT = OUT_TABLES / "caiso_phase_d_report.md"
 
+CDEC_TOTAL_PATH = DATA_PROCESSED / "cdec_storage_total.csv"
+CDEC_BASELINE_PATH = DATA_PROCESSED / "cdec_baseline.json"
+MONTHLY_CLIMATE_PATH = REPO_ROOT / "data" / "processed" / "california_monthly_climate.nc"
+MONTHLY_INDICES_PATH = REPO_ROOT / "data" / "processed" / "california_monthly_indices.nc"
+INDICES_DAILY_PATH = DATA_PROCESSED / "indices_daily.csv"
+INDICES_RB_PATH = DATA_PROCESSED / "indices_rb_daily.csv"
+INDICES_PARAMS_PATH = DATA_PROCESSED / "indices_params.json"
+INDICES_SUMMARY_PATH = OUT_TABLES / "indices_summary.csv"
+INDICES_FIGURE_PATH = OUT_FIGURES / "indices_overview.png"
+INDICES_LOG = OUT_LOGS / "s2_indices.json"
+CAISO_ALIGNMENT_PATH = OUT_TABLES / "caiso_alignment_periods.csv"
+OUTCOMES_DAILY_PATH = DATA_PROCESSED / "outcomes_daily.csv"
+CONTROLS_DAILY_PATH = DATA_PROCESSED / "controls_daily.csv"
+OUTCOMES_COVERAGE_PATH = OUT_TABLES / "outcomes_coverage.csv"
+OUTCOMES_LOG = OUT_LOGS / "s2_outcomes.json"
+
 SEASON_MONTHS = (6, 7, 8, 9)
 
 BASELINE_START_YEAR = 1951
