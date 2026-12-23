@@ -14,7 +14,7 @@ def write_workbook(path, frame, startrow=1):
     return path
 
 
-def monthly_frame(years=(2015, 2016), drop=None, name_b="Los Angeles County", total=False, total_scale=1.0):
+def monthly_frame(years=(2015, 2016), drop=None, name_b="Los Angeles County", total=False):
     rows = []
     for year in years:
         for month in range(1, 13):
@@ -22,7 +22,7 @@ def monthly_frame(years=(2015, 2016), drop=None, name_b="Los Angeles County", to
                 for sector, value in (("Residential", 2.0), ("Commercial", 3.0)):
                     rows.append((year, month, "PGE", 1, name, sector, base * value))
                 if total:
-                    rows.append((year, month, "PGE", 1, name, "Total", base * 5.0 * total_scale))
+                    rows.append((year, month, "PGE", 1, name, "Total", base * 5.0))
     frame = pd.DataFrame(rows, columns=["Year", "Month", "Planning_area", "CountyNum", "CountyName", "Sector", "Consumption (MWh)"])
     if drop is not None:
         frame = frame.drop(frame[(frame["Year"] == drop[0]) & (frame["Month"] == drop[1]) & (frame["CountyName"] == "SAN LUIS OBISPO")].index)
@@ -54,29 +54,16 @@ def test_annual_layout_with_sector_rows(tmp_path):
     assert annual["consumption"].sum() == pytest.approx(2 * 5.0 + 2 * 50.0)
 
 
-def test_annual_layout_with_sector_columns(tmp_path):
-    frame = pd.DataFrame(
-        {
-            "Year": [2015, 2015, 2016, 2016],
-            "County": ["San Luis Obispo", "Los Angeles", "San Luis Obispo", "Los Angeles"],
-            "Residential": [2.0, 20.0, 2.0, 20.0],
-            "Commercial": [3.0, 30.0, 3.0, 30.0],
-        }
-    )
-    annual, _ = read(write_workbook(tmp_path / "c.xlsx", frame, startrow=0))
-    assert annual["consumption"].sum() == pytest.approx(2 * 5.0 + 2 * 50.0)
-
-
-def test_total_row_matches_sector_sum_and_is_used(tmp_path):
+def test_total_rows_raise(tmp_path):
     path = write_workbook(tmp_path / "t.xlsx", monthly_frame(total=True))
-    annual, _ = read(path)
-    assert annual[annual["key"] == "san luis obispo"]["consumption"].iloc[0] == pytest.approx(12 * 5.0)
-
-
-def test_total_row_mismatch_raises(tmp_path):
-    path = write_workbook(tmp_path / "t.xlsx", monthly_frame(total=True, total_scale=1.01))
-    with pytest.raises(counties.CountyError, match="0.1 percent"):
+    with pytest.raises(counties.CountyError, match="total rows"):
         read(path)
+
+
+def test_workbook_without_consumption_column_raises(tmp_path):
+    frame = pd.DataFrame({"Year": [2015], "County": ["Los Angeles"], "Residential": [1.0]})
+    with pytest.raises(counties.CountyError, match="no consumption column"):
+        read(write_workbook(tmp_path / "c.xlsx", frame, startrow=0))
 
 
 def test_incomplete_county_year_raises(tmp_path):
