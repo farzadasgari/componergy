@@ -2,20 +2,20 @@ import numpy as np
 import pandas as pd
 
 from componergy.daily import config
-from componergy.daily.data import caiso_fuel, eia930
+from componergy.daily.data import caiso_fuel
 
 FIRST_YEAR = 2015
 LAST_YEAR = 2025
 LOCK_DATE = pd.Timestamp("2025-12-31")
 EVENING_HOURS = tuple(range(config.EVENING_START_HOUR, config.EVENING_END_HOUR + 1))
-CLOSURE_LIMIT_MW = 500.0
 IDENTITY_TOLERANCE_MW = 1e-6
+STORED_ROUNDING_TOLERANCE_MW = 0.003
 FUEL_PERIODS = "fuel (correlation)"
 DEMAND_PERIODS = "demand (correlation)"
-FORECAST_COLUMN = "Demand Forecast (MW)"
-DEMAND_COLUMN = "Demand (MW) (Adjusted)"
-STAMP_COLUMN = "UTC Time at End of Hour"
-OUTCOMES = ("O1", "O1_eia", "O2", "O2_reported", "O3", "O4", "O5", "O5_windEIA", "O6", "closure_evening", "fcst_err_evening")
+FIRST_FORECAST_YEAR = 2018
+DAY_AHEAD_COLUMN = "day_ahead_forecast"
+SUPPLY_PARTS = ("O2_reported", "O4", "O6")
+OUTCOMES = ("O1", "O1_eia", "O2", "O2_reported", "O3", "O4", "O5", "O5_windEIA", "O6", "closure_evening", "fcst_err_evening", "O5_supply")
 REASONS = ("no_source_data", "missing_hours", "second_source_blank")
 
 
@@ -74,14 +74,46 @@ def restamp(series, date, periods):
     return caiso_fuel.restamp(series, date, periods)
 
 
-def forecast_clock(demand, forecast):
-    correlations, hours = caiso_fuel.shift_correlations(demand, forecast)
-    return {"best_shift": caiso_fuel.best_shift(correlations), "hours": hours, "r": correlations}
+def demand_forecast_hourly(days):
+    parts = []
+    files = []
+    for day in [stamp.date() for stamp in pd.DatetimeIndex(days)]:
+        path = caiso_fuel.raw_path(day, "demand")
+        if not path.is_file():
+            continue
+        labels, values = caiso_fuel.read_day(path)
+        if list(values.columns).count(DAY_AHEAD_COLUMN) != 1:
+            raise caiso_fuel.Stop(f"{path.name}: no single {DAY_AHEAD_COLUMN} column")
+        pair = values[[caiso_fuel.demand_column(values.columns), DAY_AHEAD_COLUMN]].set_axis(["demand", "forecast"], axis=1)
+        parts.append(caiso_fuel.hourly_day(day, labels, pair))
+        files.append(path)
+    if not parts:
+        raise caiso_fuel.Stop("no CAISO demand file on disk for the requested days")
+    table = pd.concat(parts)
+    if table.index.duplicated().any():
+        raise caiso_fuel.Stop("duplicated UTC hour in the CAISO demand and forecast table")
+    return table[["demand", "forecast"]].sort_index(), files
 
 
-def require_shared_clock(check):
-    if check["best_shift"] != 0:
-        raise caiso_fuel.Stop(f"forecast and demand do not share one clock: {check}")
+def hourly_change(series):
+    return series - caiso_fuel.shift_series(series, 1).reindex(series.index)
+
+
+def clock_check(demand, forecast):
+    actual = hourly_change(demand)
+    ahead = hourly_change(forecast)
+    result = {}
+    for year, group in actual.groupby(local_clock(actual.index)[0].year):
+        correlations, hours = caiso_fuel.shift_correlations(group, ahead)
+        result[int(year)] = {"best_shift": caiso_fuel.best_shift(correlations), "hours": hours, "r": correlations}
+    return result
+
+
+def require_shared_clock(check, years):
+    absent = sorted(set(years) - set(check))
+    off = sorted(year for year, row in check.items() if row["best_shift"] != 0)
+    if absent or off:
+        raise caiso_fuel.Stop(f"clock check failed: best shift is not 0 in {off}, no data in {absent}")
 
 
 def build_outcomes(caiso, demand, eia_demand, eia_wind, forecast_error, days):
@@ -106,6 +138,7 @@ def build_outcomes(caiso, demand, eia_demand, eia_wind, forecast_error, days):
     day, _ = local_clock(hydro.index)
     present = hydro.groupby(day).count().reindex(days, fill_value=0).to_numpy()
     table["O3_missing_hour"] = (present < table["hours_in_day"].to_numpy()).astype(int)
+    table["O5_supply"] = table[list(SUPPLY_PARTS)].sum(axis=1, min_count=len(SUPPLY_PARTS))
 
     sources = {name: caiso["r_caiso_mw"] for name in OUTCOMES}
     sources["O1"] = demand
@@ -141,15 +174,17 @@ def identity_check(table):
     return {"days": len(defined), "max_abs_residual_mw": float(residual.max()) if len(defined) else None}
 
 
-def wind_difference_by_year(table):
-    difference = (table["O5"] - table["O5_windEIA"]).dropna()
-    return {int(year): float(group.median()) for year, group in difference.groupby(difference.index.year)}
-
-
-def closure_share_by_year(table):
-    closure = table["closure_evening"].dropna()
-    within = closure.abs() < CLOSURE_LIMIT_MW
-    return {int(year): float(group.mean()) for year, group in within.groupby(closure.index.year)}
+def supply_identity_check(table):
+    parts = table[["O5_supply", *SUPPLY_PARTS]].dropna()
+    from_parts = (parts["O5_supply"] - parts[list(SUPPLY_PARTS)].sum(axis=1)).abs()
+    closed = table[["O5_supply", "O5", "closure_evening"]].dropna()
+    from_closure = (closed["O5_supply"] - (closed["O5"] - closed["closure_evening"])).abs()
+    return {
+        "days_parts": len(parts),
+        "max_abs_residual_parts_mw": float(from_parts.max()) if len(parts) else None,
+        "days_closure": len(closed),
+        "max_abs_residual_closure_mw": float(from_closure.max()) if len(closed) else None,
+    }
 
 
 def read_hourly(path, columns):
@@ -169,27 +204,20 @@ def load_demand():
     return read_hourly(config.CAISO_DEMAND_PATH, ["demand_mw"])["demand_mw"]
 
 
-def load_forecast():
-    raw = pd.read_csv(config.EIA930_CISO_PATH, usecols=[STAMP_COLUMN, FORECAST_COLUMN, DEMAND_COLUMN], dtype=str, keep_default_na=False)
-    stamps = pd.DatetimeIndex(eia930.parse_times(raw[STAMP_COLUMN]))
-    frame = pd.DataFrame(
-        {"demand": eia930.to_number(raw[DEMAND_COLUMN]).to_numpy(), "forecast": eia930.to_number(raw[FORECAST_COLUMN]).to_numpy()},
-        index=stamps,
-    )
-    return frame.sort_index()
-
-
 def load_sources():
     periods = pd.read_csv(config.CAISO_ALIGNMENT_PATH)
     eia = caiso_fuel.eia_table()
-    forecast = load_forecast()
-    check = forecast_clock(forecast["demand"], forecast["forecast"])
-    require_shared_clock(check)
+    demand = load_demand()
+    paired, files = demand_forecast_hourly(jjas_days(FIRST_FORECAST_YEAR, LAST_YEAR))
+    check = clock_check(paired["demand"], paired["forecast"])
+    require_shared_clock(check, range(FIRST_FORECAST_YEAR, LAST_YEAR + 1))
     sources = {
         "caiso": load_caiso(),
-        "demand": load_demand(),
+        "demand": demand,
         "eia_demand": restamp(eia["demand"], eia["date"], periods_from_table(periods, DEMAND_PERIODS)),
         "eia_wind": restamp(eia["wind"], eia["date"], periods_from_table(periods, FUEL_PERIODS)),
-        "forecast_error": forecast["demand"] - forecast["forecast"],
+        "forecast_error": paired["demand"] - paired["forecast"],
     }
-    return sources, check
+    gap = (paired["demand"] - demand.reindex(paired.index)).abs()
+    detail = {"clock": check, "files": files, "max_abs_demand_parsing_gap_mw": float(gap.max())}
+    return sources, detail
