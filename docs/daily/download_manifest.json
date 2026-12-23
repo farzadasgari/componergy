@@ -31498,5 +31498,45 @@
     "downloaded_at": "2026-12-17T14:33:17+00:00",
     "etag": "\"1eff39102143c96833523a1e6d339285\"",
     "last_modified": "Sat, 07 Mar 2026 00:26:18 GMT"
+  },
+  {
+    "name": "caiso early probe archive_cdx_listing.txt",
+    "url": "https://web.archive.org/cdx/search/cdx?url=content.caiso.com/green/renewrpt/&matchType=prefix&filter=statuscode:200&collapse=urlkey&fl=original&to=20251231",
+    "destination": "data/daily/raw/caiso/renewables_watch/archive_cdx_listing.txt",
+    "bytes": 340311,
+    "sha256": "fab14c72a90dc9e5c5b33aae6664cab72db70e047f9a4f592214ccfdc5d7e14c",
+    "downloaded_at": "2026-12-23T21:02:50+00:00",
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "name": "caiso early probe github_repo.json",
+    "url": "https://api.github.com/repos/dlevonian/california_renewables",
+    "destination": "data/daily/raw/caiso/renewables_watch/github_repo.json",
+    "bytes": 5631,
+    "sha256": "f2a2b65c63aec2dfc7a37ba1104824af716f54764f8151e3f62098272c8b9abe",
+    "downloaded_at": "2026-12-23T21:02:53+00:00",
+    "etag": "W/\"ff681e1700d5808bce8203ae083d0fa580d5a0f5a2b024a4efed27c8763ad651\"",
+    "last_modified": "Wed, 27 May 2020 17:57:54 GMT"
+  },
+  {
+    "name": "caiso early probe github_tree.json",
+    "url": "https://api.github.com/repos/dlevonian/california_renewables/git/trees/HEAD?recursive=1",
+    "destination": "data/daily/raw/caiso/renewables_watch/github_tree.json",
+    "bytes": 3090,
+    "sha256": "dc32d8224e5f4476857575a6c94f59b7d2b111d174bb6c8553c07a12d13f6ddc",
+    "downloaded_at": "2026-12-23T21:02:56+00:00",
+    "etag": "W/\"1be174b960a666dc48cdb310689211f0237e68496361ee65fc89c58748289990\"",
+    "last_modified": "Wed, 27 May 2020 17:57:54 GMT"
+  },
+  {
+    "name": "caiso early probe github_readme.json",
+    "url": "https://api.github.com/repos/dlevonian/california_renewables/readme",
+    "destination": "data/daily/raw/caiso/renewables_watch/github_readme.json",
+    "bytes": 30482,
+    "sha256": "889a295538ea7bf4f48bc245dcbb6643a28d96f972e3df06f45c605cf32a678d",
+    "downloaded_at": "2026-12-23T21:02:58+00:00",
+    "etag": "W/\"66a55543ae6e4b9b6b22ab103c18ef8459407ae4\"",
+    "last_modified": "Wed, 27 May 2020 17:57:51 GMT"
   }
 ]
