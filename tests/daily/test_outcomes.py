@@ -12,6 +12,7 @@ import pytest
 
 from componergy.daily import config
 from componergy.daily.data import caiso_fuel, controls, outcomes
+from scripts.daily import run_outcomes
 
 SOURCES = [
     config.REPO_ROOT / "src" / "componergy" / "daily" / "data" / "outcomes.py",
@@ -105,12 +106,12 @@ def test_outcomes_identity_coverage_and_reasons():
     coverage = outcomes.coverage_table(table, reasons)
     row = coverage[coverage["outcome"] == "O5_windEIA"].iloc[0]
     assert (row["jjas_days"], row["days_with_value"], row["no_source_data"], row["second_source_blank"]) == (4, 2, 1, 1)
-    assert outcomes.wind_difference_by_year(table)[2024] == pytest.approx(-100.0)
-
-
-def test_closure_share_counts_only_defined_days():
-    table = pd.DataFrame({"closure_evening": [0.0, -499.0, 500.0, np.nan]}, index=pd.date_range("2024-07-01", periods=4))
-    assert outcomes.closure_share_by_year(table) == {2024: pytest.approx(2 / 3)}
+    supply = outcomes.supply_identity_check(table)
+    assert supply["days_parts"] == 3 and supply["days_closure"] == 3
+    assert supply["max_abs_residual_parts_mw"] < 1e-9 and supply["max_abs_residual_closure_mw"] < 1e-9
+    assert table["O5_supply"].iloc[0] == pytest.approx((evening["natural_gas"] + evening["coal"] + evening["imports"] + evening["batteries"]).mean())
+    assert table["O5_supply"].iloc[0] == pytest.approx(table["O5"].iloc[0] - evening["closure_caiso_mw"].mean())
+    assert np.isnan(table["O5_supply"].iloc[3]) and reasons["O5_supply"].iloc[3] == "no_source_data"
 
 
 def test_sources_past_the_lock_date_are_refused():
@@ -137,16 +138,61 @@ def test_restamping_periods():
         outcomes.periods_from_table(table, "interchange (correlation)")
 
 
-def test_forecast_clock_check():
-    index = pd.date_range("2020-01-01", periods=500, freq="h")
-    demand = pd.Series(np.random.default_rng(1).normal(size=500), index=index)
-    aligned = outcomes.forecast_clock(demand, demand + 0.01)
-    assert aligned["best_shift"] == 0
-    outcomes.require_shared_clock(aligned)
-    late = outcomes.forecast_clock(demand, demand.shift(1, freq="h"))
-    assert late["best_shift"] == -1
+def write_demand_file(folder, day, blank_hour=None):
+    lines = ["Time,Day ahead forecast,Hour ahead forecast,Current demand"]
+    for minute in range(0, 1440, 5):
+        hour = minute // 60
+        wiggle = (minute % 60) - 27.5
+        actual = "" if hour == blank_hour else f"{1000 + hour + wiggle}"
+        lines.append(f"{hour:02d}:{minute % 60:02d},{900 + 2 * hour + 2 * wiggle},1,{actual}")
+    lines.append("00:00,999999,1,999999")
+    (folder / "todays_outlook").mkdir(parents=True, exist_ok=True)
+    (folder / "todays_outlook" / f"{day:%Y%m%d}_demand.csv").write_text("\n".join(lines) + "\n")
+
+
+def test_forecast_error_from_a_demand_file_with_a_trailing_midnight_row(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CAISO_RAW_DIR", tmp_path)
+    days = pd.DatetimeIndex(["2024-07-01", "2024-07-02", "2024-07-03"])
+    write_demand_file(tmp_path, days[0])
+    write_demand_file(tmp_path, days[1], blank_hour=19)
+    table, files = outcomes.demand_forecast_hourly(days)
+    assert len(files) == 2 and len(table) == 48
+    first = table.loc[outcomes.local_clock(table.index)[0] == days[0]]
+    assert first["demand"].tolist() == pytest.approx([1000.0 + h for h in range(24)])
+    assert first["forecast"].tolist() == pytest.approx([900.0 + 2 * h for h in range(24)])
+    evening = outcomes.evening_mean(table["demand"] - table["forecast"], days)
+    assert evening.iloc[0] == pytest.approx(np.mean([100 - h for h in range(17, 22)]))
+    assert np.isnan(evening.iloc[1]) and np.isnan(evening.iloc[2])
+
+
+def hourly_random(start, hours, seed):
+    index = pd.date_range(start, periods=hours, freq="h")
+    return pd.Series(np.random.default_rng(seed).normal(size=hours).cumsum(), index=index)
+
+
+def test_clock_check_by_year():
+    demand = pd.concat([hourly_random("2020-07-01 12:00", 500, 1), hourly_random("2021-07-01 12:00", 500, 2)])
+    aligned = outcomes.clock_check(demand, demand + 0.01)
+    assert sorted(aligned) == [2020, 2021] and [aligned[y]["best_shift"] for y in (2020, 2021)] == [0, 0]
+    assert sorted(aligned[2020]["r"]) == [-2, -1, 0, 1, 2]
+    outcomes.require_shared_clock(aligned, (2020, 2021))
+    late = demand.copy()
+    second = demand.index.year == 2021
+    late[second] = demand[second].shift(1)
+    off = outcomes.clock_check(demand, late)
+    assert off[2020]["best_shift"] == 0 and off[2021]["best_shift"] == -1
     with pytest.raises(caiso_fuel.Stop):
-        outcomes.require_shared_clock(late)
+        outcomes.require_shared_clock(off, (2020, 2021))
+    with pytest.raises(caiso_fuel.Stop):
+        outcomes.require_shared_clock(aligned, (2020, 2021, 2022))
+
+
+def test_only_the_two_new_columns_may_change(tmp_path):
+    old = tmp_path / "outcomes_daily.csv"
+    old.write_text("date,O5,fcst_err_evening\n2024-07-01,1.5,2.0\n")
+    assert run_outcomes.altered_columns(old, "date,O5,fcst_err_evening,O5_supply\n2024-07-01,1.5,9.0,3.0\n") == []
+    assert run_outcomes.altered_columns(old, "date,O5,fcst_err_evening\n2024-07-01,1.50,2.0\n") == ["O5"]
+    assert run_outcomes.altered_columns(old, "date,fcst_err_evening\n2024-07-01,2.0\n") == ["O5"]
 
 
 def test_gas_carry_forward_and_gap_flag():
