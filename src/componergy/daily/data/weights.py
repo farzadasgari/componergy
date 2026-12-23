@@ -1,5 +1,4 @@
 import datetime
-import functools
 import hashlib
 import importlib.metadata
 import json
@@ -31,13 +30,13 @@ REPORT_PATH = config.OUT_TABLES / "weights_report.csv"
 RW3_COUNTIES_PATH = config.OUT_TABLES / "rw3_counties.csv"
 FIGURE_PATH = config.OUT_FIGURES / "weights_maps.png"
 LOG_PATH = config.OUT_LOGS / "s1d_weights.json"
-CONSUMPTION_XLSX = config.REPO_ROOT / "data" / "raw" / "electricity" / "county_electricity_consumption_2008-2024.xlsx"
 
 CA_BLOCK_GROUPS = 25607
 CA_POPULATION = 39538223
 CA_ZERO_POPULATION = 50
 DAYS_PER_YEAR = 365.25
 CELL_WIDTH_DEG = 1.0 / 24.0
+CHUNK_DAYS = 31
 AREA_RATIO_RANGE = (0.90, 1.10)
 PRECIP_RANGE_MM = (300.0, 900.0)
 
@@ -238,14 +237,9 @@ def load_weights(path=None):
         return ds.load()
 
 
-@functools.lru_cache(maxsize=2)
-def _default_weights(path):
-    return load_weights(path)
-
-
 def weighted_mean(field, name, weights=None):
     if weights is None:
-        weights = _default_weights(str(WEIGHTS_PATH))
+        weights = load_weights()
     if "lat" not in field.dims or "lon" not in field.dims:
         raise ValueError("field must have lat and lon dimensions")
     if not (
@@ -257,10 +251,15 @@ def weighted_mean(field, name, weights=None):
     ordered = field.transpose(*lead, "lat", "lon")
     w = weights[name].values
     support = w > 0
-    values = ordered.values[..., support].astype("float64")
-    if np.isnan(values).any():
-        raise ValueError(f"NaN inside the support of {name}")
-    result = values @ w[support]
+    data = ordered.values
+    flat = data.reshape((int(np.prod(data.shape[:-2])), *data.shape[-2:]))
+    result = np.empty(flat.shape[0], dtype="float64")
+    for start in range(0, flat.shape[0], CHUNK_DAYS):
+        values = flat[start : start + CHUNK_DAYS][:, support].astype("float64")
+        if np.isnan(values).any():
+            raise ValueError(f"NaN inside the support of {name}")
+        result[start : start + CHUNK_DAYS] = values @ w[support]
+    result = result.reshape(data.shape[:-2])
     coords = {d: ordered.coords[d] for d in lead if d in ordered.coords}
     return xr.DataArray(result, dims=lead, coords=coords)
 
@@ -344,7 +343,7 @@ def run(force=False):
         "census centroids": population.RAW_PATH,
         "huc4 mask": wbd.MASK_PATH,
         "county zip": counties.COUNTY_ZIP,
-        "consumption workbook": CONSUMPTION_XLSX,
+        "consumption workbook": config.CONSUMPTION_XLSX,
     }
     for label, path in required.items():
         if not Path(path).exists():
@@ -433,13 +432,13 @@ def run(force=False):
     if not guards["statewide_precip"]:
         raise GuardError(f"statewide mean annual precipitation {state_precip:.1f} mm is outside {PRECIP_RANGE_MM}")
 
-    preview = counties.workbook_preview(CONSUMPTION_XLSX)
+    preview = counties.workbook_preview(config.CONSUMPTION_XLSX)
     for sheet, frame in preview.items():
         add("consumption_layout", f"sheet:{sheet}", f"{frame.shape[1]} columns")
         for index, record in enumerate(frame.itertuples(index=False)):
             add("consumption_layout", f"sheet:{sheet} row{index}", " | ".join("" if pd.isna(v) else str(v) for v in record))
     county_gdf = counties.load_ca_counties()
-    annual, units = counties.read_consumption(CONSUMPTION_XLSX, list(county_gdf["key"]))
+    annual, units = counties.read_consumption(config.CONSUMPTION_XLSX, list(county_gdf["key"]))
     mean_annual, shares = counties.county_shares(annual, list(county_gdf["key"]))
     rw3, n_cells, fallback, n_nearest = counties.build_rw3(lat, lon, land, area, county_gdf, shares.values)
     add("RW3", "n_counties", len(county_gdf))
@@ -495,7 +494,7 @@ def run(force=False):
         "huc4_mask": [wbd.MASK_PATH],
         "state_outline": state_outline_files(),
         "county_zip": [counties.COUNTY_ZIP],
-        "consumption_workbook": [CONSUMPTION_XLSX],
+        "consumption_workbook": [config.CONSUMPTION_XLSX],
     }
     log = {
         "run_timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
