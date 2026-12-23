@@ -108,7 +108,8 @@ def sources_digest(months=None):
     for year, month in months:
         path, label = source_for(year, month)
         counts[label] += 1
-        lines.append(f"{label}|{_relative(path)}|{path.stat().st_size}")
+        stat = path.stat()
+        lines.append(f"{label}|{_relative(path)}|{stat.st_size}|{stat.st_mtime_ns}")
     digest = hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
     return digest, counts
 
