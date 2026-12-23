@@ -13,12 +13,10 @@ STATE_FIPS = "06"
 EXPECTED_COUNTIES = 58
 FIRST_YEAR = 2015
 LAST_YEAR = 2024
-TOTAL_TOLERANCE = 1e-3
 NEAREST_COUNTY_MAX_SHARE = 0.01
 AREA_CRS = "EPSG:3310"
 
 TOTAL_SECTORS = {"total", "all", "all sectors", "total all sectors", "all sector"}
-NON_COUNTY_NAMES = {"total", "california", "state total", "statewide", "all counties", "state", "grand total"}
 HEADER_SCAN_ROWS = 10
 
 
@@ -103,30 +101,15 @@ def parse_consumption(raw, county_keys, first_year=FIRST_YEAR, last_year=LAST_YE
     frame = frame[(frame[year_col] >= first_year) & (frame[year_col] <= last_year)].copy()
     if frame.empty:
         raise CountyError(f"no rows between {first_year} and {last_year}")
-    id_columns = {c for c in (year_col, month_col, county_col, sector_col) if c is not None}
-    for column in columns:
-        lowered = column.casefold()
-        if any(token in lowered for token in ("planning", "num", "fips", "code")):
-            id_columns.add(column)
-    if value_col is not None:
-        units = _units_of(value_col)
-        frame["_value"] = pd.to_numeric(frame[value_col], errors="coerce")
-        frame["_sector"] = frame[sector_col].astype(str).str.strip().str.casefold() if sector_col is not None else "_annual"
-        extra = [c for c in (month_col,) if c is not None]
-        frame = frame[[year_col, county_col, "_sector", "_value", *extra]].copy()
-    else:
-        wide = [c for c in columns if c not in id_columns and pd.to_numeric(frame[c], errors="coerce").notna().any()]
-        if not wide:
-            raise CountyError(f"no consumption column found in {columns}")
-        units = "unspecified"
-        keep = [c for c in (year_col, month_col, county_col) if c is not None]
-        frame = frame[[*keep, *wide]].melt(id_vars=keep, value_vars=wide, var_name="_sector", value_name="_value")
-        frame["_value"] = pd.to_numeric(frame["_value"], errors="coerce")
-        frame["_sector"] = frame["_sector"].astype(str).str.strip().str.casefold()
+    if value_col is None:
+        raise CountyError(f"no consumption column found in {columns}")
+    if sector_col is not None and frame[sector_col].astype(str).str.strip().str.casefold().isin(TOTAL_SECTORS).any():
+        raise CountyError("sector total rows are not supported")
+    units = _units_of(value_col)
+    frame["_value"] = pd.to_numeric(frame[value_col], errors="coerce")
     if frame["_value"].isna().any():
         raise CountyError(f"{int(frame['_value'].isna().sum())} rows have a missing consumption value")
     frame["key"] = frame[county_col].map(normalize_name)
-    frame = frame[~frame["key"].isin(NON_COUNTY_NAMES)].copy()
     unmatched = sorted(set(frame["key"]) - set(county_keys))
     if unmatched:
         raise CountyError(f"county names with no Census match: {unmatched}")
@@ -134,23 +117,7 @@ def parse_consumption(raw, county_keys, first_year=FIRST_YEAR, last_year=LAST_YE
     if missing:
         raise CountyError(f"counties absent from the workbook: {missing}")
     group = ["key", year_col] + ([month_col] if month_col is not None else [])
-    is_total = frame["_sector"].isin(TOTAL_SECTORS)
-    sector_sum = frame[~is_total].groupby(group)["_value"].sum()
-    total_rows = frame[is_total].groupby(group)["_value"].sum()
-    if len(total_rows):
-        if len(sector_sum):
-            joined = pd.concat([total_rows.rename("total"), sector_sum.rename("sectors")], axis=1)
-            both = joined.dropna()
-            relative = (both["total"] - both["sectors"]).abs() / both["total"].abs().where(both["total"] != 0, 1.0)
-            if (relative > TOTAL_TOLERANCE).any():
-                worst = relative.idxmax()
-                raise CountyError(f"sector sum differs from the total row by more than 0.1 percent, worst at {worst}")
-        if len(sector_sum) and set(sector_sum.index) - set(total_rows.index):
-            raise CountyError("some county periods have sector rows but no total row")
-        values = total_rows
-    else:
-        values = sector_sum
-    values = values.reset_index()
+    values = frame.groupby(group)["_value"].sum().reset_index()
     values = values.rename(columns={year_col: "year", "_value": "consumption"})
     if month_col is not None:
         values = values.rename(columns={month_col: "month"})
