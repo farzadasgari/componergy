@@ -155,6 +155,69 @@ S3B_LEVEL_SD = 1573.0
 S3B_STEP_YEARS = 8
 S3B_REAL_DRIFT_SE = 11.34
 
+WSIHIST_PRIMARY_PATH = DATA_PROCESSED / "wsihist_primary.csv"
+
+S3C_CONTROLS = "C2"
+S3C_BASE_CONTROLS = "C0"
+S3C_POOL_PATHS = {name: DATA_PROCESSED / f"s3c_pool_{name}.npz" for name in ("O4", "O6")}
+S3C_POOL_LOG = OUT_LOGS / "s3c_pool.json"
+S3C_DRYNESS_PATH = OUT_TABLES / "s3c_dryness_check.csv"
+S3C_DRYNESS_LOG = OUT_LOGS / "s3c_dryness_check.json"
+S3C_SYNTHETIC_DAILY_PATH = OUT_TABLES / "s3c_synthetic_daily.csv"
+S3C_SYNTHETIC_HOURLY_PATH = OUT_TABLES / "s3c_synthetic_hourly.csv"
+S3C_REHEARSAL_PATH = OUT_TABLES / "s3c_rehearsal.csv"
+S3C_PRECISION_PATH = OUT_TABLES / "s3c_precision.csv"
+S3C_FAULTS_PATH = OUT_TABLES / "s3c_faults.csv"
+S3C_REHEARSAL_LOG = OUT_LOGS / "s3c_rehearsal.json"
+S3C_SUMMERS = S3A_YEARS
+S3C_EARLY_YEARS = tuple(range(2010, 2018))
+S3C_DRIFT_STEP_YEAR = 2021
+S3C_EXCLUDED_SUMMERS = (2020, 2021, 2022, 2023)
+S3C_HAC_LAGS = 14
+S3C_BATTERY_HYBRID_UNTIL = "2023-02-01"
+S3C_EVENT_DAYS = ("2020-08-14", "2022-09-06")
+S3C_EVENT_SHARE = 0.05
+S3C_COVERAGE_DAYS = 110
+S3C_VC1_RANGE_MW = (3000.0, 10200.0)
+S3C_SUM_TOLERANCE_MW = 0.01
+S3C_CLOSURE_LIMIT_MW = 3000.0
+S3C_SHARES = {"O2": 0.6, "O4": 0.3, "O6": 0.1}
+S3C_TRUTHS_MW = (-1240.0, -620.0, 0.0, 620.0, 1240.0)
+S3C_CHANGE_MW = {"O2": -2000.0, "O4": 0.0, "O6": 2000.0}
+S3C_FRAMES = 500
+
+R1_TABLE_NAMES = (
+    "t1_summers",
+    "t1_mean",
+    "t2_change",
+    "t3_levels",
+    "t4_interaction",
+    "t4_leave_one_out",
+    "t5_dryness",
+    "t5_leave_one_out",
+    "t6_hours",
+    "t7_robustness",
+    "t7_summers",
+    "t8_known_answer",
+    "f1_data",
+)
+R1_TABLE_PATHS = {name: OUT_TABLES / f"r1_{name}.csv" for name in R1_TABLE_NAMES}
+R1_LOG = OUT_LOGS / "r1_main_results.json"
+R1_FIGURE_PATHS = {kind: OUT_FIGURES / f"r1_f1_shift_to_batteries.{kind}" for kind in ("pdf", "png")}
+R1_YEARS = tuple(range(2018, 2026))
+R1_CENTRE_C = S3A_HEAT_CONSTANTS["median"]
+R1_HOT_C = S3A_HEAT_CONSTANTS["p95"]
+R1_TYPICAL_C = (S3A_HEAT_CONSTANTS["p25"], S3A_HEAT_CONSTANTS["p75"])
+R1_STEP_YEAR = 2021
+R1_SPLINE_DF = 4
+R1_SUMMER_SEASON_DF = 5
+R1_BOOTSTRAP_DRAWS = 999
+R1_BLOCK_DAYS = 7
+R1_HOURS = tuple(range(12, 24))
+R1_HOUR_YEARS = (2024, 2025)
+R1_LATE_HOURS = (18, 19, 20)
+R1_BATTERY_YEARS = tuple(range(2021, 2026))
+
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
 
