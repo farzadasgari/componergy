@@ -1,6 +1,7 @@
 import ast
 import builtins
 import io
+import json
 import re
 import socket
 import subprocess
@@ -45,7 +46,8 @@ def synthetic_inputs(tmp_path, monkeypatch, seed=1):
     dates = pd.date_range("1951-01-01", "2026-09-30", freq="D")
     heat = 22 + 9 * np.sin(2 * np.pi * (dates.dayofyear.to_numpy() - 110) / 365.25) + rng.normal(0, 3, len(dates))
     dry = pd.Series(rng.normal(0, 1, len(dates))).rolling(30, min_periods=1).mean().to_numpy() * 4
-    climate = pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "H1": heat, "D1": dry, "D5": 0.0})
+    night = 0.6 * heat + 4 + rng.normal(0, 1.5, len(dates))
+    climate = pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "H1": heat, "H2": night, "D1": dry, "D5": 0.0})
     climate.to_csv(tmp_path / "indices.csv", index=False)
     prices = pd.Series(rng.uniform(2, 8, len(dates)), index=dates)
     control = controls.build_controls(prices, pd.date_range("2015-01-01", "2026-09-30", freq="D"))
@@ -63,6 +65,8 @@ def synthetic_inputs(tmp_path, monkeypatch, seed=1):
     monkeypatch.setattr(config, "OUTCOMES_EARLY_PATH", tmp_path / "outcomes_early.csv")
     monkeypatch.setattr(config, "S3A_POOL_PATH", tmp_path / "pool.npz")
     monkeypatch.setattr(config, "S3A_POOL_LOG", tmp_path / "pool.json")
+    monkeypatch.setattr(config, "S3B_POOL_PATHS", {name: tmp_path / f"s3b_pool_{name}.npz" for name in config.S3B_CANDIDATES})
+    monkeypatch.setattr(config, "S3B_POOL_LOG", tmp_path / "s3b_pool.json")
     monkeypatch.setattr(config, "ensure_dirs", lambda: None)
     run_residual_pool.run()
     constants = simulate.climate_constants(simulate.load_climate())
@@ -109,7 +113,7 @@ def test_residual_pool_imports_nothing_that_loads_dryness():
     done = subprocess.run([sys.executable, "-c", code], cwd=config.REPO_ROOT, capture_output=True, text=True, check=True)
     assert done.stdout.strip() == "[]"
     for name in (NEW_FILES[0], NEW_FILES[3]):
-        assert not [w for w in ("D1", "D5", "SCDHI", "CDEC", "INDICES", "simulate") if w in (config.REPO_ROOT / name).read_text()], name
+        assert not [w for w in ("D1", "D5", "SCDHI", "CDEC", "simulate") if w in (config.REPO_ROOT / name).read_text()], name
 
 
 def test_residual_pool_reads_only_date_and_h1_from_the_index_file(tmp_path, monkeypatch):
@@ -296,6 +300,208 @@ def test_the_link_shares_pool_both_years():
     table = run_early_link_check.link_shares(archive, github).set_index("column")
     assert table.loc["thermal", "share_within_1_mw"] == 7 / 8 and table.loc["imports", "share_within_1_mw"] == 1.0
     assert table["common_hours"].tolist() == [8, 8]
+
+
+def s3b_inputs(tmp_path, monkeypatch):
+    synthetic_inputs(tmp_path, monkeypatch)
+    run_residual_pool.run_s3b()
+
+
+def s3b_data(candidate):
+    pool = simulate.load_pool(config.S3B_POOL_PATHS[candidate])
+    return pool, simulate.load_data(config.S3A_YEARS, pool, candidate)
+
+
+@pytest.mark.parametrize("candidate", config.S3B_CANDIDATES)
+def test_the_candidate_pool_reads_only_date_h1_and_h2_from_the_index_file(candidate, tmp_path, monkeypatch):
+    synthetic_inputs(tmp_path, monkeypatch)
+    real = pd.read_csv
+    seen = []
+
+    def spy(source, *args, **kwargs):
+        seen.append((source, kwargs.get("usecols")))
+        return real(source, *args, **kwargs)
+
+    monkeypatch.setattr(pd, "read_csv", spy)
+    residual_pool.build_s3b(candidate)
+    columns = [used for source, used in seen if source == config.INDICES_DAILY_PATH]
+    night = "night" in config.S3B_TERMS[candidate]
+    assert columns == [["date", "H1", "H2"] if night else ["date", "H1"]]
+    assert {source for source, _ in seen} == {config.INDICES_DAILY_PATH, config.OUTCOMES_DAILY_PATH, config.CONTROLS_DAILY_PATH}
+
+
+def test_no_added_term_depends_on_dryness(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    before = s3b_data("C5")[1]
+    table = pd.read_csv(config.INDICES_DAILY_PATH)
+    table["D1"] = np.random.default_rng(9).normal(0, 5, len(table))
+    table.to_csv(config.INDICES_DAILY_PATH, index=False)
+    after = s3b_data("C5")[1]
+    assert not np.allclose(before["d"], after["d"])
+    assert list(before["extra"]) == list(after["extra"]) and len(before["extra"]) == 4 + 2 + 4 + 9
+    for name, column in before["extra"].items():
+        assert column == pytest.approx(after["extra"][name], rel=1e-12), name
+
+
+def test_lags_on_the_first_two_days_of_june_use_the_days_of_may():
+    days = pd.date_range("2018-05-01", "2018-06-30", freq="D")
+    climate = pd.DataFrame({"H1": np.arange(len(days), dtype=float), "H2": -np.arange(len(days), dtype=float)}, index=days)
+    wanted = pd.DatetimeIndex(["2018-06-01", "2018-06-02"])
+    for module in (residual_pool, simulate):
+        inputs = module.heat_inputs(climate, wanted, "C2")
+        assert inputs["lag1"].tolist() == [climate.at["2018-05-31", "H1"], climate.at["2018-06-01", "H1"]]
+        assert inputs["lag2"].tolist() == [climate.at["2018-05-30", "H1"], climate.at["2018-05-31", "H1"]]
+        assert inputs["night"].tolist() == climate.loc[wanted, "H2"].tolist()
+
+
+def test_pool_and_simulation_build_the_same_added_columns(tmp_path, monkeypatch):
+    synthetic_inputs(tmp_path, monkeypatch)
+    climate = simulate.load_climate()
+    days = simulate.season_days(config.S3A_POOL_YEARS)
+    table = simulate.load_controls(days)[0]
+    season_knots = inference.spline_knots(table["day_of_year"], 4)
+    groups = np.searchsorted(np.array(config.S3A_POOL_YEARS), days.year)
+    inputs = residual_pool.heat_inputs(climate, days, "C5")
+    knots = {name: heat_only.spline_knots(values, 2) for name, values in inputs.items()}
+    first = {**residual_pool.spline_columns(inputs, knots), **residual_pool.calendar_columns(table, season_knots, "C5")}
+    second = simulate.added_terms(climate, table, inference.natural_basis(table["day_of_year"], season_knots), groups, "C5")
+    assert list(first) == list(second)
+    for name in first:
+        assert np.array_equal(first[name], second[name]), name
+
+
+def test_c0_reproduces_the_s3a_pool_and_a_difference_stops(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    with np.load(config.S3A_POOL_PATH) as old, np.load(config.S3B_POOL_PATHS["C0"]) as new:
+        assert set(new.files) == set(old.files) | {"tau", "drift", "summary"}
+        for name in old.files:
+            assert np.array_equal(old[name], new[name], equal_nan=True), name
+    arrays = residual_pool.build_s3b("C1")[0]
+    with pytest.raises(SystemExit):
+        run_residual_pool.check_against_s3a(arrays)
+
+
+def test_the_c0_slope_spread_and_drift_are_the_heat_only_ones(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    heat = heat_only.load_heat()
+    frame = heat_only.season_frame(heat, heat_only.load_controls(), residual_pool.load_outcome())
+    median = residual_pool.baseline_median(heat)
+    reference = {"median": median, "p95": median + 5}
+    estimates = {name: heat_only.base_estimates(frame.assign(O5_windEIA=frame["O5"], O5_supply=frame["O5"]), name, reference) for name in heat_only.DRIFT_OUTCOMES}
+    table = heat_only.drift_table(frame.assign(O5_windEIA=frame["O5"], O5_supply=frame["O5"]), reference, estimates)
+    with np.load(config.S3B_POOL_PATHS["C0"]) as stored:
+        assert float(stored["tau"]) == pytest.approx(table["tau_slope_mw_per_c"].iloc[0], rel=1e-4)
+        assert float(stored["drift"]) == pytest.approx(table["drift_s_mw_per_c_per_year"].iloc[0])
+
+
+@pytest.mark.parametrize("candidate", config.S3B_CANDIDATES)
+def test_curve_g_and_two_stage_under_each_candidate(candidate, tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    pool, data = s3b_data(candidate)
+    climate = simulate.load_climate()
+    table = simulate.load_controls(simulate.season_days(config.S3A_YEARS))[0].assign(H1=data["heat"])
+    assert simulate.curve_values(table, pool, climate, candidate) == pytest.approx(pool["curve"])
+
+    groups, rng = data["groups"], np.random.default_rng(4)
+    dummies = (groups[:, None] == np.arange(9)).astype(float)
+    noise = simulate.make_noise(data, pool, simulate.make_draws(pool, 9, 122, 400), "B0", setup=simulate.chosen_setup(candidate, pool))
+    slopes, kept, absorbed = simulate.two_stage_slopes(data)
+    design = simulate.second_design(data)
+    full = np.column_stack(
+        [dummies, dummies * data["hc"][:, None], data["heat_basis"][:, 1:], data["weekday"], data["holiday"], data["season_basis"], data["d"], data["henry_hub"], *data["extra"].values()]
+    )
+    scale = np.sqrt((full**2).sum(axis=0))
+    direct = (np.linalg.lstsq(full / scale, noise[:, 0], rcond=1e-9)[0] / scale)[9:18]
+    assert slopes @ noise[:, 0] == pytest.approx(direct, rel=1e-6)
+    out = inference.second_stage(slopes, design, noise, data["z"], [0.0])[0.0]
+    beta = np.linalg.lstsq(design, direct, rcond=None)[0]
+    se = np.sqrt(((direct - design @ beta) ** 2).sum() / 6 * np.linalg.inv(design.T @ design)[1, 1])
+    assert (out["estimate"][0], out["lo"][0], out["hi"][0]) == pytest.approx((beta[1], *inference.t_bounds(beta[1], se, 6)), rel=1e-6)
+
+    g = 50.0
+    planted = out["estimate"] + 0.0
+    moved = inference.second_stage(slopes, design, noise, data["z"], [g])[g]["estimate"]
+    assert (moved - planted).mean() == pytest.approx(g, rel=0.15)
+    assert planted.mean() == pytest.approx(0.0, abs=4 * planted.std(ddof=1) / np.sqrt(len(planted)) + 1.0)
+
+    steady = np.array([data["d"][groups == y].mean() for y in range(9)])[groups]
+    exact = {**data, "d": steady, "z": data["hc"] * steady}
+    added = sum((rng.normal() * 100 / np.abs(column).max()) * column for column in data["extra"].values()) if data["extra"] else 0.0
+    y = 100 + 3 * data["hc"] + data["heat_basis"] @ rng.normal(0, 100, 4) + data["season_basis"] @ rng.normal(0, 100, 4) + added + 7 * steady + g * exact["z"] + rng.normal(0, 500, 9)[groups]
+    steady_slopes = simulate.two_stage_slopes(exact)[0]
+    found = inference.second_stage(steady_slopes, simulate.second_design(exact), y[:, None], exact["z"], [0.0])[0.0]["estimate"]
+    assert found[0] == pytest.approx(g, rel=1e-6)
+
+
+def test_per_summer_trends_leave_two_terms_out_and_keep_the_jackknife_finite(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    pool, data = s3b_data("C5")
+    x, column = simulate.pooled_design(data)
+    base = simulate.pooled_design({**data, "extra": {}})[0]
+    assert x.shape[1] == base.shape[1] + len(data["extra"]) - 2
+    absorbed = simulate.two_stage_slopes(data)[2]
+    assert len([name for name in absorbed if name.startswith("trend_")]) == 2
+    assert np.isfinite(inference.jackknife_map(x, column, data["groups"])).all()
+    entry = json.loads(config.S3B_POOL_LOG.read_text())["C5"]
+    assert len(entry["terms_not_identified"]) == 2
+
+
+def test_the_simplest_candidate_within_five_percent_is_chosen():
+    scores = pd.DataFrame({"candidate": list(config.S3B_CANDIDATES), "score_mw": [120.0, 104.9, 106.0, 103.0, 100.0, 101.0]})
+    out, chosen = simulate.choose(scores)
+    assert chosen == "C1"
+    assert out["within_tolerance"].tolist() == [False, True, False, True, True, True]
+    assert out["chosen"].sum() == 1
+
+
+def test_the_s3b_scenarios_follow_the_chosen_tau_and_drift():
+    for drift in (10.0, -10.0):
+        setup = simulate.chosen_setup("C4", {"tau": np.array(30.0), "drift": np.array(drift)})
+        assert (setup["scenarios"]["T1"]["tau"], setup["scenarios"]["T2"]["tau"]) == (15.0, 60.0)
+        assert (setup["scenarios"]["E1"]["step"], setup["scenarios"]["E2"]["step"]) == (80.0, -80.0)
+        assert setup["base"]["drift"] == drift and setup["level_sd"] == 1573.0
+        assert setup["names"] == tuple(simulate.SCENARIOS) and "I-2 (BM df)" not in setup["methods"]
+    assert simulate.chosen_setup("C0", {"tau": np.array(30.0), "drift": np.array(1.0)})["names"] == ("B0", "T1", "T2")
+    assert simulate.SCENARIOS["E1"]["step"] == 124.0 and simulate.BASE["tau"] == 44.0
+
+
+def test_the_calibration_error_is_the_leave_one_summer_out_one(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    pool = simulate.load_pool(config.S3B_POOL_PATHS["C0"])
+    data = simulate.load_data(config.S3A_POOL_YEARS, pool)
+    draws = simulate.make_draws(pool, 8, 122, 1)
+    y = simulate.make_noise(data, pool, draws, "B0", setup=simulate.chosen_setup("C0", pool))[:, 0]
+    x = np.column_stack([np.ones(len(y)), data["heat_basis"], data["hc"] * data["year"], data["weekday"], data["holiday"], data["season_basis"], data["year"], data["henry_hub"]])
+    error = heat_only.jackknife(lambda keep: np.linalg.lstsq(x[keep], y[keep], rcond=None)[0][5], data["groups"])[1]
+    monkeypatch.setattr(config, "S3B_REAL_DRIFT_SE", float(error) * 1.001)
+    table = simulate.calibration(pool, 1)
+    assert table.loc[0, "synthetic_median_se"] == pytest.approx(float(error))
+    assert table.loc[0, "percentile_of_real"] == 100.0
+
+
+def test_s3b_simulation_never_reads_an_outcome_file(tmp_path, monkeypatch):
+    s3b_inputs(tmp_path, monkeypatch)
+    real_read, real_open, real_load = pd.read_csv, builtins.open, np.load
+
+    def guard(original):
+        def wrapped(source, *args, **kwargs):
+            if "outcomes" in str(source):
+                raise AssertionError(f"outcome file opened: {source}")
+            return original(source, *args, **kwargs)
+
+        return wrapped
+
+    monkeypatch.setattr(pd, "read_csv", guard(real_read))
+    monkeypatch.setattr(builtins, "open", guard(real_open))
+    monkeypatch.setattr(io, "open", guard(io.open))
+    monkeypatch.setattr(np, "load", guard(real_load))
+    first = simulate.run_s3b(replicates=20)[0]
+    second = simulate.run_s3b(replicates=20)[0]
+    assert sorted(first) == ["calibration", "mde", "qualification", "results", "scores", "x1"]
+    for name in first:
+        pd.testing.assert_frame_equal(first[name], second[name], check_exact=True)
+    assert "I-2 (BM df)" not in set(first["results"]["method"])
+    assert set(first["x1"]["method"]) == {"I-4"} and set(first["x1"]["scenario"]) == {"B0", "E1", "E2"}
 
 
 def test_no_comments_or_docstrings():
