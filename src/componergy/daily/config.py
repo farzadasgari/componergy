@@ -59,6 +59,17 @@ S3A_POOL_LOG = OUT_LOGS / "s3a_pool.json"
 S3A_LOG = OUT_LOGS / "s3a_simulation.json"
 S3A_X2_LOG = OUT_LOGS / "s3a_x2.json"
 
+S3B_CANDIDATES = ("C0", "C1", "C2", "C3", "C4", "C5")
+S3B_POOL_PATHS = {name: DATA_PROCESSED / f"s3b_pool_{name}.npz" for name in S3B_CANDIDATES}
+S3B_SCORES_PATH = OUT_TABLES / "s3b_scores.csv"
+S3B_RESULTS_PATH = OUT_TABLES / "s3b_results.csv"
+S3B_QUALIFICATION_PATH = OUT_TABLES / "s3b_qualification.csv"
+S3B_MDE_PATH = OUT_TABLES / "s3b_mde.csv"
+S3B_X1_PATH = OUT_TABLES / "s3b_x1.csv"
+S3B_CALIBRATION_PATH = OUT_TABLES / "s3b_calibration.csv"
+S3B_POOL_LOG = OUT_LOGS / "s3b_pool.json"
+S3B_LOG = OUT_LOGS / "s3b_simulation.json"
+
 CDEC_TOTAL_PATH = DATA_PROCESSED / "cdec_storage_total.csv"
 CDEC_BASELINE_PATH = DATA_PROCESSED / "cdec_baseline.json"
 MONTHLY_CLIMATE_PATH = REPO_ROOT / "data" / "processed" / "california_monthly_climate.nc"
@@ -128,6 +139,21 @@ S3A_HEAT_CONSTANTS = {"median": 29.150, "p25": 27.107, "p75": 31.037, "p95": 33.
 S3A_K = 6.627
 S3A_K_TOLERANCE = 0.01
 SESOI_MW = 620.0
+
+S3B_TERMS = {
+    "C0": (),
+    "C1": ("lag",),
+    "C2": ("lag", "night"),
+    "C3": ("season_year",),
+    "C4": ("lag", "night", "season_year"),
+    "C5": ("lag", "night", "season_year", "trend"),
+}
+S3B_SPLINE_DF = 2
+S3B_TREND_CENTRE_DAY = 213
+S3B_SCORE_TOLERANCE = 0.05
+S3B_LEVEL_SD = 1573.0
+S3B_STEP_YEARS = 8
+S3B_REAL_DRIFT_SE = 11.34
 
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
