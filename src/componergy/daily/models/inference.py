@@ -46,6 +46,30 @@ def weights(x, column):
     return u, u @ (vt[:, column] / s) / scale[column]
 
 
+def estimable_weights(x, column):
+    scale = np.sqrt((x**2).sum(axis=0))
+    if scale[column] == 0:
+        raise ValueError("the target column is zero")
+    scale = np.where(scale == 0, 1.0, scale)
+    u, s, vt = np.linalg.svd(x / scale, full_matrices=False)
+    keep = s >= RANK_TOLERANCE * s[0]
+    if np.sqrt((vt[~keep, column] ** 2).sum()) > RANK_TOLERANCE**0.5:
+        raise ValueError("the target column is not identified")
+    return u[:, keep] @ (vt[keep, column] / s[keep]) / scale[column]
+
+
+def add_identified(x, columns):
+    kept, absorbed = [], []
+    for name, column in columns.items():
+        trial = np.column_stack([x, column])
+        if rank(trial) > rank(x):
+            x = trial
+            kept.append(name)
+        else:
+            absorbed.append(name)
+    return x, kept, absorbed
+
+
 def residual(q, v):
     return v - q @ (q.T @ v)
 
@@ -92,7 +116,10 @@ def jackknife_map(x, column, groups):
         try:
             out[g, keep] = weights(x[keep], column)[1]
         except ValueError:
-            out[g] = np.nan
+            try:
+                out[g, keep] = estimable_weights(x[keep], column)
+            except ValueError:
+                out[g] = np.nan
     return out
 
 
@@ -278,14 +305,7 @@ def first_stage(groups, hc, fixed, optional):
     rows = members(groups)
     count = len(rows)
     base = np.column_stack([embed(np.ones(len(hc)), rows), embed(hc, rows), fixed])
-    kept, absorbed = [], []
-    for name, column in optional.items():
-        trial = np.column_stack([base, column])
-        if rank(trial) > rank(base):
-            base = trial
-            kept.append(name)
-        else:
-            absorbed.append(name)
+    base, kept, absorbed = add_identified(base, optional)
     u, s, vt, scale = decompose(base)
     slopes = (vt[:, count : 2 * count].T / s) @ u.T / scale[count : 2 * count, None]
     return slopes, kept, absorbed
