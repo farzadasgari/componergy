@@ -236,3 +236,24 @@ def test_rejection_is_near_five_percent_on_a_balanced_forty_summer_design():
         rate = result[0.0]["reject"].mean()
         assert 0.035 <= rate <= 0.068, (name, rate)
         assert not result[0.0]["failed"].any(), name
+
+
+def test_the_jackknife_keeps_the_target_when_a_left_out_summer_empties_a_column():
+    rng = np.random.default_rng(11)
+    groups = np.repeat(np.arange(5), 10)
+    day = np.tile(np.arange(10.0) - 4.5, 5)
+    target = rng.normal(size=50)
+    x = np.column_stack([np.ones(50), target, day] + [day * (groups == g) for g in range(4)])
+    y = rng.normal(size=50)
+    out = inference.jackknife_map(x, 1, groups)
+    for g in range(5):
+        keep = groups != g
+        assert out[g] @ y == pytest.approx(np.linalg.lstsq(x[keep], y[keep], rcond=None)[0][1])
+    with pytest.raises(ValueError):
+        inference.estimable_weights(np.column_stack([np.ones(50), target, 2 * target]), 1)
+
+
+def test_add_identified_drops_only_dependent_columns():
+    base = np.column_stack([np.ones(20), np.arange(20.0)])
+    x, kept, absorbed = inference.add_identified(base, {"twice": 2 * base[:, 1], "square": base[:, 1] ** 2})
+    assert kept == ["square"] and absorbed == ["twice"] and x.shape == (20, 3)
