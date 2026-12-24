@@ -240,6 +240,58 @@ V26_FIGURE_PATHS = {
     name: {kind: OUT_FIGURES / f"v26_{name}.{kind}" for kind in ("pdf", "png")} for name in ("f1_shift_to_batteries", "f2_contrast_by_hour")
 }
 
+P1_TABLE_NAMES = (
+    "n1_levels",
+    "n1_plain_means",
+    "n2_need_split",
+    "n3_batteries",
+    "n3_use_ratio",
+    "n4_long_record",
+    "n4_leave_one_out",
+    "n5_threshold",
+    "n6_wind_gap",
+    "n6_wind_gap_weeks",
+    "n6_wind_break",
+    "n7_coverage",
+    "n8_hours",
+    "n8_evening_check",
+    "n9_fleet",
+    "n9_fleet_totals",
+    "n9_no_area",
+    "f1_day_means",
+    "f2_lines",
+    "f4_need_surface",
+    "f4_grids",
+)
+P1_TABLE_PATHS = {name: OUT_TABLES / f"p1_{name}.csv" for name in P1_TABLE_NAMES}
+P1_LOG = OUT_LOGS / "p1_paper_numbers.json"
+P1_FIGURE_LOG = OUT_LOGS / "p1_paper_figures.json"
+P1_CAPTIONS_PATH = OUT_FIGURES / "p1_captions.md"
+P1_FIGURE_NAMES = (
+    "fig1_supply_through_the_day",
+    "fig2_every_summer_evening",
+    "fig3_heat_by_hour_and_summer",
+    "fig4_heat_and_dryness",
+    "fig5_california_maps",
+    "si1_supply_all_summers",
+    "si2_closure_and_coverage",
+    "si3_regional_consumption",
+)
+P1_FIGURE_PATHS = {name: {kind: OUT_FIGURES / f"p1_{name}.{kind}" for kind in ("pdf", "png")} for name in P1_FIGURE_NAMES}
+P1_BATTERY_YEARS = tuple(range(2021, 2027))
+P1_LATE_START_HOUR = 19
+P1_THRESHOLDS = {"p90": 0.90, "p95": 0.95, "p99": 0.99}
+P1_WIND_YEARS = (2025, 2026)
+P1_FLEET_YEARS = (2018, 2021, 2025)
+P1_DAY_YEARS = (2018, 2022, 2026)
+P1_TREND_CSV = REPO_ROOT / "figures" / "figure_01" / "figure_01_gridded_trends.csv"
+P1_TREND_JSON = REPO_ROOT / "figures" / "figure_01" / "figure_01_trend.json"
+P1_REGIONAL_CSV = REPO_ROOT / "figures" / "figure_04" / "figure_04_event_composites.csv"
+P1_REGIONAL_JSON = REPO_ROOT / "figures" / "figure_04" / "figure_04_zonal_consumption.json"
+P1_REGION_LABELS_CSV = REPO_ROOT / "figures" / "figure_04" / "figure_04_region_abbreviations.csv"
+P1_REGIONS_PATH = REPO_ROOT / "data" / "raw" / "boundaries" / "california_climate_regions" / "climate_regions.geojson"
+P1_STATE_PATH = REPO_ROOT / "data" / "raw" / "boundaries" / "california" / "cb_2020_us_state_500k" / "cb_2020_us_state_500k.shp"
+
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
 
