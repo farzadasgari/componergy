@@ -21,21 +21,31 @@ CONTROL_COLUMNS = ("day_of_week", "ca_holiday", "day_of_year", "year_centred", "
 METHODS = ("I-4", "I-1", "I-2 (G-1)", "I-2 (BM df)", "I-3", "I-6", "I-5")
 NO_DRIFT = " no drift"
 INFORMATION = tuple(m + NO_DRIFT for m in METHODS[:4])
-BASE = {"tau": config.S3A_TAU, "drift": config.S3A_DRIFT, "step": 0.0, "blocks": False, "heavy": False, "variance": False, "influential": False, "ar": 0.0}
-SCENARIOS = {
-    "B0": {},
-    "T1": {"tau": config.S3A_TAU / 2},
-    "T2": {"tau": config.S3A_TAU * 2},
-    "E0": {"drift": 0.0},
-    "E1": {"drift": 0.0, "step": config.S3A_SLOPE_STEP},
-    "E2": {"drift": 0.0, "step": -config.S3A_SLOPE_STEP},
-    "R1": {"blocks": True},
-    "H1s": {"heavy": True},
-    "V1": {"variance": True},
-    "I1": {"influential": True},
-    "A1s": {"ar": 0.5},
-    "W1": {"tau": config.S3A_TAU * 2, "drift": 0.0, "step": config.S3A_SLOPE_STEP},
-}
+LEVEL_ONLY = ("B0", "T1", "T2")
+DROPPED_IN_S3B = "I-2 (BM df)"
+
+
+def scenario_set(tau, drift, step):
+    base = {"tau": tau, "drift": drift, "step": 0.0, "blocks": False, "heavy": False, "variance": False, "influential": False, "ar": 0.0}
+    scenarios = {
+        "B0": {},
+        "T1": {"tau": tau / 2},
+        "T2": {"tau": tau * 2},
+        "E0": {"drift": 0.0},
+        "E1": {"drift": 0.0, "step": step},
+        "E2": {"drift": 0.0, "step": -step},
+        "R1": {"blocks": True},
+        "H1s": {"heavy": True},
+        "V1": {"variance": True},
+        "I1": {"influential": True},
+        "A1s": {"ar": 0.5},
+        "W1": {"tau": tau * 2, "drift": 0.0, "step": step},
+    }
+    return base, scenarios
+
+
+BASE, SCENARIOS = scenario_set(config.S3A_TAU, config.S3A_DRIFT, config.S3A_SLOPE_STEP)
+S3A = {"candidate": "C0", "base": BASE, "scenarios": SCENARIOS, "names": tuple(SCENARIOS), "level_sd": config.S3A_LEVEL_SD, "methods": METHODS}
 EFFECT_SCENARIOS = ("B0", "T1", "T2", "E1", "E2", "I1")
 MDE_SCENARIOS = ("B0", "T1", "T2")
 LONG_SCENARIOS = ("B0", "E1", "E2")
@@ -43,7 +53,7 @@ EXCLUDED = ("W1",)
 
 
 def load_climate():
-    frame = pd.read_csv(config.INDICES_DAILY_PATH, usecols=["date", "H1", "D1"], parse_dates=["date"])
+    frame = pd.read_csv(config.INDICES_DAILY_PATH, usecols=["date", "H1", "H2", "D1"], parse_dates=["date"])
     return frame.set_index("date").sort_index()
 
 
@@ -80,10 +90,10 @@ def load_controls(days):
     return out, rebuilt
 
 
-def load_pool():
-    with np.load(config.S3A_POOL_PATH, allow_pickle=False) as stored:
+def load_pool(path=None):
+    with np.load(config.S3A_POOL_PATH if path is None else path, allow_pickle=False) as stored:
         series = [stored[f"pool_{i}"] for i in range(sum(name.startswith("pool_") for name in stored.files))]
-        out = {name: stored[name] for name in ("curve", "curve_coefficients", "heat_knots", "season_knots")}
+        out = {name: stored[name] for name in stored.files if not name.startswith("pool_")}
     out["series"] = [values[np.isfinite(values)] for values in series]
     return out
 
@@ -93,7 +103,42 @@ def season_days(years):
     return days[config.season_mask(days)]
 
 
-def curve_values(table, pool):
+def heat_inputs(climate, days, candidate):
+    terms = config.S3B_TERMS[candidate]
+    out = {}
+    if "lag" in terms:
+        for lag in (1, 2):
+            out[f"lag{lag}"] = climate["H1"].reindex(days - pd.Timedelta(days=lag)).to_numpy(dtype=float)
+    if "night" in terms:
+        out["night"] = climate["H2"].reindex(days).to_numpy(dtype=float)
+    if not all(np.isfinite(values).all() for values in out.values()):
+        raise ValueError("a day has no lagged or night heat value")
+    return out
+
+
+def spline_columns(inputs, knots):
+    out = {}
+    for name, values in inputs.items():
+        basis = inference.natural_basis(values, knots[name])
+        out.update({f"{name}_{j + 1}": basis[:, j] for j in range(basis.shape[1])})
+    return out
+
+
+def added_terms(climate, table, season_basis, groups, candidate):
+    terms = config.S3B_TERMS[candidate]
+    inputs = heat_inputs(climate, table.index, candidate)
+    out = spline_columns(inputs, {name: inference.spline_knots(values, config.S3B_SPLINE_DF) for name, values in inputs.items()})
+    if "season_year" in terms:
+        basis = season_basis * table["year_centred"].to_numpy(dtype=float)[:, None]
+        out.update({f"season_year_{j + 1}": basis[:, j] for j in range(basis.shape[1])})
+    if "trend" in terms:
+        day = table["day_of_year"].to_numpy(dtype=float) - config.S3B_TREND_CENTRE_DAY
+        for i in np.unique(groups):
+            out[f"trend_{i}"] = day * (groups == i)
+    return out
+
+
+def curve_values(table, pool, climate=None, candidate="C0"):
     weekday = table["day_of_week"].to_numpy()
     x = np.column_stack(
         [
@@ -104,10 +149,15 @@ def curve_values(table, pool):
             inference.natural_basis(table["day_of_year"], pool["season_knots"]),
         ]
     )
-    return x @ pool["curve_coefficients"]
+    out = x @ pool["curve_coefficients"]
+    if "spline_coefficients" in pool:
+        inputs = heat_inputs(climate, table.index, candidate)
+        columns = spline_columns(inputs, dict(zip(inputs, pool["spline_knots"])))
+        out = out + np.column_stack(list(columns.values())) @ pool["spline_coefficients"]
+    return out
 
 
-def load_data(years, pool):
+def load_data(years, pool, candidate="C0"):
     climate = load_climate()
     constants = climate_constants(climate)
     days = season_days(years)
@@ -134,9 +184,10 @@ def load_data(years, pool):
         "henry_hub": table["henry_hub_usd_mmbtu"].to_numpy(dtype=float),
         "heat_basis": inference.natural_basis(heat, inference.spline_knots(heat, DF)),
         "season_basis": inference.natural_basis(table["day_of_year"], inference.spline_knots(table["day_of_year"], DF)),
-        "curve": pool["curve"] if tuple(years) == config.S3A_YEARS else curve_values(table, pool),
+        "curve": pool["curve"] if tuple(years) == config.S3A_YEARS else curve_values(table, pool, climate, candidate),
     }
     data["z"] = data["hc"] * data["d"]
+    data["extra"] = added_terms(climate, table, data["season_basis"], data["groups"], candidate)
     return data
 
 
@@ -150,12 +201,12 @@ def pooled_design(data, drift=True, step=False):
     if step:
         after = (data["years"][data["groups"]] >= config.S3A_SOURCE_STEP_YEAR).astype(float)
         blocks += [after, data["hc"] * after]
-    return np.column_stack(blocks), column
+    return inference.add_identified(np.column_stack(blocks), data["extra"])[0], column
 
 
 def two_stage_slopes(data):
     fixed = np.column_stack([data["heat_basis"][:, 1:], data["weekday"], data["holiday"], data["season_basis"]])
-    optional = {"linear year": data["year"], "D": data["d"], "Henry Hub": data["henry_hub"]}
+    optional = {"linear year": data["year"], "D": data["d"], "Henry Hub": data["henry_hub"], **data["extra"]}
     return inference.first_stage(data["groups"], data["hc"], fixed, optional)
 
 
@@ -240,8 +291,8 @@ def slope_effects(scenario, draws):
     return u
 
 
-def make_noise(data, pool, draws, name, cache=None):
-    scenario = {**BASE, **SCENARIOS[name]}
+def make_noise(data, pool, draws, name, cache=None, setup=S3A):
+    scenario = {**setup["base"], **setup["scenarios"][name]}
     summers = len(data["years"])
     days = len(data["hc"]) // summers
     cache = {} if cache is None else cache
@@ -253,7 +304,7 @@ def make_noise(data, pool, draws, name, cache=None):
     if scenario["variance"]:
         e = e * variance_factor(data["heat"])[:, None]
     groups = data["groups"]
-    level = config.S3A_LEVEL_SD * (draws["heavy_a"] if scenario["heavy"] else draws["a"])
+    level = setup["level_sd"] * (draws["heavy_a"] if scenario["heavy"] else draws["a"])
     step = scenario["step"] * (data["years"][groups] >= config.S3A_SLOPE_STEP_YEAR)
     mean = data["curve"] + data["hc"] * (scenario["drift"] * data["year"] + step)
     out = data["hc"][:, None] * slope_effects(scenario, draws).T[groups]
@@ -270,7 +321,7 @@ def sandwich_and_two_stage(data, slopes, noise, grid, long=False):
     return out
 
 
-def evaluate(data, slopes, draws, noise, grid):
+def evaluate(data, slopes, draws, noise, grid, methods=METHODS):
     groups = data["groups"]
     out = sandwich_and_two_stage(data, slopes, noise, grid)
     x, column = pooled_design(data)
@@ -283,7 +334,7 @@ def evaluate(data, slopes, draws, noise, grid):
     for method, values in inference.sandwich_methods(x, column, groups, noise, grid).items():
         out[method + NO_DRIFT] = values
     out["I-4" + NO_DRIFT] = inference.second_stage(slopes, second_design(data, drift=False), noise, data["z"], grid)
-    return out
+    return {name: values for name, values in out.items() if name.removesuffix(NO_DRIFT) in methods}
 
 
 def summarise(values, g, factor, count):
@@ -375,7 +426,8 @@ def ladder(powers):
 
 def qualification(table):
     rows = []
-    for method in METHODS:
+    present = set(table["method"])
+    for method in [m for m in METHODS if m in present]:
         failed = failures(table, method)
         power = power_curve(table, method, "B0").get(1.0, np.nan)
         rows.append({"method": method, "qualifies": not failed, "power_at_sesoi_b0": power, "fails": "; ".join(failed)})
@@ -385,8 +437,8 @@ def qualification(table):
     return out
 
 
-def run_main(pool, replicates, progress):
-    data = load_data(config.S3A_YEARS, pool)
+def run_main(pool, replicates, progress, setup=S3A):
+    data = load_data(config.S3A_YEARS, pool, setup["candidate"])
     constants = data["constants"]
     factor = contrast_factor(data["heat"], constants)
     if abs(factor - config.S3A_K) > config.S3A_K_TOLERANCE:
@@ -395,19 +447,20 @@ def run_main(pool, replicates, progress):
     summers = len(data["years"])
     draws = make_draws(pool, summers, len(data["hc"]) // summers, replicates)
     slopes, kept, absorbed = two_stage_slopes(data)
+    methods = setup["methods"]
     cache, rows = {}, []
-    for name in SCENARIOS:
+    for name in setup["names"]:
         multipliers = MULTIPLIERS if name in EFFECT_SCENARIOS else (0.0,)
-        noise = make_noise(data, pool, draws, name, cache)
-        results = evaluate(data, slopes, draws, noise, [m * unit for m in multipliers])
+        noise = make_noise(data, pool, draws, name, cache, setup)
+        results = evaluate(data, slopes, draws, noise, [m * unit for m in multipliers], methods)
         added = rows_for(results, name, multipliers, unit, factor)
         if name in MDE_SCENARIOS:
             for extension in EXTENSIONS:
                 table = pd.DataFrame(added)
-                if not any(np.isnan(mde_multiple(power_curve(table, m, name))) for m in METHODS):
+                if not any(np.isnan(mde_multiple(power_curve(table, m, name))) for m in methods):
                     break
                 extra = tuple(sorted([-m for m in extension] + list(extension)))
-                results = evaluate(data, slopes, draws, noise, [m * unit for m in extra])
+                results = evaluate(data, slopes, draws, noise, [m * unit for m in extra], methods)
                 added += rows_for(results, name, extra, unit, factor)
         rows += added
         progress(f"{name} done")
@@ -415,16 +468,20 @@ def run_main(pool, replicates, progress):
     return pd.DataFrame(rows), info
 
 
-def run_long(pool, replicates, factor, progress):
-    data = load_data(config.S3A_LONG_YEARS, pool)
+def run_long(pool, replicates, factor, progress, setup=S3A, two_stage_only=False):
+    data = load_data(config.S3A_LONG_YEARS, pool, setup["candidate"])
     unit = config.SESOI_MW / factor
     summers = len(data["years"])
     draws = make_draws(pool, summers, len(data["hc"]) // summers, replicates)
     slopes = two_stage_slopes(data)[0]
     cache, rows = {}, []
     for name in LONG_SCENARIOS:
-        noise = make_noise(data, pool, draws, name, cache)
-        results = sandwich_and_two_stage(data, slopes, noise, [m * unit for m in MULTIPLIERS], long=True)
+        noise = make_noise(data, pool, draws, name, cache, setup)
+        grid = [m * unit for m in MULTIPLIERS]
+        if two_stage_only:
+            results = {"I-4": inference.second_stage(slopes, second_design(data, step=True), noise, data["z"], grid)}
+        else:
+            results = sandwich_and_two_stage(data, slopes, noise, grid, long=True)
         rows += rows_for(results, name, MULTIPLIERS, unit, factor)
         progress(f"long record {name} done")
     return pd.DataFrame(rows), {"rebuilt_control_days": data["rebuilt_control_days"]}
@@ -436,3 +493,101 @@ def run(replicates=REPLICATES, progress=lambda message: None):
     long, long_info = run_long(pool, replicates, info["k"], progress)
     info["long_record"] = long_info
     return {"results": table, "qualification": qualification(table), "mde": mde_table(table), "x1": long}, info
+
+
+def chosen_setup(candidate, pool):
+    tau, drift = float(pool["tau"]), float(pool["drift"])
+    base, scenarios = scenario_set(tau, drift, config.S3B_STEP_YEARS * abs(drift))
+    return {
+        "candidate": candidate,
+        "base": base,
+        "scenarios": scenarios,
+        "names": LEVEL_ONLY if candidate == "C0" else tuple(scenarios),
+        "level_sd": config.S3B_LEVEL_SD,
+        "methods": tuple(m for m in METHODS if m != DROPPED_IN_S3B),
+    }
+
+
+def choose(scores):
+    limit = (1 + config.S3B_SCORE_TOLERANCE) * scores["score_mw"].min()
+    out = scores.assign(within_tolerance=scores["score_mw"] <= limit)
+    chosen = out.loc[out["within_tolerance"], "candidate"].iloc[0]
+    out["chosen"] = out["candidate"] == chosen
+    return out, str(chosen)
+
+
+def selection(replicates, progress):
+    draws, lengths, rows = None, None, []
+    for candidate in config.S3B_CANDIDATES:
+        pool = load_pool(config.S3B_POOL_PATHS[candidate])
+        data = load_data(config.S3A_YEARS, pool, candidate)
+        sizes = [len(v) for v in pool["series"]]
+        if draws is None:
+            summers = len(data["years"])
+            draws, lengths = make_draws(pool, summers, len(data["hc"]) // summers, replicates), sizes
+        if sizes != lengths:
+            raise ValueError("the pools differ in shape, so the draws cannot be shared")
+        noise = make_noise(data, pool, draws, "B0", setup=chosen_setup(candidate, pool))
+        slopes, kept, absorbed = two_stage_slopes(data)
+        estimate = inference.second_stage(slopes, second_design(data), noise, data["z"], [0.0])[0.0]["estimate"]
+        score = np.std(contrast_factor(data["heat"], data["constants"]) * estimate, ddof=1)
+        rows.append({"candidate": candidate, "score_mw": float(score), "terms_not_identified": "; ".join(n for n in absorbed if n in data["extra"])})
+        progress(f"score {candidate} done")
+    return choose(pd.DataFrame(rows))
+
+
+def calibration(pool, replicates):
+    data = load_data(config.S3A_POOL_YEARS, pool)
+    summers = len(data["years"])
+    draws = make_draws(pool, summers, len(data["hc"]) // summers, replicates)
+    x, column = pooled_design(data)
+    x = np.delete(x, [column - 1, column], axis=1)
+    weights = inference.jackknife_map(x, column - 1, data["groups"])
+    rows = []
+    for level_sd in (config.S3B_LEVEL_SD, config.S3A_LEVEL_SD):
+        setup = {**chosen_setup("C0", pool), "level_sd": level_sd}
+        values = weights @ make_noise(data, pool, draws, "B0", setup=setup)
+        se = np.sqrt((summers - 1) / summers * ((values - values.mean(axis=0)) ** 2).sum(axis=0))
+        rows.append(
+            {
+                "level_sd_mw": level_sd,
+                "real_se": config.S3B_REAL_DRIFT_SE,
+                "percentile_of_real": 100 * (se <= config.S3B_REAL_DRIFT_SE).mean(),
+                "synthetic_median_se": np.median(se),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def noise_summary(pool):
+    names = ["residual_sd_mw", *[f"autocorrelation_lag_{lag}" for lag in (1, 7, 14)]]
+    return dict(zip(names, pool["summary"].tolist()))
+
+
+def run_s3b(replicates=REPLICATES, progress=lambda message: None):
+    scores, chosen = selection(replicates, progress)
+    progress(f"chosen {chosen}")
+    pool, plain = load_pool(config.S3B_POOL_PATHS[chosen]), load_pool(config.S3B_POOL_PATHS["C0"])
+    setup = chosen_setup(chosen, pool)
+    table, info = run_main(pool, replicates, progress, setup)
+    long, long_info = run_long(pool, replicates, info["k"], progress, setup, two_stage_only=True)
+    info.update(
+        {
+            "long_record": long_info,
+            "chosen": chosen,
+            "tau": setup["base"]["tau"],
+            "drift": setup["base"]["drift"],
+            "slope_step": setup["scenarios"]["E1"]["step"],
+            "level_sd": setup["level_sd"],
+            "noise": {"C0": noise_summary(plain), chosen: noise_summary(pool)},
+        }
+    )
+    tables = {
+        "scores": scores,
+        "results": table,
+        "qualification": qualification(table),
+        "mde": mde_table(table),
+        "x1": long,
+        "calibration": calibration(plain, replicates),
+    }
+    return tables, info
