@@ -13,7 +13,6 @@ OUTCOMES = ("O1", "O2", "O2_reported", "O3", "O4", "O5", "O5_windEIA", "O5_suppl
 CONTROLS = ("day_of_week", "ca_holiday", "day_of_year", "year_centred", "henry_hub_usd_mmbtu")
 SOURCES = {"gas": "O2", "imports": "O4", "batteries": "O6"}
 RANK_TOLERANCE = 1e-9
-SPAN_YEARS = 7
 HOURLY_TOLERANCE_MW = 0.003
 KNOWN_REPLICATES = 2000
 KNOWN_SLOPE = 600.0
@@ -88,9 +87,9 @@ def read_dated(path, columns):
     return frame
 
 
-def load_climate():
+def load_climate(last_year=config.BASELINE_END_YEAR):
     climate = read_dated(config.INDICES_DAILY_PATH, ("H1", "H2", "D1"))
-    climate = climate[climate.index.year <= config.BASELINE_END_YEAR]
+    climate = climate[climate.index.year <= last_year]
     return climate.assign(
         lag1=climate["H1"].shift(1, freq="D").reindex(climate.index),
         lag2=climate["H1"].shift(2, freq="D").reindex(climate.index),
@@ -129,14 +128,12 @@ def local_start(utc_end):
     return start.dt.tz_convert(config.LOCAL_TZ).dt.tz_localize(None)
 
 
-def load_hours():
-    fuel = pd.read_csv(config.CAISO_HOURLY_PATH, usecols=["utc_time", "imports", "batteries"])
-    residual = pd.read_csv(config.CAISO_R_PATH, usecols=["utc_time", "r_caiso_mw"])
+def hourly_sources(fuel, residual):
     table = fuel.merge(residual, on="utc_time", how="inner", validate="one_to_one")
     if len(table) != len(fuel) or len(table) != len(residual):
         raise ValueError("the hourly tables do not share their hours")
     local = local_start(table["utc_time"])
-    table = pd.DataFrame(
+    return pd.DataFrame(
         {
             "date": local.dt.normalize(),
             "hour": local.dt.hour,
@@ -145,15 +142,21 @@ def load_hours():
             "batteries": table["batteries"],
         }
     )
+
+
+def load_hours():
+    fuel = pd.read_csv(config.CAISO_HOURLY_PATH, usecols=["utc_time", "imports", "batteries"])
+    residual = pd.read_csv(config.CAISO_R_PATH, usecols=["utc_time", "r_caiso_mw"])
+    table = hourly_sources(fuel, residual)
     if table["date"].max() > pd.Timestamp(config.BASELINE_END_YEAR, 12, 31):
         raise ValueError("an hourly row is dated after the lock date")
     return table[table["date"].isin(season_days())]
 
 
-def hour_mean(hours, source, chosen):
+def hour_mean(hours, source, chosen, days=None):
     part = hours[hours["hour"].isin(chosen)]
     grouped = part.groupby("date")[source]
-    return grouped.mean().where(grouped.count() == len(chosen)).reindex(season_days())
+    return grouped.mean().where(grouped.count() == len(chosen)).reindex(season_days() if days is None else days)
 
 
 def calendar_columns(rows, season):
@@ -251,12 +254,13 @@ def change_interval(result, summers, scale):
 def heat_tables(frame, levels):
     summers = summer_table(frame)
     span = levels["H1"][1] - levels["H1"][0]
+    years = np.unique(frame.index.year)
     by_summer, means, changes = [], [], []
     for name in HEAT_OUTCOMES:
         result = fit(frame, name, levels)
         by_summer += [{"outcome": name, "year": int(y), "contrast_mw": c, "slope_mw_per_c": b} for y, c, b in zip(result["years"], result["contrasts"], result["slopes"])]
         means.append({"outcome": name, "days": len(result["rows"]), **mean_interval(result["contrasts"])})
-        changes.append({"outcome": name, **change_interval(result, summers, SPAN_YEARS * span)})
+        changes.append({"outcome": name, **change_interval(result, summers, int(years[-1] - years[0]) * span)})
     return pd.DataFrame(by_summer), pd.DataFrame(means), pd.DataFrame(changes)
 
 
@@ -301,13 +305,13 @@ def interaction_tables(frame, levels):
         result = fit(frame, name, levels, c2=True)
         for era in ("linear", "step"):
             rows.append({"outcome": name, "era": era, **interaction_row(result, summers, factor, era)})
-        for year in config.R1_YEARS:
+        for year in np.unique(frame.index.year):
             rest = fit(frame[frame.index.year != year], name, levels, c2=True)
             refit = interaction_row(rest, summers, factor, "linear")
             keep = result["years"] != year
             part = {"slopes": result["slopes"][keep], "years": result["years"][keep]}
             second = interaction_row(part, summers, factor, "linear")
-            dropped.append({"outcome": name, "left_out": year, **refit, "second_stage_only_mw": second["x_obs_mw"]})
+            dropped.append({"outcome": name, "left_out": int(year), **refit, "second_stage_only_mw": second["x_obs_mw"]})
     return pd.DataFrame(rows), pd.DataFrame(dropped), factor
 
 
@@ -336,17 +340,18 @@ def dryness_effect(rows, outcome, size, interaction, c2):
 
 def dryness_tables(frame, levels):
     size = levels["D1"][1] - levels["D1"][0]
+    years = np.unique(frame.index.year)
     rows, dropped = [], []
     for name in DRYNESS_OUTCOMES:
         data = frame[frame[name].notna()]
         for label, interaction, c2 in (("main", False, False), ("with heat by dryness", True, False), ("main, C2", False, True), ("with heat by dryness, C2", True, True)):
             full = dryness_effect(data, name, size, interaction, c2)
-            left = np.array([dryness_effect(data[data.index.year != y], name, size, interaction, c2) for y in config.R1_YEARS])
+            left = np.array([dryness_effect(data[data.index.year != y], name, size, interaction, c2) for y in years])
             count = len(left)
             error = float(np.sqrt((count - 1) / count * ((left - left.mean()) ** 2).sum()))
             low, high = t_interval(full, error, count - 1)
             rows.append({"outcome": name, "model": label, "effect": full, "jackknife_se": error, "low": float(low), "high": float(high), "t_df": count - 1})
-            dropped += [{"outcome": name, "model": label, "left_out": y, "effect": value} for y, value in zip(config.R1_YEARS, left)]
+            dropped += [{"outcome": name, "model": label, "left_out": int(y), "effect": value} for y, value in zip(years, left)]
     return pd.DataFrame(rows), pd.DataFrame(dropped)
 
 
@@ -386,8 +391,8 @@ def pooled_heat_design(rows, levels):
     return x, target
 
 
-def hour_table(frame, hours, levels, draws=config.R1_BOOTSTRAP_DRAWS):
-    rows = frame[frame.index.year.isin(config.R1_HOUR_YEARS)]
+def hour_table(frame, hours, levels, draws=config.R1_BOOTSTRAP_DRAWS, years=config.R1_HOUR_YEARS):
+    rows = frame[frame.index.year.isin(years)]
     part = hours[hours["hour"].isin(config.R1_HOURS)]
     wide = part.pivot(index="date", columns="hour", values=list(SOURCES)).reindex(rows.index)
     keep = wide.notna().all(axis=1).to_numpy()
@@ -409,9 +414,10 @@ def hour_table(frame, hours, levels, draws=config.R1_BOOTSTRAP_DRAWS):
 
 
 def robustness_tables(frame, hours, levels):
-    late = {name: hour_mean(hours, source, config.R1_LATE_HOURS) for source, name in SOURCES.items()}
+    late = {name: hour_mean(hours, source, config.R1_LATE_HOURS, frame.index) for source, name in SOURCES.items()}
     late_frame = frame.assign(**late)
-    battery = frame[frame.index.year.isin(config.R1_BATTERY_YEARS)]
+    battery = frame[frame.index.year >= config.R1_BATTERY_YEARS[0]]
+    last = frame.index.year.max()
     share = battery.assign(O6=battery["O6"] / battery.groupby(battery.index.year)["O6"].transform("mean"))
     variants = (
         ("base", frame, {}, "MW", ROBUST_OUTCOMES),
@@ -419,8 +425,8 @@ def robustness_tables(frame, hours, levels):
         ("three-day mean of H1", frame, {"measure": "H1_mean3"}, "MW", ROBUST_OUTCOMES),
         ("season spline by summer, 5 df", frame, {"season": "summer"}, "MW", ROBUST_OUTCOMES),
         ("hours 18 to 20", late_frame, {}, "MW", ROBUST_OUTCOMES),
-        ("base, 2021 to 2025", battery, {}, "MW", ("O6",)),
-        ("share of mean evening discharge, 2021 to 2025", share, {}, "share", ("O6",)),
+        (f"base, 2021 to {last}", battery, {}, "MW", ("O6",)),
+        (f"share of mean evening discharge, 2021 to {last}", share, {}, "share", ("O6",)),
     )
     rows, detail = [], []
     for label, data, options, unit, names in variants:
@@ -529,7 +535,7 @@ def figure_table(frame, levels, draws=config.R1_BOOTSTRAP_DRAWS):
 def checks(frame, hours):
     out = {}
     for source, name in SOURCES.items():
-        rebuilt = hour_mean(hours, source, range(config.EVENING_START_HOUR, config.EVENING_END_HOUR + 1))
+        rebuilt = hour_mean(hours, source, range(config.EVENING_START_HOUR, config.EVENING_END_HOUR + 1), frame.index)
         out[f"{name}_hourly_gap_mw"] = float((rebuilt - frame[name]).abs().max())
     out["O5_identity_gap_mw"] = float((frame["O5"] - frame[list(LEVEL_OUTCOMES)].sum(axis=1, skipna=False)).abs().max())
     if max(out.values()) > HOURLY_TOLERANCE_MW:
