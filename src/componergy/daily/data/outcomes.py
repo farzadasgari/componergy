@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from componergy.daily import config
-from componergy.daily.data import caiso_fuel
+from componergy.daily.data import caiso_fuel, eia930
 
 FIRST_YEAR = 2015
 LAST_YEAR = 2025
@@ -34,7 +34,9 @@ def day_length(days):
 
 
 def assert_locked(series):
-    if len(series) and local_clock(series.index)[0].max() > LOCK_DATE:
+    days = local_clock(series.index)[0]
+    late = days[days > LOCK_DATE]
+    if len(late) and not (eia930.is_released(late.min()) and eia930.is_released(late.max())):
         raise ValueError("an outcome source runs past the lock date")
     if series.index.duplicated().any():
         raise ValueError("an outcome source has duplicated hours")
