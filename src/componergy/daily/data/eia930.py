@@ -1,3 +1,4 @@
+import contextlib
 import csv
 import datetime
 import hashlib
@@ -48,6 +49,9 @@ assert len(ALLOWLIST) == 21
 assert ALLOWLIST[0] == "EIA930_BALANCE_2015_Jul_Dec.csv"
 assert ALLOWLIST[-1] == "EIA930_BALANCE_2025_Jul_Dec.csv"
 assert not any("2026" in name for name in ALLOWLIST)
+
+RELEASED_FILES = ("EIA930_BALANCE_2026_Jan_Jun.csv", "EIA930_BALANCE_2026_Jul_Dec.csv")
+_RELEASE = {"open": False}
 
 LAST_ALLOWED_DATE = pd.Timestamp("2025-12-31")
 CISO_CODE = "CISO"
@@ -144,8 +148,22 @@ class Stop(Exception):
     pass
 
 
+@contextlib.contextmanager
+def release_summer_2026():
+    _RELEASE["open"] = True
+    try:
+        yield
+    finally:
+        _RELEASE["open"] = False
+
+
+def is_released(day):
+    return _RELEASE["open"] and pd.Timestamp(config.V26_FIRST) <= pd.Timestamp(day).normalize() <= pd.Timestamp(config.V26_LAST)
+
+
 def assert_allowed(name):
-    if not isinstance(name, str) or name not in ALLOWLIST:
+    released = _RELEASE["open"] and name in RELEASED_FILES
+    if not isinstance(name, str) or not (name in ALLOWLIST or released):
         raise HoldoutViolation(f"not on the EIA-930 allow-list: {name!r}")
     return name
 
