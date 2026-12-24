@@ -130,7 +130,7 @@ class Transient(Stop):
 
 
 def check_date(day):
-    if day > LAST_ALLOWED_DATE:
+    if day > LAST_ALLOWED_DATE and not eia930.is_released(day):
         raise Stop(f"date {day.isoformat()} is after {LAST_ALLOWED_DATE.isoformat()}")
     return day
 
@@ -502,10 +502,10 @@ def local_start(utc_end):
     return start.tz_localize(None)
 
 
-def eia_table():
+def eia_table(path=None):
     wanted = [name for names in EIA_COLUMNS.values() for name in names]
     keys = ["Data Date", "UTC Time at End of Hour"]
-    raw = pd.read_csv(config.EIA930_CISO_PATH, usecols=keys + wanted, dtype=str, keep_default_na=False)
+    raw = pd.read_csv(path or config.EIA930_CISO_PATH, usecols=keys + wanted, dtype=str, keep_default_na=False)
     out = pd.DataFrame(index=raw.index)
     for role, names in EIA_COLUMNS.items():
         series = eia930.to_number(raw[names[0]])
