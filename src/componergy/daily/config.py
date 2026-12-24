@@ -49,6 +49,16 @@ S1J_ROBOTS_LOG = OUT_LOGS / "s1j_robots.json"
 S1J_DOWNLOAD_LOG = OUT_LOGS / "s1j_download.json"
 S1J_CHECKS_LOG = OUT_LOGS / "s1j_checks.json"
 
+S3A_POOL_PATH = DATA_PROCESSED / "s3a_pool.npz"
+S3A_RESULTS_PATH = OUT_TABLES / "s3a_results.csv"
+S3A_QUALIFICATION_PATH = OUT_TABLES / "s3a_qualification.csv"
+S3A_MDE_PATH = OUT_TABLES / "s3a_mde.csv"
+S3A_X1_PATH = OUT_TABLES / "s3a_x1.csv"
+S3A_X2_PATH = OUT_TABLES / "s3a_x2.csv"
+S3A_POOL_LOG = OUT_LOGS / "s3a_pool.json"
+S3A_LOG = OUT_LOGS / "s3a_simulation.json"
+S3A_X2_LOG = OUT_LOGS / "s3a_x2.json"
+
 CDEC_TOTAL_PATH = DATA_PROCESSED / "cdec_storage_total.csv"
 CDEC_BASELINE_PATH = DATA_PROCESSED / "cdec_baseline.json"
 MONTHLY_CLIMATE_PATH = REPO_ROOT / "data" / "processed" / "california_monthly_climate.nc"
@@ -103,6 +113,21 @@ TYPICAL_LOW_PCT = 0.25
 TYPICAL_HIGH_PCT = 0.75
 
 CLIM_WINDOW_DAYS = 15
+
+S3A_POOL_YEARS = tuple(range(2018, 2026))
+S3A_YEARS = tuple(range(2018, 2027))
+S3A_LONG_YEARS = tuple(range(2010, 2027))
+S3A_LINK_YEARS = (2016, 2017)
+S3A_SOURCE_STEP_YEAR = 2018
+S3A_SLOPE_STEP_YEAR = 2021
+S3A_SLOPE_STEP = 124.0
+S3A_DRIFT = 15.5
+S3A_TAU = 44.0
+S3A_LEVEL_SD = 693.0
+S3A_HEAT_CONSTANTS = {"median": 29.150, "p25": 27.107, "p75": 31.037, "p95": 33.860}
+S3A_K = 6.627
+S3A_K_TOLERANCE = 0.01
+SESOI_MW = 620.0
 
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
