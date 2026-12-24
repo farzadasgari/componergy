@@ -40600,5 +40600,2465 @@
     "last_modified": null,
     "capture_timestamp": "20170826135014",
     "requested_capture_timestamp": "20170826135014"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-01",
+    "url": "https://www.caiso.com/outlook/history/20260601/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260601_fuelsource.csv",
+    "bytes": 18066,
+    "sha256": "ece1f0f1508cdcd1de6d39e2b76776070ff8b9e55f5eeeccf81187263fea772b",
+    "downloaded_at": "2026-12-24T13:20:36+00:00",
+    "etag": "\"22afad43fee0102d408cc4304f432318\"",
+    "last_modified": "Thu, 04 Jun 2026 23:10:43 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-02",
+    "url": "https://www.caiso.com/outlook/history/20260602/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260602_fuelsource.csv",
+    "bytes": 18101,
+    "sha256": "a440adde8a0da1061889e9b7674674d8d20f0f1c9dc90694e797f0bee1a87322",
+    "downloaded_at": "2026-12-24T13:20:39+00:00",
+    "etag": "\"0b4f6a5790c05bed8ec9887a69d674a4\"",
+    "last_modified": "Fri, 05 Jun 2026 23:10:18 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-03",
+    "url": "https://www.caiso.com/outlook/history/20260603/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260603_fuelsource.csv",
+    "bytes": 18074,
+    "sha256": "c1a65ed832f515852f563dac8a6eb9040b6c200edac3a51b8f83adf6449a9a78",
+    "downloaded_at": "2026-12-24T13:20:43+00:00",
+    "etag": "\"cbb917aa6871a6a3ad0d998a9e0ba44d\"",
+    "last_modified": "Sat, 06 Jun 2026 23:09:55 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-04",
+    "url": "https://www.caiso.com/outlook/history/20260604/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260604_fuelsource.csv",
+    "bytes": 18005,
+    "sha256": "b4ee9a9b8f96d3a3e66a9e66297571ba914ec037871be8cb8a3843a1863e7b2e",
+    "downloaded_at": "2026-12-24T13:20:46+00:00",
+    "etag": "\"5dc227e6fed53839117e88b656edb291\"",
+    "last_modified": "Sun, 07 Jun 2026 23:10:09 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-05",
+    "url": "https://www.caiso.com/outlook/history/20260605/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260605_fuelsource.csv",
+    "bytes": 17955,
+    "sha256": "80aa8d0cece5e4224912315a4748ce0364394d2bac4c6635a5585fc75cfa09c4",
+    "downloaded_at": "2026-12-24T13:20:52+00:00",
+    "etag": "\"2668a13f231dfdbf0e8bb4d251442bf4\"",
+    "last_modified": "Mon, 08 Jun 2026 23:26:06 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-06",
+    "url": "https://www.caiso.com/outlook/history/20260606/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260606_fuelsource.csv",
+    "bytes": 17818,
+    "sha256": "6afe681cf04f9572f6b2914e1c5fd9ed12786d23b29783a7ac44224413fa4b1d",
+    "downloaded_at": "2026-12-24T13:20:55+00:00",
+    "etag": "\"39c5daae069ac4470d0493977ab64a47\"",
+    "last_modified": "Tue, 09 Jun 2026 23:09:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-07",
+    "url": "https://www.caiso.com/outlook/history/20260607/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260607_fuelsource.csv",
+    "bytes": 17697,
+    "sha256": "037b1590c7b1d7ad888a889f9ba45a9f8bed06ec0e9689cd1aa0cbef8fb3bc61",
+    "downloaded_at": "2026-12-24T13:20:59+00:00",
+    "etag": "\"3b827d4f472e05b4a795b05a5f46a9d3\"",
+    "last_modified": "Thu, 11 Jun 2026 02:01:56 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-08",
+    "url": "https://www.caiso.com/outlook/history/20260608/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260608_fuelsource.csv",
+    "bytes": 17979,
+    "sha256": "fe5aa3d5e41fa0861393e32bc6650d81bccccbe0f31eef5301e889907fb36be6",
+    "downloaded_at": "2026-12-24T13:21:02+00:00",
+    "etag": "\"f328e34db726aab4b49cdd4196783f4e\"",
+    "last_modified": "Fri, 12 Jun 2026 01:33:37 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-09",
+    "url": "https://www.caiso.com/outlook/history/20260609/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260609_fuelsource.csv",
+    "bytes": 17888,
+    "sha256": "5e04560a70645ecccae906a2520fffd7f6d8b3a40af088275950e0c62e0a31b6",
+    "downloaded_at": "2026-12-24T13:21:06+00:00",
+    "etag": "\"1354c511efef68d22757d7c06a2f17bc\"",
+    "last_modified": "Fri, 12 Jun 2026 23:09:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-10",
+    "url": "https://www.caiso.com/outlook/history/20260610/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260610_fuelsource.csv",
+    "bytes": 17943,
+    "sha256": "e8a17b1c904139218b1446d8ccd62f60e0887bfdd4911f5d8b8f5e63bbcc1098",
+    "downloaded_at": "2026-12-24T13:21:09+00:00",
+    "etag": "\"8057dc4073e2eb9d7a89a0774e8d312f\"",
+    "last_modified": "Sat, 13 Jun 2026 23:10:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-11",
+    "url": "https://www.caiso.com/outlook/history/20260611/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260611_fuelsource.csv",
+    "bytes": 18069,
+    "sha256": "959e844f503c2ce59b66c95ca8a4ea82ee2b41c8bd003098d17f5f0d4958243d",
+    "downloaded_at": "2026-12-24T13:21:13+00:00",
+    "etag": "\"a1331bd8bf9c3bdb7cbdea71dcc862c3\"",
+    "last_modified": "Sun, 14 Jun 2026 23:08:46 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-12",
+    "url": "https://www.caiso.com/outlook/history/20260612/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260612_fuelsource.csv",
+    "bytes": 17970,
+    "sha256": "f70006a8c18e849855f72cb57dd7955d9b1bb2dd079a98718a00c3311e8b9b85",
+    "downloaded_at": "2026-12-24T13:21:18+00:00",
+    "etag": "\"639935b6173459d010cc2e19568b1093\"",
+    "last_modified": "Mon, 15 Jun 2026 23:09:06 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-13",
+    "url": "https://www.caiso.com/outlook/history/20260613/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260613_fuelsource.csv",
+    "bytes": 17945,
+    "sha256": "1ac8a4594e884384581f45acde013057c586a6059d50013d0370d8853c75fece",
+    "downloaded_at": "2026-12-24T13:21:22+00:00",
+    "etag": "\"8ece554ce89bc6b14ba8c00fc3413c01\"",
+    "last_modified": "Tue, 16 Jun 2026 23:09:51 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-14",
+    "url": "https://www.caiso.com/outlook/history/20260614/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260614_fuelsource.csv",
+    "bytes": 18005,
+    "sha256": "7af4048e314d39301936fded03339372b184043b2cbbccddbd8fbca4e4b503ed",
+    "downloaded_at": "2026-12-24T13:21:24+00:00",
+    "etag": "\"97426ae25ab8c9b9e23a38e2c5689021\"",
+    "last_modified": "Wed, 17 Jun 2026 23:26:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-15",
+    "url": "https://www.caiso.com/outlook/history/20260615/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260615_fuelsource.csv",
+    "bytes": 18051,
+    "sha256": "995c0e175151250dff9c084d5498afe2d75851a675919a0d4e7474b65cf5272a",
+    "downloaded_at": "2026-12-24T13:21:27+00:00",
+    "etag": "\"d03569dea4eace3e3900f3804c35a172\"",
+    "last_modified": "Thu, 18 Jun 2026 23:24:44 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-16",
+    "url": "https://www.caiso.com/outlook/history/20260616/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260616_fuelsource.csv",
+    "bytes": 18001,
+    "sha256": "3c77f6af05998f83fef0875e4a4ffd279785c31d21ad5d7bbe04567cb6f09da0",
+    "downloaded_at": "2026-12-24T13:21:30+00:00",
+    "etag": "\"51582862bb52c00857df0e9b9e5ca3ba\"",
+    "last_modified": "Fri, 19 Jun 2026 23:09:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-17",
+    "url": "https://www.caiso.com/outlook/history/20260617/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260617_fuelsource.csv",
+    "bytes": 18008,
+    "sha256": "8ac48083623ce3ae0393d910319547682a9fba8ec1f2cc4821fd4c1058ae5915",
+    "downloaded_at": "2026-12-24T13:21:32+00:00",
+    "etag": "\"02eb65658588ea1b13ca79a144887177\"",
+    "last_modified": "Sat, 20 Jun 2026 23:08:46 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-18",
+    "url": "https://www.caiso.com/outlook/history/20260618/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260618_fuelsource.csv",
+    "bytes": 18081,
+    "sha256": "616b1ac581bca461cb1b2c517187ed8b5385e7d9c7a157f4572ccbbd0e001564",
+    "downloaded_at": "2026-12-24T13:21:35+00:00",
+    "etag": "\"f76ba7165989e09a1d6ff43ff3425d7b\"",
+    "last_modified": "Sun, 21 Jun 2026 23:09:25 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-19",
+    "url": "https://www.caiso.com/outlook/history/20260619/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260619_fuelsource.csv",
+    "bytes": 17956,
+    "sha256": "bdbf84328fa3e7b26b9e7102e1d2e400f4903b6686fcacbe0e2a77de9d91c963",
+    "downloaded_at": "2026-12-24T13:21:38+00:00",
+    "etag": "\"d526303d8dc2051a27404165f32dc6a6\"",
+    "last_modified": "Mon, 22 Jun 2026 23:10:15 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-20",
+    "url": "https://www.caiso.com/outlook/history/20260620/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260620_fuelsource.csv",
+    "bytes": 17825,
+    "sha256": "714839c218294870c4d853995cc9826531dd8c2e4723d0ddfc1119fa649ad85d",
+    "downloaded_at": "2026-12-24T13:21:41+00:00",
+    "etag": "\"1c4bd8387c12b9dd5722d220eec8c996\"",
+    "last_modified": "Tue, 23 Jun 2026 23:09:43 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-21",
+    "url": "https://www.caiso.com/outlook/history/20260621/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260621_fuelsource.csv",
+    "bytes": 17886,
+    "sha256": "2a06c129a9f08bbf857708876235c398dac46c312a78950cfe04e7b16b9859c4",
+    "downloaded_at": "2026-12-24T13:21:43+00:00",
+    "etag": "\"d0e3e70c0d6b6b6492f5307d7cac5dfb\"",
+    "last_modified": "Wed, 24 Jun 2026 23:09:49 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-22",
+    "url": "https://www.caiso.com/outlook/history/20260622/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260622_fuelsource.csv",
+    "bytes": 18036,
+    "sha256": "a7a43e241238e09dacd03cad7efa893d7c3d15f2f61e8e29f637b99520aa8fed",
+    "downloaded_at": "2026-12-24T13:21:46+00:00",
+    "etag": "\"e356b586cae91c90ca91029ac49d3722\"",
+    "last_modified": "Thu, 25 Jun 2026 23:24:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-23",
+    "url": "https://www.caiso.com/outlook/history/20260623/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260623_fuelsource.csv",
+    "bytes": 17977,
+    "sha256": "90cbc78136be35737c4c7b3d4d768298f1dc806dd548079cdb44a9a0edff73ed",
+    "downloaded_at": "2026-12-24T13:21:48+00:00",
+    "etag": "\"ef1989bbaa677c4606e5e52fee177c3f\"",
+    "last_modified": "Fri, 26 Jun 2026 23:10:05 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-24",
+    "url": "https://www.caiso.com/outlook/history/20260624/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260624_fuelsource.csv",
+    "bytes": 18069,
+    "sha256": "a42c5f10398454339ccbeb1905415b03c7fca9ac4ff20ad6104c2caa733e961e",
+    "downloaded_at": "2026-12-24T13:21:51+00:00",
+    "etag": "\"7a51e6e21c114074d1e043d987035c40\"",
+    "last_modified": "Sat, 27 Jun 2026 23:10:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-25",
+    "url": "https://www.caiso.com/outlook/history/20260625/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260625_fuelsource.csv",
+    "bytes": 18026,
+    "sha256": "c3987fff1932b5e36a9dded1dabefbfcf1826dc90b32b2180120dc0b25ab0365",
+    "downloaded_at": "2026-12-24T13:21:54+00:00",
+    "etag": "\"d0c4ae80522a60c2541b4c53e87374de\"",
+    "last_modified": "Sun, 28 Jun 2026 23:10:00 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-26",
+    "url": "https://www.caiso.com/outlook/history/20260626/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260626_fuelsource.csv",
+    "bytes": 17949,
+    "sha256": "2286f0cc111cd24135d17f41016de8cd7cc41ad76e143834ab944cbfe8235224",
+    "downloaded_at": "2026-12-24T13:21:57+00:00",
+    "etag": "\"6d425d988a7a41c596f066db3131d8c5\"",
+    "last_modified": "Mon, 29 Jun 2026 23:10:00 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-27",
+    "url": "https://www.caiso.com/outlook/history/20260627/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260627_fuelsource.csv",
+    "bytes": 17842,
+    "sha256": "475530b9aa731f85ab8149fd1a139bdd5f28f8aa89ff09e4f101e5f4aa9689e3",
+    "downloaded_at": "2026-12-24T13:22:00+00:00",
+    "etag": "\"0a719e08f285ff520d9b114cdde1ba49\"",
+    "last_modified": "Tue, 30 Jun 2026 23:10:11 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-28",
+    "url": "https://www.caiso.com/outlook/history/20260628/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260628_fuelsource.csv",
+    "bytes": 17740,
+    "sha256": "bd5c9f6a1307ab7096be4c74bc0d86d67399a8f920c8ebd9252f6ddc9428089f",
+    "downloaded_at": "2026-12-24T13:22:04+00:00",
+    "etag": "\"d1dbcbbbcc925fd8c472739c6c903874\"",
+    "last_modified": "Wed, 01 Jul 2026 23:11:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-29",
+    "url": "https://www.caiso.com/outlook/history/20260629/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260629_fuelsource.csv",
+    "bytes": 17874,
+    "sha256": "3f6b2a5a1a655f73c4b4987a93dc68a300a9e2c8dda628ad316e14f8230a2694",
+    "downloaded_at": "2026-12-24T13:22:08+00:00",
+    "etag": "\"7736daac6a35934d204e2e2873150e91\"",
+    "last_modified": "Thu, 02 Jul 2026 23:10:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-06-30",
+    "url": "https://www.caiso.com/outlook/history/20260630/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260630_fuelsource.csv",
+    "bytes": 17982,
+    "sha256": "5c5555549aa870e49f8ad52c5611539b832dec39a035772a26a565b5cc6a6709",
+    "downloaded_at": "2026-12-24T13:22:12+00:00",
+    "etag": "\"91dcb21ed32bef2e74de743da02550f5\"",
+    "last_modified": "Fri, 03 Jul 2026 23:09:52 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-01",
+    "url": "https://www.caiso.com/outlook/history/20260701/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260701_fuelsource.csv",
+    "bytes": 17966,
+    "sha256": "dfeb2d974f11a5d36b05635805c09d5fb1917dd126cd6f59658528336d0d3ab1",
+    "downloaded_at": "2026-12-24T13:22:15+00:00",
+    "etag": "\"58a899e4ce5c9ef898d6f9546637e27d\"",
+    "last_modified": "Sat, 04 Jul 2026 23:10:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-02",
+    "url": "https://www.caiso.com/outlook/history/20260702/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260702_fuelsource.csv",
+    "bytes": 18037,
+    "sha256": "3d925c36bca41dab6ff9fa4badb9557f58ec9d5fb898144361dd0efeabe4ab1d",
+    "downloaded_at": "2026-12-24T13:22:18+00:00",
+    "etag": "\"65ed4bc67101ad1fc71c8795abb061a8\"",
+    "last_modified": "Sun, 05 Jul 2026 23:09:12 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-03",
+    "url": "https://www.caiso.com/outlook/history/20260703/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260703_fuelsource.csv",
+    "bytes": 17982,
+    "sha256": "2024b5487df6ea3d63dfc1d9e56d1b4cf8877d9be4804dfdf461cdd08df85078",
+    "downloaded_at": "2026-12-24T13:22:22+00:00",
+    "etag": "\"4f5405d172df4db2dc15a50a0535c03a\"",
+    "last_modified": "Mon, 06 Jul 2026 23:10:06 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-04",
+    "url": "https://www.caiso.com/outlook/history/20260704/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260704_fuelsource.csv",
+    "bytes": 17814,
+    "sha256": "629a4164a44c5070ca2cd41ff45d7daca0b8c071ea7289ef5c5c3d9abd262d03",
+    "downloaded_at": "2026-12-24T13:22:25+00:00",
+    "etag": "\"9db92f67abb3f92035bea1846f3b2b8d\"",
+    "last_modified": "Tue, 07 Jul 2026 23:09:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-05",
+    "url": "https://www.caiso.com/outlook/history/20260705/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260705_fuelsource.csv",
+    "bytes": 17988,
+    "sha256": "d710997c9fac122392b3eb9cc60df28659e7f95ccb9c1d4291817afc4491d04c",
+    "downloaded_at": "2026-12-24T13:22:29+00:00",
+    "etag": "\"b5c30a2015ba7ba06416c222437e2071\"",
+    "last_modified": "Wed, 08 Jul 2026 23:10:58 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-06",
+    "url": "https://www.caiso.com/outlook/history/20260706/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260706_fuelsource.csv",
+    "bytes": 18097,
+    "sha256": "51834672d6c50908f8cbb439c681cce037f30b3c72f7a5bccb8c6753a22f8002",
+    "downloaded_at": "2026-12-24T13:22:32+00:00",
+    "etag": "\"ef9ac06c585c0fc8eb9c9d53511bbb05\"",
+    "last_modified": "Thu, 09 Jul 2026 23:10:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-07",
+    "url": "https://www.caiso.com/outlook/history/20260707/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260707_fuelsource.csv",
+    "bytes": 18021,
+    "sha256": "23f6152f4e834aa0cbe505880706bf1754c85dc1e1d87ba216eb687b46501bbe",
+    "downloaded_at": "2026-12-24T13:22:36+00:00",
+    "etag": "\"0f106de37f0c3ce2534751c586a782c5\"",
+    "last_modified": "Fri, 10 Jul 2026 23:11:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-08",
+    "url": "https://www.caiso.com/outlook/history/20260708/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260708_fuelsource.csv",
+    "bytes": 18090,
+    "sha256": "193bf3d90c0feaa95a09eac51794bb311b36e2fa47d9bdf639e5d729b427ec5c",
+    "downloaded_at": "2026-12-24T13:22:39+00:00",
+    "etag": "\"a6f33892286fe6cd0c13fea73605c236\"",
+    "last_modified": "Sat, 11 Jul 2026 23:09:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-09",
+    "url": "https://www.caiso.com/outlook/history/20260709/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260709_fuelsource.csv",
+    "bytes": 18114,
+    "sha256": "b15ca59d60b85babfe0d66f78f66dd00692ad92ca9cf897ee1aaff7dcf8e3234",
+    "downloaded_at": "2026-12-24T13:22:43+00:00",
+    "etag": "\"06bc092bb9d22975719e2f4668ca44c8\"",
+    "last_modified": "Sun, 12 Jul 2026 23:09:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-10",
+    "url": "https://www.caiso.com/outlook/history/20260710/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260710_fuelsource.csv",
+    "bytes": 17973,
+    "sha256": "18fd01240a685d3f6b19d0c450a5995f9a6e40f5a49fc3791d85f6cfa8ee2975",
+    "downloaded_at": "2026-12-24T13:22:55+00:00",
+    "etag": "\"d03238fcdd7f6ff64fc12a18db3fe8d9\"",
+    "last_modified": "Mon, 13 Jul 2026 23:25:33 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-11",
+    "url": "https://www.caiso.com/outlook/history/20260711/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260711_fuelsource.csv",
+    "bytes": 17988,
+    "sha256": "6a9413fc6213974927bcbe7533e4c7b57f553da65fe54f84ac0cbe955b0431c8",
+    "downloaded_at": "2026-12-24T13:22:57+00:00",
+    "etag": "\"c78ff0cf5e6997fe35dde70005bdfaf0\"",
+    "last_modified": "Tue, 14 Jul 2026 23:10:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-12",
+    "url": "https://www.caiso.com/outlook/history/20260712/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260712_fuelsource.csv",
+    "bytes": 17889,
+    "sha256": "85f9c342641c51fe6aa615d0c40c9cd77c88c9e7effb4a3df7ccdee1eb9f8993",
+    "downloaded_at": "2026-12-24T13:23:00+00:00",
+    "etag": "\"3e5b3d195873004c720a3445375702c3\"",
+    "last_modified": "Wed, 15 Jul 2026 23:11:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-13",
+    "url": "https://www.caiso.com/outlook/history/20260713/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260713_fuelsource.csv",
+    "bytes": 18098,
+    "sha256": "d7a3719d91184fe0df87d69c28fd22c79266633c4976cca2af8d5c69dad84a34",
+    "downloaded_at": "2026-12-24T13:23:03+00:00",
+    "etag": "\"f1621bebcc74da93796fc963c5bc538b\"",
+    "last_modified": "Thu, 16 Jul 2026 23:10:34 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-14",
+    "url": "https://www.caiso.com/outlook/history/20260714/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260714_fuelsource.csv",
+    "bytes": 18281,
+    "sha256": "1d11f63114535849d579b1cc8f2ec8d08b3f64cece1aca6973b8695dd8b0328b",
+    "downloaded_at": "2026-12-24T13:23:05+00:00",
+    "etag": "\"98254cc127b8c3f5713c3e0576c1de05\"",
+    "last_modified": "Fri, 17 Jul 2026 23:39:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-15",
+    "url": "https://www.caiso.com/outlook/history/20260715/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260715_fuelsource.csv",
+    "bytes": 18379,
+    "sha256": "70f367fef46b4c77ce5e77dd46d8498d18fa24e0e70d67e3a8f767d9d1e255ad",
+    "downloaded_at": "2026-12-24T13:23:08+00:00",
+    "etag": "\"fe47580607dafd199738706971513c85\"",
+    "last_modified": "Sat, 18 Jul 2026 23:39:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-16",
+    "url": "https://www.caiso.com/outlook/history/20260716/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260716_fuelsource.csv",
+    "bytes": 18140,
+    "sha256": "06136e3d5012f586aa5b63e44fda3d9037d881dd64a5f66cd814fb6b44558f24",
+    "downloaded_at": "2026-12-24T13:23:11+00:00",
+    "etag": "\"5bffba7a7578774625db96849bfdd7dd\"",
+    "last_modified": "Sun, 19 Jul 2026 23:24:23 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-17",
+    "url": "https://www.caiso.com/outlook/history/20260717/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260717_fuelsource.csv",
+    "bytes": 18011,
+    "sha256": "2835b1525a35418831bedf6def3f25bca3ebe1654a29d666ddb74b63a3f58e94",
+    "downloaded_at": "2026-12-24T13:23:14+00:00",
+    "etag": "\"3e178244fac6a59b0ef7abc649e199ea\"",
+    "last_modified": "Mon, 20 Jul 2026 23:39:47 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-18",
+    "url": "https://www.caiso.com/outlook/history/20260718/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260718_fuelsource.csv",
+    "bytes": 17925,
+    "sha256": "ffca264c356b8c4f9f03934412f87d009f9453bf1ec77d622e32327c50089fa1",
+    "downloaded_at": "2026-12-24T13:23:18+00:00",
+    "etag": "\"d724ed1fc74914c292111317c051b37f\"",
+    "last_modified": "Tue, 21 Jul 2026 23:39:57 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-19",
+    "url": "https://www.caiso.com/outlook/history/20260719/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260719_fuelsource.csv",
+    "bytes": 18008,
+    "sha256": "c6674b2caf5eee3faad14ee225380dd294c16c7b7a11a8fff6bac1c07de52f9e",
+    "downloaded_at": "2026-12-24T13:23:22+00:00",
+    "etag": "\"5fcc758fe4c00a115dafc81156a95836\"",
+    "last_modified": "Wed, 22 Jul 2026 23:12:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-20",
+    "url": "https://www.caiso.com/outlook/history/20260720/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260720_fuelsource.csv",
+    "bytes": 18323,
+    "sha256": "4baedd48f8f918760757c3e9a7bd0c749cc5e1c1fefa8bdd583c9e543b4f0e42",
+    "downloaded_at": "2026-12-24T13:23:27+00:00",
+    "etag": "\"adef221da7abb20ad65871c6df44959b\"",
+    "last_modified": "Thu, 23 Jul 2026 23:40:36 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-21",
+    "url": "https://www.caiso.com/outlook/history/20260721/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260721_fuelsource.csv",
+    "bytes": 18388,
+    "sha256": "5e4f139aa1e77a20c395af47cd20db86ee6f66a96af9a3d305b011a38a4076ca",
+    "downloaded_at": "2026-12-24T13:23:30+00:00",
+    "etag": "\"843d853de8d53db49b8b476162ec3b30\"",
+    "last_modified": "Fri, 24 Jul 2026 23:32:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-22",
+    "url": "https://www.caiso.com/outlook/history/20260722/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260722_fuelsource.csv",
+    "bytes": 18421,
+    "sha256": "31ff59c186d0273975037441e38e92bc74c755532c094345f91eea3819b50319",
+    "downloaded_at": "2026-12-24T13:23:35+00:00",
+    "etag": "\"8b744a0fd21172b0ebcd060a663643dc\"",
+    "last_modified": "Sat, 25 Jul 2026 23:32:20 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-23",
+    "url": "https://www.caiso.com/outlook/history/20260723/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260723_fuelsource.csv",
+    "bytes": 18316,
+    "sha256": "c73c4d8bd0a042d3b61ce6ff21383b3504c1d1414e29b0e77966df3bf3b600b7",
+    "downloaded_at": "2026-12-24T13:23:39+00:00",
+    "etag": "\"ef6dc656f450d67315feb9192c18fdda\"",
+    "last_modified": "Mon, 27 Jul 2026 02:03:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-24",
+    "url": "https://www.caiso.com/outlook/history/20260724/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260724_fuelsource.csv",
+    "bytes": 18316,
+    "sha256": "e2215dcee0b6319200a1a169e570d7ad51161949f51dde242c701acdf4242101",
+    "downloaded_at": "2026-12-24T13:23:42+00:00",
+    "etag": "\"34969aa7838dd65014e09c966313e083\"",
+    "last_modified": "Tue, 28 Jul 2026 04:33:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-25",
+    "url": "https://www.caiso.com/outlook/history/20260725/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260725_fuelsource.csv",
+    "bytes": 18314,
+    "sha256": "7a024159744621360c04fef5bc349f1d91f5623a8e72a2b69aa3554db09aba0c",
+    "downloaded_at": "2026-12-24T13:23:46+00:00",
+    "etag": "\"4833ad8ead6935ad3ae2f3dc2f2a3ca8\"",
+    "last_modified": "Tue, 28 Jul 2026 23:32:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-26",
+    "url": "https://www.caiso.com/outlook/history/20260726/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260726_fuelsource.csv",
+    "bytes": 18289,
+    "sha256": "8106f2728b142cd8d913e069cb34a26f306f21bab8a216c295c8998e59c6cbee",
+    "downloaded_at": "2026-12-24T13:23:49+00:00",
+    "etag": "\"c3e0a36570a83a027eeb0c58096b9052\"",
+    "last_modified": "Thu, 30 Jul 2026 00:33:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-27",
+    "url": "https://www.caiso.com/outlook/history/20260727/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260727_fuelsource.csv",
+    "bytes": 18366,
+    "sha256": "91927df1c71109b9c27a5fa5139315391b1159e833c2da3bfba5c47fc2903daf",
+    "downloaded_at": "2026-12-24T13:23:51+00:00",
+    "etag": "\"a2ccf0552ee02d8e9e8e92b0d4d665b8\"",
+    "last_modified": "Fri, 31 Jul 2026 02:56:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-28",
+    "url": "https://www.caiso.com/outlook/history/20260728/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260728_fuelsource.csv",
+    "bytes": 18271,
+    "sha256": "7d6e5844bd7e60a701828da6105b2e04e83f0159cd65b67d59e48ffb31d3a422",
+    "downloaded_at": "2026-12-24T13:23:54+00:00",
+    "etag": "\"1265b2c3bcb99d681ff2f4e9f40b486a\"",
+    "last_modified": "Fri, 31 Jul 2026 23:26:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-29",
+    "url": "https://www.caiso.com/outlook/history/20260729/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260729_fuelsource.csv",
+    "bytes": 18360,
+    "sha256": "608d2b4b5fc95bf2deefb54ae797ad21d48fc1b794ef68c0926b6ea31d80af37",
+    "downloaded_at": "2026-12-24T13:23:57+00:00",
+    "etag": "\"08bff106bab1ae543ea921f263b05be4\"",
+    "last_modified": "Sat, 01 Aug 2026 23:26:29 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-30",
+    "url": "https://www.caiso.com/outlook/history/20260730/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260730_fuelsource.csv",
+    "bytes": 18298,
+    "sha256": "4e72e028afe9d0bcfebe0848804e7275c78af7f915f487a2583bd94433da09b1",
+    "downloaded_at": "2026-12-24T13:24:00+00:00",
+    "etag": "\"1b5b332ab8f36c25e1ebda8afc7fd9f7\"",
+    "last_modified": "Sun, 02 Aug 2026 23:26:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-07-31",
+    "url": "https://www.caiso.com/outlook/history/20260731/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260731_fuelsource.csv",
+    "bytes": 18394,
+    "sha256": "3be94710b14bfb2a55fc5f74946834b1e2957972e6d43352be3376f4c04e8828",
+    "downloaded_at": "2026-12-24T13:24:03+00:00",
+    "etag": "\"a64f01128c7c89ae911c0536c532974a\"",
+    "last_modified": "Mon, 03 Aug 2026 23:26:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-01",
+    "url": "https://www.caiso.com/outlook/history/20260801/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260801_fuelsource.csv",
+    "bytes": 18096,
+    "sha256": "ada4a6d2358465a8ce3d29a53b47c9b1edf2b02949302cf9e02ce2067e85f5e6",
+    "downloaded_at": "2026-12-24T13:24:05+00:00",
+    "etag": "\"f426451f7754c6f71685f21e04516507\"",
+    "last_modified": "Tue, 04 Aug 2026 23:27:07 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-02",
+    "url": "https://www.caiso.com/outlook/history/20260802/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260802_fuelsource.csv",
+    "bytes": 18232,
+    "sha256": "87bf2f27b88e8729806774bccfc4e4a33862bcc787bdcff494bbff55de978eba",
+    "downloaded_at": "2026-12-24T13:24:08+00:00",
+    "etag": "\"47ddedc258999095d8ef6a7f70370091\"",
+    "last_modified": "Wed, 05 Aug 2026 23:26:51 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-03",
+    "url": "https://www.caiso.com/outlook/history/20260803/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260803_fuelsource.csv",
+    "bytes": 18346,
+    "sha256": "b46ba09e603dcf1de3ab83638c26ce307fc912bbd9deb3d23ff40c3dc4bfe13c",
+    "downloaded_at": "2026-12-24T13:24:11+00:00",
+    "etag": "\"60a8d97254b5dd89462a0373e8c6c47f\"",
+    "last_modified": "Thu, 06 Aug 2026 23:26:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-04",
+    "url": "https://www.caiso.com/outlook/history/20260804/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260804_fuelsource.csv",
+    "bytes": 18407,
+    "sha256": "905dacc8af77ce8f3e3b009ab416c7fe3c883abf63548ee6a2d7e8166bec0906",
+    "downloaded_at": "2026-12-24T13:24:13+00:00",
+    "etag": "\"7a1dfb1bf55e7c43d9e6ee6025950ea4\"",
+    "last_modified": "Fri, 07 Aug 2026 23:27:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-05",
+    "url": "https://www.caiso.com/outlook/history/20260805/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260805_fuelsource.csv",
+    "bytes": 18434,
+    "sha256": "904af9f9dc7760a2c563373bbfdff7ffa5f5a0fda6160f8840a11bd351b6dab3",
+    "downloaded_at": "2026-12-24T13:24:16+00:00",
+    "etag": "\"12cd8d88b77a620868ce494e8f7229f9\"",
+    "last_modified": "Sat, 08 Aug 2026 23:26:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-06",
+    "url": "https://www.caiso.com/outlook/history/20260806/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260806_fuelsource.csv",
+    "bytes": 18409,
+    "sha256": "b9a0b6ad2839df4b9cf02cbbe5dc17313d6466731e2db894c2bfacce6fd79d56",
+    "downloaded_at": "2026-12-24T13:24:18+00:00",
+    "etag": "\"221b316ebd3e28baad8a8b6442666a1c\"",
+    "last_modified": "Sun, 09 Aug 2026 23:26:37 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-07",
+    "url": "https://www.caiso.com/outlook/history/20260807/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260807_fuelsource.csv",
+    "bytes": 18303,
+    "sha256": "10636ff7336eaf6d03885d36e46a5d16e00051c547111b6b4922ecba5ecfbec1",
+    "downloaded_at": "2026-12-24T13:24:21+00:00",
+    "etag": "\"5b2d2e700d936d5eea3a38f6d4c6d20b\"",
+    "last_modified": "Mon, 10 Aug 2026 23:27:15 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-08",
+    "url": "https://www.caiso.com/outlook/history/20260808/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260808_fuelsource.csv",
+    "bytes": 18283,
+    "sha256": "ecdb46878597a4b77a045a66298516d9b1b645069c28ac0cf78162d5c6c80f1c",
+    "downloaded_at": "2026-12-24T13:24:23+00:00",
+    "etag": "\"a82cb096e7609b407bf7c32267e16940\"",
+    "last_modified": "Tue, 11 Aug 2026 23:26:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-09",
+    "url": "https://www.caiso.com/outlook/history/20260809/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260809_fuelsource.csv",
+    "bytes": 18255,
+    "sha256": "cc729f2f9a9ddc7ff2cc4472b872f218ec8b3447a11eb1de1fad81be401e1d3b",
+    "downloaded_at": "2026-12-24T13:24:26+00:00",
+    "etag": "\"ceb7c93ec57208eaa82512f67c85c237\"",
+    "last_modified": "Wed, 12 Aug 2026 23:26:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-10",
+    "url": "https://www.caiso.com/outlook/history/20260810/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260810_fuelsource.csv",
+    "bytes": 18402,
+    "sha256": "7eb28da4a7ecdad668fbaaf34b33621c194703032e3367ae8e95b3c715ea7b6f",
+    "downloaded_at": "2026-12-24T13:24:29+00:00",
+    "etag": "\"d87945833629a43b696b59ff8c8c7c57\"",
+    "last_modified": "Thu, 13 Aug 2026 23:26:30 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-11",
+    "url": "https://www.caiso.com/outlook/history/20260811/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260811_fuelsource.csv",
+    "bytes": 18363,
+    "sha256": "65050682428ed2b4369d91f140d9648b981db09ac52b1faa89ec97bb0c7cea97",
+    "downloaded_at": "2026-12-24T13:24:31+00:00",
+    "etag": "\"b8f1902c9640b3ae551478e46c2c2062\"",
+    "last_modified": "Fri, 14 Aug 2026 23:26:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-12",
+    "url": "https://www.caiso.com/outlook/history/20260812/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260812_fuelsource.csv",
+    "bytes": 18281,
+    "sha256": "1e9143419a71b8e22eb936188034f583a7e5815fce7dda6f180808f4f92823e5",
+    "downloaded_at": "2026-12-24T13:24:35+00:00",
+    "etag": "\"c63a89f0e038043abe00aea3443d1aa1\"",
+    "last_modified": "Sat, 15 Aug 2026 23:25:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-13",
+    "url": "https://www.caiso.com/outlook/history/20260813/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260813_fuelsource.csv",
+    "bytes": 18140,
+    "sha256": "f11f37b21b9a00b0c29c98cb1271664be13ea38582e17f6b3eb802eeb0da1673",
+    "downloaded_at": "2026-12-24T13:24:39+00:00",
+    "etag": "\"21adedb92540ca1d374a9e539347e6ac\"",
+    "last_modified": "Sun, 16 Aug 2026 23:25:42 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-14",
+    "url": "https://www.caiso.com/outlook/history/20260814/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260814_fuelsource.csv",
+    "bytes": 18005,
+    "sha256": "0b111a9273d0bb44ed753c7297e3074b716ad3dad9de84b0eab37ee7b89a2810",
+    "downloaded_at": "2026-12-24T13:24:43+00:00",
+    "etag": "\"ada37385e4203f6680c8dbad032a20dd\"",
+    "last_modified": "Mon, 17 Aug 2026 23:26:20 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-15",
+    "url": "https://www.caiso.com/outlook/history/20260815/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260815_fuelsource.csv",
+    "bytes": 17955,
+    "sha256": "7c768fa0c58aae770cc8972ffb25ae74b26888d7e4d37f7dc73048d092851f00",
+    "downloaded_at": "2026-12-24T13:24:51+00:00",
+    "etag": "\"b71d5aba02ce38892825d83424d16655\"",
+    "last_modified": "Tue, 18 Aug 2026 23:26:24 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-16",
+    "url": "https://www.caiso.com/outlook/history/20260816/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260816_fuelsource.csv",
+    "bytes": 17993,
+    "sha256": "922ef4f3f01000eb0dc85a05e1115e3b08771dafc269b7f3c13287763d752f95",
+    "downloaded_at": "2026-12-24T13:24:53+00:00",
+    "etag": "\"ef04a6d10497e11f21e94b905fff4f45\"",
+    "last_modified": "Wed, 19 Aug 2026 23:25:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-17",
+    "url": "https://www.caiso.com/outlook/history/20260817/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260817_fuelsource.csv",
+    "bytes": 18287,
+    "sha256": "b263fa2aeb789fc9d69e6de330a625fdc7da8d8fc11334fd9d01713055fe0a7b",
+    "downloaded_at": "2026-12-24T13:24:57+00:00",
+    "etag": "\"d9af030227445270b5e6b1456acf6098\"",
+    "last_modified": "Thu, 20 Aug 2026 23:27:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-18",
+    "url": "https://www.caiso.com/outlook/history/20260818/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260818_fuelsource.csv",
+    "bytes": 18329,
+    "sha256": "e022893b466a2780e5cf3f4a782dd8e1cdae9d6908b31545e662661a098a5b19",
+    "downloaded_at": "2026-12-24T13:25:00+00:00",
+    "etag": "\"6da152d2c684f857e325891b3f11f746\"",
+    "last_modified": "Fri, 21 Aug 2026 23:26:15 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-19",
+    "url": "https://www.caiso.com/outlook/history/20260819/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260819_fuelsource.csv",
+    "bytes": 18122,
+    "sha256": "a4dbd3747b0a25f03a10f684375b6264b269d495210c43364cdcc6668bd30d73",
+    "downloaded_at": "2026-12-24T13:25:04+00:00",
+    "etag": "\"f34a6e5c03c1ec664ddb987e7b258e9b\"",
+    "last_modified": "Sat, 22 Aug 2026 23:11:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-20",
+    "url": "https://www.caiso.com/outlook/history/20260820/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260820_fuelsource.csv",
+    "bytes": 18415,
+    "sha256": "2189a72ab6ae44ed93e13f79442110f3ce7d69cdfe058da2b5bca4092f2fa270",
+    "downloaded_at": "2026-12-24T13:25:07+00:00",
+    "etag": "\"ef42921f4bee5fc83a1babbcc9eec21c\"",
+    "last_modified": "Sun, 23 Aug 2026 23:26:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-21",
+    "url": "https://www.caiso.com/outlook/history/20260821/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260821_fuelsource.csv",
+    "bytes": 16672,
+    "sha256": "e88411f904f6c81306d7aa341d64d20e47f9a9b9c14f77ceeb76d6e5bcf5e55b",
+    "downloaded_at": "2026-12-24T13:25:10+00:00",
+    "etag": "\"ac5da3cca17452284054915e3a51e9fc\"",
+    "last_modified": "Mon, 24 Aug 2026 23:27:56 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-22",
+    "url": "https://www.caiso.com/outlook/history/20260822/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260822_fuelsource.csv",
+    "bytes": 18112,
+    "sha256": "3316073f0b3b0231298b25ffe89b877a6034fa45dc0b11a68e8ed78c273ec370",
+    "downloaded_at": "2026-12-24T13:25:14+00:00",
+    "etag": "\"37229c73423db481e159305c34d99722\"",
+    "last_modified": "Tue, 25 Aug 2026 23:26:42 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-23",
+    "url": "https://www.caiso.com/outlook/history/20260823/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260823_fuelsource.csv",
+    "bytes": 18061,
+    "sha256": "be302a78d6e8eb79c56c4e94e8d4ebc2612c07e0b3951013d3fe4b56810d6871",
+    "downloaded_at": "2026-12-24T13:25:16+00:00",
+    "etag": "\"edb1f55200c13de4b654ebd5cbd61e37\"",
+    "last_modified": "Wed, 26 Aug 2026 23:53:48 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-24",
+    "url": "https://www.caiso.com/outlook/history/20260824/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260824_fuelsource.csv",
+    "bytes": 18301,
+    "sha256": "cb5a9ace94cd8cd0e4c7f39c5213aac7b8846a696bc7ca55564a9b39856fd7dc",
+    "downloaded_at": "2026-12-24T13:25:19+00:00",
+    "etag": "\"44f85427ff9e850f5dfd0f850d4707a2\"",
+    "last_modified": "Thu, 27 Aug 2026 23:21:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-25",
+    "url": "https://www.caiso.com/outlook/history/20260825/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260825_fuelsource.csv",
+    "bytes": 18381,
+    "sha256": "32c1f88cd4cda0d8c2ca9548ef8e6ebecd9e958306a7427def791bba47f2b3b5",
+    "downloaded_at": "2026-12-24T13:25:22+00:00",
+    "etag": "\"44c92cab63b7b0fa3a0213329bec34eb\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-26",
+    "url": "https://www.caiso.com/outlook/history/20260826/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260826_fuelsource.csv",
+    "bytes": 18313,
+    "sha256": "f5aafec3563cc89fd0eb4f19761f2e07df789bd65c1e3fe43c92d1e82b39dc01",
+    "downloaded_at": "2026-12-24T13:25:25+00:00",
+    "etag": "\"bc4f4ee734688c093e446ae7592ce9a6\"",
+    "last_modified": "Sat, 29 Aug 2026 23:54:39 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-27",
+    "url": "https://www.caiso.com/outlook/history/20260827/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260827_fuelsource.csv",
+    "bytes": 18245,
+    "sha256": "19ffd88adaa20a28b5ea36ee2b75f4bebc9b88d80ca720ffed7a90e287a45acc",
+    "downloaded_at": "2026-12-24T13:25:27+00:00",
+    "etag": "\"a0a3125de120618df07bd2c0b5e1ceba\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-28",
+    "url": "https://www.caiso.com/outlook/history/20260828/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260828_fuelsource.csv",
+    "bytes": 18299,
+    "sha256": "f24417083ffaa477f645c9b8d30e7895e395b3077fb0c42e9bc7fc3ef095f7d9",
+    "downloaded_at": "2026-12-24T13:25:31+00:00",
+    "etag": "\"a86358bcb9444c981442b0dc3235e51b\"",
+    "last_modified": "Mon, 31 Aug 2026 23:35:39 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-29",
+    "url": "https://www.caiso.com/outlook/history/20260829/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260829_fuelsource.csv",
+    "bytes": 18056,
+    "sha256": "f9c8dbb452df703b660638e51f138f49b9a64774a61f5e7e8269f77fdc5af03f",
+    "downloaded_at": "2026-12-24T13:25:34+00:00",
+    "etag": "\"f71c81a3bc74580ed2f2f6a632066402\"",
+    "last_modified": "Tue, 01 Sep 2026 23:17:07 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-30",
+    "url": "https://www.caiso.com/outlook/history/20260830/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260830_fuelsource.csv",
+    "bytes": 17929,
+    "sha256": "e25b4a256ca924b6b818ca93211701bd38e178e90d04ecb65e2dc0eace3a77a4",
+    "downloaded_at": "2026-12-24T13:25:38+00:00",
+    "etag": "\"64a7b626beaf52df006bdea4fe06c839\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-08-31",
+    "url": "https://www.caiso.com/outlook/history/20260831/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260831_fuelsource.csv",
+    "bytes": 17936,
+    "sha256": "95fc4e91da739fcc196e33f3947a8196d67419d957ae263eb270df0a8f181a7b",
+    "downloaded_at": "2026-12-24T13:25:43+00:00",
+    "etag": "\"239f9e6d069c231d561ffcf84ff04850\"",
+    "last_modified": "Thu, 03 Sep 2026 23:09:54 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-01",
+    "url": "https://www.caiso.com/outlook/history/20260901/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260901_fuelsource.csv",
+    "bytes": 17916,
+    "sha256": "f3b0262f182b51c9b9de1ab1a82948803e7a75f08ee94bc5a64add0f8c8aa1e5",
+    "downloaded_at": "2026-12-24T13:25:46+00:00",
+    "etag": "\"545a335eae70a5dbeee39ef133fea176\"",
+    "last_modified": "Fri, 04 Sep 2026 23:08:54 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-02",
+    "url": "https://www.caiso.com/outlook/history/20260902/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260902_fuelsource.csv",
+    "bytes": 17853,
+    "sha256": "bbf2e4a599f0c80f6a46affbcd2d3b61d2b1d866016f4661e8fec79e82ebf42f",
+    "downloaded_at": "2026-12-24T13:25:49+00:00",
+    "etag": "\"4ca16317ad70404a0f1580749a9f4994\"",
+    "last_modified": "Sat, 05 Sep 2026 23:09:12 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-03",
+    "url": "https://www.caiso.com/outlook/history/20260903/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260903_fuelsource.csv",
+    "bytes": 17854,
+    "sha256": "3eb721800298ef0d79e0d41b089539f95d1d4ae65f6a914c0948f4d0b739dfb6",
+    "downloaded_at": "2026-12-24T13:25:53+00:00",
+    "etag": "\"7f1ae502845d6e6fd91bb63306e2a4a1\"",
+    "last_modified": "Sun, 06 Sep 2026 23:09:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-04",
+    "url": "https://www.caiso.com/outlook/history/20260904/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260904_fuelsource.csv",
+    "bytes": 17920,
+    "sha256": "06aa364d951bab62a0a63c53e19c67692f507a0ed9c0169240b50b294f201936",
+    "downloaded_at": "2026-12-24T13:25:57+00:00",
+    "etag": "\"0dcf3751768b3f690bc97acb4371fb90\"",
+    "last_modified": "Mon, 07 Sep 2026 23:09:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-05",
+    "url": "https://www.caiso.com/outlook/history/20260905/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260905_fuelsource.csv",
+    "bytes": 17863,
+    "sha256": "bf3925144d3dd40f2cfd65304d64c7214eb91177a8caac402c7874e17de16348",
+    "downloaded_at": "2026-12-24T13:26:03+00:00",
+    "etag": "\"c0f3c6cd12183ac67658227e79e0ba86\"",
+    "last_modified": "Tue, 08 Sep 2026 23:10:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-06",
+    "url": "https://www.caiso.com/outlook/history/20260906/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260906_fuelsource.csv",
+    "bytes": 17753,
+    "sha256": "b3300a936aa2de86a7d2276d3979d613e171120c86110e7c63b7f3cf98367e1e",
+    "downloaded_at": "2026-12-24T13:26:06+00:00",
+    "etag": "\"ce1ef9a5f807be2720f2610927c3cef5\"",
+    "last_modified": "Wed, 09 Sep 2026 23:10:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-07",
+    "url": "https://www.caiso.com/outlook/history/20260907/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260907_fuelsource.csv",
+    "bytes": 17792,
+    "sha256": "9a926baa0a09db2e27a6345527631e332595590b0db2779d7a96def054301000",
+    "downloaded_at": "2026-12-24T13:26:10+00:00",
+    "etag": "\"a1155a2561f14bff2043e0aa58206a09\"",
+    "last_modified": "Thu, 10 Sep 2026 23:09:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-08",
+    "url": "https://www.caiso.com/outlook/history/20260908/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260908_fuelsource.csv",
+    "bytes": 18139,
+    "sha256": "5c917cbcd4e4333af67d97b2fd8e5088f1f53807eea0990e371f86c033817fa7",
+    "downloaded_at": "2026-12-24T13:26:14+00:00",
+    "etag": "\"413d9ae01bfaa39f6dca33bf5af41fdd\"",
+    "last_modified": "Fri, 11 Sep 2026 23:09:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-09",
+    "url": "https://www.caiso.com/outlook/history/20260909/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260909_fuelsource.csv",
+    "bytes": 18192,
+    "sha256": "9ed72fcb13758bb000bd72ff9e22a302f1096763eddba3e72bbccf24fd6970c6",
+    "downloaded_at": "2026-12-24T13:26:19+00:00",
+    "etag": "\"54c6fd827692b188461797020617b8b8\"",
+    "last_modified": "Sat, 12 Sep 2026 23:08:33 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-10",
+    "url": "https://www.caiso.com/outlook/history/20260910/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260910_fuelsource.csv",
+    "bytes": 18292,
+    "sha256": "1af77351e6aa6e96f29ce77360bf15332a97a3ec068318fc30b511f06fca7e2c",
+    "downloaded_at": "2026-12-24T13:26:23+00:00",
+    "etag": "\"8a6f584afaff0a62a46ade7ff99358e2\"",
+    "last_modified": "Sun, 13 Sep 2026 23:09:26 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-11",
+    "url": "https://www.caiso.com/outlook/history/20260911/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260911_fuelsource.csv",
+    "bytes": 18049,
+    "sha256": "a64026de5a583a91107eacb1f14054d80894ff28785c90560e68af9166d7ceac",
+    "downloaded_at": "2026-12-24T13:26:27+00:00",
+    "etag": "\"f3a4b3e9215766a162d1ce8f7c8ad787\"",
+    "last_modified": "Mon, 14 Sep 2026 23:09:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-12",
+    "url": "https://www.caiso.com/outlook/history/20260912/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260912_fuelsource.csv",
+    "bytes": 17892,
+    "sha256": "fd963069309bf7c187bee69938886af677bb7afa669ca2e56a1c367fb0220072",
+    "downloaded_at": "2026-12-24T13:26:31+00:00",
+    "etag": "\"50bb839409f18945524540834f23932c\"",
+    "last_modified": "Tue, 15 Sep 2026 23:25:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-13",
+    "url": "https://www.caiso.com/outlook/history/20260913/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260913_fuelsource.csv",
+    "bytes": 17876,
+    "sha256": "f17ee57f87e592670a485af03ac1f041585b58693079ee57ed78b57de4e34990",
+    "downloaded_at": "2026-12-24T13:26:34+00:00",
+    "etag": "\"78331e994eda504ffe9c8988849ee0e9\"",
+    "last_modified": "Wed, 16 Sep 2026 23:10:04 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-14",
+    "url": "https://www.caiso.com/outlook/history/20260914/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260914_fuelsource.csv",
+    "bytes": 17903,
+    "sha256": "80d17d7b3db023d28ad94fba6de5207269307085f8fa88f929403b8b3000f4e5",
+    "downloaded_at": "2026-12-24T13:26:38+00:00",
+    "etag": "\"805fd18ef570be8ebb5aeeb3115c0848\"",
+    "last_modified": "Thu, 17 Sep 2026 23:09:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-15",
+    "url": "https://www.caiso.com/outlook/history/20260915/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260915_fuelsource.csv",
+    "bytes": 17914,
+    "sha256": "c4d31e572a67988ebff3eb3839ab5a5cae031aaa2b467b5c14f45ec62c0940cc",
+    "downloaded_at": "2026-12-24T13:26:43+00:00",
+    "etag": "\"b933bcced5879ecadb6a9251dc88bd2f\"",
+    "last_modified": "Fri, 18 Sep 2026 23:09:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-16",
+    "url": "https://www.caiso.com/outlook/history/20260916/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260916_fuelsource.csv",
+    "bytes": 17917,
+    "sha256": "6b2dafa314103460ccabde9a7ea9205c404c48a0e6d5d6ec04cd2eed44708fb6",
+    "downloaded_at": "2026-12-24T13:26:46+00:00",
+    "etag": "\"83d1cc64641c103f7d0cbbccf621547e\"",
+    "last_modified": "Sat, 19 Sep 2026 23:23:18 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-17",
+    "url": "https://www.caiso.com/outlook/history/20260917/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260917_fuelsource.csv",
+    "bytes": 17892,
+    "sha256": "f1632cb0b0b56d13506efb6e0477a5d8b2779b0785fb237eab20c91101a71896",
+    "downloaded_at": "2026-12-24T13:26:49+00:00",
+    "etag": "\"0787d8b53b470a3482dd375a11a05b09\"",
+    "last_modified": "Sun, 20 Sep 2026 23:09:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-18",
+    "url": "https://www.caiso.com/outlook/history/20260918/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260918_fuelsource.csv",
+    "bytes": 17949,
+    "sha256": "dfe1754eefce04fd1826e85049865ea34131a278cd01d0a9632ba1467a65ba1a",
+    "downloaded_at": "2026-12-24T13:26:55+00:00",
+    "etag": "\"efdc02f6c10863e1b4bf86ab096a41a5\"",
+    "last_modified": "Mon, 21 Sep 2026 23:10:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-19",
+    "url": "https://www.caiso.com/outlook/history/20260919/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260919_fuelsource.csv",
+    "bytes": 17939,
+    "sha256": "e0bcc53ad6d70066b784f70f4b03ca7679f4c581c1fffe64bfd070ad8b9c8941",
+    "downloaded_at": "2026-12-24T13:26:59+00:00",
+    "etag": "\"232be11f3592fa2075e0e4c1c4599832\"",
+    "last_modified": "Tue, 22 Sep 2026 23:09:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-20",
+    "url": "https://www.caiso.com/outlook/history/20260920/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260920_fuelsource.csv",
+    "bytes": 17825,
+    "sha256": "b7122b10ff244995eecec1cf239ac6d5b89172b4040e0532c5187a1f817babb8",
+    "downloaded_at": "2026-12-24T13:27:02+00:00",
+    "etag": "\"e426a0c2300096df1e23b51cc639c4cf\"",
+    "last_modified": "Wed, 23 Sep 2026 23:35:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-21",
+    "url": "https://www.caiso.com/outlook/history/20260921/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260921_fuelsource.csv",
+    "bytes": 17938,
+    "sha256": "9f92b599417cd0009150cef19a38f26a3e19effdf8c120840ad1792355fa7ab9",
+    "downloaded_at": "2026-12-24T13:27:05+00:00",
+    "etag": "\"0ca179607d5b9e0637b28f80f87847e1\"",
+    "last_modified": "Thu, 24 Sep 2026 23:39:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-22",
+    "url": "https://www.caiso.com/outlook/history/20260922/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260922_fuelsource.csv",
+    "bytes": 17811,
+    "sha256": "90bb751f18392292191fc5744ad94b50f17bf6b57c68577f63c3d56ccfe51a10",
+    "downloaded_at": "2026-12-24T13:27:09+00:00",
+    "etag": "\"280c042d0c50610bf378f592502466c1\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-23",
+    "url": "https://www.caiso.com/outlook/history/20260923/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260923_fuelsource.csv",
+    "bytes": 17723,
+    "sha256": "f8e71521883c9ed302aebbc0b23fdd92783f35f185af6eda9d7e712b173cb9f2",
+    "downloaded_at": "2026-12-24T13:27:13+00:00",
+    "etag": "\"8c5804819f3ede7272ea02379056d0ad\"",
+    "last_modified": "Sat, 26 Sep 2026 23:39:00 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-24",
+    "url": "https://www.caiso.com/outlook/history/20260924/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260924_fuelsource.csv",
+    "bytes": 17935,
+    "sha256": "4a1cc6cc7799fe80737e5bad3673c5133555ba2f378db51bc3806a32913668d7",
+    "downloaded_at": "2026-12-24T13:27:16+00:00",
+    "etag": "\"bed70ba4c1a8e8f3b9d8b0110e982a75\"",
+    "last_modified": "Mon, 28 Sep 2026 00:24:35 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-25",
+    "url": "https://www.caiso.com/outlook/history/20260925/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260925_fuelsource.csv",
+    "bytes": 17925,
+    "sha256": "b59b09dc930b86d8213985b07dd675a7237e9890847a34ad2fd3e2716f748b90",
+    "downloaded_at": "2026-12-24T13:27:19+00:00",
+    "etag": "\"b0617df3415c51d0d67bcb5b91eb46d6\"",
+    "last_modified": "Mon, 28 Sep 2026 23:16:53 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-26",
+    "url": "https://www.caiso.com/outlook/history/20260926/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260926_fuelsource.csv",
+    "bytes": 17807,
+    "sha256": "81effd9474beb344a38ec75daab33d4c439a7269a0500942d9add0a1e13719e9",
+    "downloaded_at": "2026-12-24T13:27:23+00:00",
+    "etag": "\"ccf24a06aeb681f2567ff1292ed5b98f\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-27",
+    "url": "https://www.caiso.com/outlook/history/20260927/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260927_fuelsource.csv",
+    "bytes": 17899,
+    "sha256": "1ff28fabe331ca9ba77be1a9bb729bc4e362bb9f235b60889b2a8dcf9e6d417e",
+    "downloaded_at": "2026-12-24T13:27:26+00:00",
+    "etag": "\"55f07ee413b70ed27427be91b13bfb15\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:29 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-28",
+    "url": "https://www.caiso.com/outlook/history/20260928/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260928_fuelsource.csv",
+    "bytes": 17841,
+    "sha256": "f390760a45360584780d4d14cc8ca405155b7de5239bc25fbc000026c1641d2d",
+    "downloaded_at": "2026-12-24T13:27:30+00:00",
+    "etag": "\"c17ecf0ca8d8f33611e81ca48d26b22c\"",
+    "last_modified": "Thu, 01 Oct 2026 23:10:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-29",
+    "url": "https://www.caiso.com/outlook/history/20260929/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260929_fuelsource.csv",
+    "bytes": 17890,
+    "sha256": "ec0b12e6136db234c0a507fd4f36646cb617501c41eaaeb6a1f11a91a4476443",
+    "downloaded_at": "2026-12-24T13:27:33+00:00",
+    "etag": "\"6cdb4a7fa91ce795451c84cce932bceb\"",
+    "last_modified": "Fri, 02 Oct 2026 23:09:52 GMT"
+  },
+  {
+    "name": "caiso todays outlook fuelsource 2026-09-30",
+    "url": "https://www.caiso.com/outlook/history/20260930/fuelsource.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260930_fuelsource.csv",
+    "bytes": 17878,
+    "sha256": "a0ce52033b21a61ef9963f91961b8e5d27f65ed0db05d5fd5122217f9727fb39",
+    "downloaded_at": "2026-12-24T13:27:37+00:00",
+    "etag": "\"2ec21c253bc68df6dd38af2f58166482\"",
+    "last_modified": "Sat, 03 Oct 2026 23:24:49 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-01",
+    "url": "https://www.caiso.com/outlook/history/20260601/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260601_demand.csv",
+    "bytes": 7590,
+    "sha256": "60a195428584c638e003f080399d0d395e1027cdf0c27dd7358eea0b25e4b6b1",
+    "downloaded_at": "2026-12-24T13:27:40+00:00",
+    "etag": "\"4f72d00de93e9cba11bfacffeb3dc67e\"",
+    "last_modified": "Thu, 04 Jun 2026 23:10:43 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-02",
+    "url": "https://www.caiso.com/outlook/history/20260602/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260602_demand.csv",
+    "bytes": 7590,
+    "sha256": "0ae63b9237450574bd8958ab46f1debac5e884d1db8ccecf60eec455c7118f74",
+    "downloaded_at": "2026-12-24T13:27:46+00:00",
+    "etag": "\"a0eac2be04dd6d69b23facc806b38f0e\"",
+    "last_modified": "Fri, 05 Jun 2026 23:10:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-03",
+    "url": "https://www.caiso.com/outlook/history/20260603/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260603_demand.csv",
+    "bytes": 7590,
+    "sha256": "510e2418f140a10792f94d250a4743810abab72232c8c17dae46a502a9860b54",
+    "downloaded_at": "2026-12-24T13:27:50+00:00",
+    "etag": "\"6d9f49cbebe3a9bd0b3a089610cec8fd\"",
+    "last_modified": "Sat, 06 Jun 2026 23:09:55 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-04",
+    "url": "https://www.caiso.com/outlook/history/20260604/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260604_demand.csv",
+    "bytes": 7590,
+    "sha256": "2f3384145983e2742cfce3f9e3b4c0f6a7e87ed3ea67b39e9b769c0f8ade5534",
+    "downloaded_at": "2026-12-24T13:27:53+00:00",
+    "etag": "\"bea68ffa24a1bcc05b0943865a91d7ba\"",
+    "last_modified": "Sun, 07 Jun 2026 23:10:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-05",
+    "url": "https://www.caiso.com/outlook/history/20260605/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260605_demand.csv",
+    "bytes": 7590,
+    "sha256": "6d48eb329b7cf7dc107304c1688ff92aee0701d7c9660e17829290ee7080fe18",
+    "downloaded_at": "2026-12-24T13:27:56+00:00",
+    "etag": "\"25d654b230f907856f1df071144ab9ef\"",
+    "last_modified": "Mon, 08 Jun 2026 23:26:06 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-06",
+    "url": "https://www.caiso.com/outlook/history/20260606/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260606_demand.csv",
+    "bytes": 7590,
+    "sha256": "8373de621dfdf5f0e8656f69debc1787d52401ccf3c026dabd7b3aa0e3eb7891",
+    "downloaded_at": "2026-12-24T13:27:58+00:00",
+    "etag": "\"88b5af92276bbccbaec986da1d0766ce\"",
+    "last_modified": "Tue, 09 Jun 2026 23:09:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-07",
+    "url": "https://www.caiso.com/outlook/history/20260607/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260607_demand.csv",
+    "bytes": 7590,
+    "sha256": "39f19849dc359b2d94c61d172db53b4803d9c87dcba5f91408103563c248a22b",
+    "downloaded_at": "2026-12-24T13:28:01+00:00",
+    "etag": "\"407e8bfae22439a311e5cfd120bd1fe9\"",
+    "last_modified": "Thu, 11 Jun 2026 02:01:56 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-08",
+    "url": "https://www.caiso.com/outlook/history/20260608/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260608_demand.csv",
+    "bytes": 7590,
+    "sha256": "b48f84969312fadd15486d012cf242b2ec0e4911b95a8aef606b24a0acf7f5f0",
+    "downloaded_at": "2026-12-24T13:28:03+00:00",
+    "etag": "\"3b21940cb3542e17f871555090ea7e17\"",
+    "last_modified": "Fri, 12 Jun 2026 01:33:37 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-09",
+    "url": "https://www.caiso.com/outlook/history/20260609/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260609_demand.csv",
+    "bytes": 7590,
+    "sha256": "14525b921674187b6a15da06e377dde6778da347649ffdece491b80e0b122afa",
+    "downloaded_at": "2026-12-24T13:28:06+00:00",
+    "etag": "\"60097437c9eaee2ad0cd8f0f87b47a4c\"",
+    "last_modified": "Fri, 12 Jun 2026 23:09:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-10",
+    "url": "https://www.caiso.com/outlook/history/20260610/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260610_demand.csv",
+    "bytes": 7590,
+    "sha256": "be38a0dcb360b40181840595195b57e3c22142e23903df546de10ce75be641eb",
+    "downloaded_at": "2026-12-24T13:28:08+00:00",
+    "etag": "\"72041931da99a313065ef518bc898e6f\"",
+    "last_modified": "Sat, 13 Jun 2026 23:10:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-11",
+    "url": "https://www.caiso.com/outlook/history/20260611/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260611_demand.csv",
+    "bytes": 7590,
+    "sha256": "6e60aac52353ec0ddea32ad243e41beded1f279295aef0fa22d03de53ddb2d26",
+    "downloaded_at": "2026-12-24T13:28:11+00:00",
+    "etag": "\"b2ab006e85b6f0a577633036f2e57fc5\"",
+    "last_modified": "Sun, 14 Jun 2026 23:08:46 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-12",
+    "url": "https://www.caiso.com/outlook/history/20260612/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260612_demand.csv",
+    "bytes": 7590,
+    "sha256": "530c517d16ed5acb927ca831622600c4861ccf1e04a4317261a050217a6e35a7",
+    "downloaded_at": "2026-12-24T13:28:13+00:00",
+    "etag": "\"08c6ed31829b1550aa06417da5c83ba6\"",
+    "last_modified": "Mon, 15 Jun 2026 23:09:06 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-13",
+    "url": "https://www.caiso.com/outlook/history/20260613/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260613_demand.csv",
+    "bytes": 7590,
+    "sha256": "5a6b62977cff1ec130fb3d915da318d6766e806cd84107790c0144babbfb9f5c",
+    "downloaded_at": "2026-12-24T13:28:16+00:00",
+    "etag": "\"dea46de6b14cd5107f8839fc12430d86\"",
+    "last_modified": "Tue, 16 Jun 2026 23:09:51 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-14",
+    "url": "https://www.caiso.com/outlook/history/20260614/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260614_demand.csv",
+    "bytes": 7590,
+    "sha256": "bfc0a6f63c4682e152c2f713c3c31ee84627dbce4c9c143b523a9013cb99e6f6",
+    "downloaded_at": "2026-12-24T13:28:19+00:00",
+    "etag": "\"89c2f97f8fa8a91d17f851eda96f417a\"",
+    "last_modified": "Wed, 17 Jun 2026 23:26:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-15",
+    "url": "https://www.caiso.com/outlook/history/20260615/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260615_demand.csv",
+    "bytes": 7590,
+    "sha256": "c11d05de38c905e7e1945c30ceab268b4fbb6a4fa287a6e2f8c618c27479c03f",
+    "downloaded_at": "2026-12-24T13:28:21+00:00",
+    "etag": "\"618cf9f85ded0a5a3f08e9db3a4ac229\"",
+    "last_modified": "Thu, 18 Jun 2026 23:24:44 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-16",
+    "url": "https://www.caiso.com/outlook/history/20260616/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260616_demand.csv",
+    "bytes": 7590,
+    "sha256": "63f9cc3a8554f87f280787441e67dd1fd005b104f8aaba1ffd5a6495f116c519",
+    "downloaded_at": "2026-12-24T13:28:24+00:00",
+    "etag": "\"6e22ba89ee0109226b1387d399ece498\"",
+    "last_modified": "Fri, 19 Jun 2026 23:09:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-17",
+    "url": "https://www.caiso.com/outlook/history/20260617/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260617_demand.csv",
+    "bytes": 7590,
+    "sha256": "7742fd6e3a8116e891bbe374600b7e7e6ce5f82c4f3eda6ab63ecb351feef33a",
+    "downloaded_at": "2026-12-24T13:28:27+00:00",
+    "etag": "\"e25b5eff4640cd414137d14c4d1036c1\"",
+    "last_modified": "Sat, 20 Jun 2026 23:08:46 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-18",
+    "url": "https://www.caiso.com/outlook/history/20260618/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260618_demand.csv",
+    "bytes": 7590,
+    "sha256": "4cdf70acc69a635e7ef25f5c8105d2f7aceca80ef6341f2fd8539d10e3240ecc",
+    "downloaded_at": "2026-12-24T13:28:30+00:00",
+    "etag": "\"08bb7baa52b6431a53805c3fa3e2f55a\"",
+    "last_modified": "Sun, 21 Jun 2026 23:09:25 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-19",
+    "url": "https://www.caiso.com/outlook/history/20260619/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260619_demand.csv",
+    "bytes": 7590,
+    "sha256": "2e2f0a77f1d2297badf7b265f060d674f2dddc0222e06937e28a72919251d637",
+    "downloaded_at": "2026-12-24T13:28:32+00:00",
+    "etag": "\"98f4c3a348191463dfbc77c2f105a258\"",
+    "last_modified": "Mon, 22 Jun 2026 23:10:15 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-20",
+    "url": "https://www.caiso.com/outlook/history/20260620/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260620_demand.csv",
+    "bytes": 7590,
+    "sha256": "4fc2abea956123579caad9c79c998a2bf0be22614bfb6e1f7b09466e2afa964e",
+    "downloaded_at": "2026-12-24T13:28:35+00:00",
+    "etag": "\"ebeb66511659f8d7a4ecfe8f0702d87e\"",
+    "last_modified": "Tue, 23 Jun 2026 23:09:43 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-21",
+    "url": "https://www.caiso.com/outlook/history/20260621/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260621_demand.csv",
+    "bytes": 7590,
+    "sha256": "77a2ed4c14db78b631c5a8eff907b4aa5347dd501a9000192ed0869338476747",
+    "downloaded_at": "2026-12-24T13:28:37+00:00",
+    "etag": "\"78b490186cc32b3c8820b47817ed585a\"",
+    "last_modified": "Wed, 24 Jun 2026 23:09:49 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-22",
+    "url": "https://www.caiso.com/outlook/history/20260622/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260622_demand.csv",
+    "bytes": 7590,
+    "sha256": "14a6037ba4cb53fd1a23f6db2502cb39eec3d976b4ee1cb780377eee643639a7",
+    "downloaded_at": "2026-12-24T13:28:40+00:00",
+    "etag": "\"8fa21c70bb36ba5e5d74127ef85196ac\"",
+    "last_modified": "Thu, 25 Jun 2026 23:24:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-23",
+    "url": "https://www.caiso.com/outlook/history/20260623/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260623_demand.csv",
+    "bytes": 7590,
+    "sha256": "66fece15fd8fdda8036650457828822c58959ca2ec013d6da707a91db5aedfdc",
+    "downloaded_at": "2026-12-24T13:28:43+00:00",
+    "etag": "\"9f1c214f4593f455843f95444aada6b6\"",
+    "last_modified": "Fri, 26 Jun 2026 23:10:04 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-24",
+    "url": "https://www.caiso.com/outlook/history/20260624/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260624_demand.csv",
+    "bytes": 7590,
+    "sha256": "81dd546cc2e6cacfd4c18a7fa890eb67b0e138ab5257a9ff2769ea6b7fa11a17",
+    "downloaded_at": "2026-12-24T13:28:46+00:00",
+    "etag": "\"c596c01493551f823f9260c50dc5553a\"",
+    "last_modified": "Sat, 27 Jun 2026 23:10:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-25",
+    "url": "https://www.caiso.com/outlook/history/20260625/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260625_demand.csv",
+    "bytes": 7590,
+    "sha256": "47d517458842c0eff7608ef7df03ad332b81e47f9b7bb0db55f78a36b4369997",
+    "downloaded_at": "2026-12-24T13:28:48+00:00",
+    "etag": "\"90bb8607d29aa852fb5a36e3973bc7e9\"",
+    "last_modified": "Sun, 28 Jun 2026 23:10:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-26",
+    "url": "https://www.caiso.com/outlook/history/20260626/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260626_demand.csv",
+    "bytes": 7590,
+    "sha256": "57ad68312b01cd8fa83b003da4272320c1960529a8a99dfcb4934772b2dbe064",
+    "downloaded_at": "2026-12-24T13:28:51+00:00",
+    "etag": "\"9e1e778748cad78dcc44721dd304875e\"",
+    "last_modified": "Mon, 29 Jun 2026 23:10:00 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-27",
+    "url": "https://www.caiso.com/outlook/history/20260627/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260627_demand.csv",
+    "bytes": 7590,
+    "sha256": "c8596422d36024bcb86eb37991b01cf9f7c9ead5de261d53c84e859c482e53a1",
+    "downloaded_at": "2026-12-24T13:28:53+00:00",
+    "etag": "\"f21db69149789ed7eb5f72488ac746c2\"",
+    "last_modified": "Tue, 30 Jun 2026 23:10:11 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-28",
+    "url": "https://www.caiso.com/outlook/history/20260628/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260628_demand.csv",
+    "bytes": 7590,
+    "sha256": "b55413019cde739d3814421970dafa1a52cfdc96adf3ad58afcbc01b3f029fd0",
+    "downloaded_at": "2026-12-24T13:28:56+00:00",
+    "etag": "\"6d0f4c612787032fc11050e60025ff48\"",
+    "last_modified": "Wed, 01 Jul 2026 23:11:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-29",
+    "url": "https://www.caiso.com/outlook/history/20260629/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260629_demand.csv",
+    "bytes": 7590,
+    "sha256": "b7910f27d61dc6a579339501988eeb134a92b99347cd624368949634b553bd10",
+    "downloaded_at": "2026-12-24T13:28:58+00:00",
+    "etag": "\"8185f3cc321f244f32acf7ce1a150890\"",
+    "last_modified": "Thu, 02 Jul 2026 23:10:07 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-06-30",
+    "url": "https://www.caiso.com/outlook/history/20260630/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260630_demand.csv",
+    "bytes": 7590,
+    "sha256": "d49675da3d138f13b78cd9dfa00e2586aeaa13fd72d482d94bfd45c3d38a3f38",
+    "downloaded_at": "2026-12-24T13:29:01+00:00",
+    "etag": "\"0662c5e3cff02b7db692701f3c5de2a9\"",
+    "last_modified": "Fri, 03 Jul 2026 23:09:53 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-01",
+    "url": "https://www.caiso.com/outlook/history/20260701/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260701_demand.csv",
+    "bytes": 7590,
+    "sha256": "79bc80c9bbd99929d466736b67d8453a2d6c6487b1e01b912f439061c3565473",
+    "downloaded_at": "2026-12-24T13:29:04+00:00",
+    "etag": "\"ffba0a806a201bfe7b4576e9a54b737b\"",
+    "last_modified": "Sat, 04 Jul 2026 23:10:00 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-02",
+    "url": "https://www.caiso.com/outlook/history/20260702/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260702_demand.csv",
+    "bytes": 7590,
+    "sha256": "75e306191f138e7d7e66ddf7d3714158080748d7a69aa950f85f49a49d2e5213",
+    "downloaded_at": "2026-12-24T13:29:06+00:00",
+    "etag": "\"2e57ca5fad9b7594eac7eee883689e9a\"",
+    "last_modified": "Sun, 05 Jul 2026 23:09:12 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-03",
+    "url": "https://www.caiso.com/outlook/history/20260703/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260703_demand.csv",
+    "bytes": 7590,
+    "sha256": "c81f6aa718b6e224a27d2aaeea684a2d2bf5c2e47e2e8ce0ee02e4917d6dd98b",
+    "downloaded_at": "2026-12-24T13:29:09+00:00",
+    "etag": "\"14035b7e9b5f083f6deed10b008eabb8\"",
+    "last_modified": "Mon, 06 Jul 2026 23:10:05 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-04",
+    "url": "https://www.caiso.com/outlook/history/20260704/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260704_demand.csv",
+    "bytes": 7590,
+    "sha256": "5678f5f5585fc55caed54e598b4c434ae510d3a1af01f4596ae023d45d89287e",
+    "downloaded_at": "2026-12-24T13:29:11+00:00",
+    "etag": "\"4c7e8af54c155538dc0c9aff9dbd8b31\"",
+    "last_modified": "Tue, 07 Jul 2026 23:09:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-05",
+    "url": "https://www.caiso.com/outlook/history/20260705/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260705_demand.csv",
+    "bytes": 7590,
+    "sha256": "f6d4acc4f8f4e6a8dabb0aee89443aecc77429ed7677396378e3fe06e3584f54",
+    "downloaded_at": "2026-12-24T13:29:14+00:00",
+    "etag": "\"8b7c067b2490aca7800577fa3b482fa5\"",
+    "last_modified": "Wed, 08 Jul 2026 23:10:58 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-06",
+    "url": "https://www.caiso.com/outlook/history/20260706/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260706_demand.csv",
+    "bytes": 7590,
+    "sha256": "d3a86a1c1d4d06dc05d760e816e58f89ab35f8f0fec547fbfeefe1b3e74cb4d5",
+    "downloaded_at": "2026-12-24T13:29:16+00:00",
+    "etag": "\"df5d66bbaf07b6be0bd6403b4f9a0d09\"",
+    "last_modified": "Thu, 09 Jul 2026 23:10:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-07",
+    "url": "https://www.caiso.com/outlook/history/20260707/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260707_demand.csv",
+    "bytes": 7590,
+    "sha256": "87ed09ce75efe3c5ec9ad885048c84389247de352a1eb5c2137b45111d077bfc",
+    "downloaded_at": "2026-12-24T13:29:19+00:00",
+    "etag": "\"91ae3ca8b56b42c4c9ecbb874fce5999\"",
+    "last_modified": "Fri, 10 Jul 2026 23:11:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-08",
+    "url": "https://www.caiso.com/outlook/history/20260708/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260708_demand.csv",
+    "bytes": 7590,
+    "sha256": "45880d72e429f99b206e6d3d63c7ff62143e1d293b487428d3a0e66c7362da30",
+    "downloaded_at": "2026-12-24T13:29:21+00:00",
+    "etag": "\"18fdcf67de949bc6ed248d2beaca8c31\"",
+    "last_modified": "Sat, 11 Jul 2026 23:09:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-09",
+    "url": "https://www.caiso.com/outlook/history/20260709/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260709_demand.csv",
+    "bytes": 7590,
+    "sha256": "992189a25a480311132b821e2bec537e72ced812922babecb8d9bd1df68abc66",
+    "downloaded_at": "2026-12-24T13:29:24+00:00",
+    "etag": "\"1bc982f9a40448f37e8c47eab19d500c\"",
+    "last_modified": "Sun, 12 Jul 2026 23:09:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-10",
+    "url": "https://www.caiso.com/outlook/history/20260710/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260710_demand.csv",
+    "bytes": 7590,
+    "sha256": "a98ea433162d5ceb691a570c9b181092c1726e43137be220566929f410373001",
+    "downloaded_at": "2026-12-24T13:29:27+00:00",
+    "etag": "\"0d6a7dadc3ea328a453118a5f672418e\"",
+    "last_modified": "Mon, 13 Jul 2026 23:25:33 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-11",
+    "url": "https://www.caiso.com/outlook/history/20260711/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260711_demand.csv",
+    "bytes": 7590,
+    "sha256": "3d884874ee8f17610781d3f89a0533cb59a1c79f5ab9439f351a57fc19613f9e",
+    "downloaded_at": "2026-12-24T13:29:30+00:00",
+    "etag": "\"5c55054fb484689ac88fb0d1651f4e42\"",
+    "last_modified": "Tue, 14 Jul 2026 23:10:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-12",
+    "url": "https://www.caiso.com/outlook/history/20260712/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260712_demand.csv",
+    "bytes": 7590,
+    "sha256": "ab65d9a27aedd346d16c50c180b5fc8a567599a7b0989ff9bb4601ec37a0d1f7",
+    "downloaded_at": "2026-12-24T13:29:32+00:00",
+    "etag": "\"d1e29024f4d239771a21da2418969e5d\"",
+    "last_modified": "Wed, 15 Jul 2026 23:11:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-13",
+    "url": "https://www.caiso.com/outlook/history/20260713/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260713_demand.csv",
+    "bytes": 7590,
+    "sha256": "108981a5988eba23dcf7eff1b77090e7ea81c0cc00cfa606bcabbbd0d16839eb",
+    "downloaded_at": "2026-12-24T13:29:35+00:00",
+    "etag": "\"663da39f3f86aa803d07003e9ec9546c\"",
+    "last_modified": "Thu, 16 Jul 2026 23:10:34 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-14",
+    "url": "https://www.caiso.com/outlook/history/20260714/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260714_demand.csv",
+    "bytes": 7590,
+    "sha256": "3219ecae8d1cc4a166bb1ef820071a6314865d7a3ff7232ea7999ca5522200aa",
+    "downloaded_at": "2026-12-24T13:29:37+00:00",
+    "etag": "\"0ff3d5aa4582b83c44b3737f2acbed14\"",
+    "last_modified": "Fri, 17 Jul 2026 23:39:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-15",
+    "url": "https://www.caiso.com/outlook/history/20260715/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260715_demand.csv",
+    "bytes": 7590,
+    "sha256": "80cef7914a8248ad7035adcba43e53b8b34ebd47c5754853d9772eb4b95557fc",
+    "downloaded_at": "2026-12-24T13:29:40+00:00",
+    "etag": "\"36f8a510b904b56485f7d44c1c7e5450\"",
+    "last_modified": "Sat, 18 Jul 2026 23:39:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-16",
+    "url": "https://www.caiso.com/outlook/history/20260716/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260716_demand.csv",
+    "bytes": 7603,
+    "sha256": "e7593ac3c9a688cd790afe7316d134907141f8b33079d5a608fc69c64078bec2",
+    "downloaded_at": "2026-12-24T13:29:43+00:00",
+    "etag": "\"2401668bd9289be7201c4fc93f4dab48\"",
+    "last_modified": "Sun, 19 Jul 2026 23:24:24 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-17",
+    "url": "https://www.caiso.com/outlook/history/20260717/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260717_demand.csv",
+    "bytes": 7590,
+    "sha256": "0e86189101078321724d4a312caeeadce78cda001d90cb5322263a52c4323ab3",
+    "downloaded_at": "2026-12-24T13:29:45+00:00",
+    "etag": "\"2ba4117bb1c0cdc8701cce0c10397fb7\"",
+    "last_modified": "Mon, 20 Jul 2026 23:39:47 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-18",
+    "url": "https://www.caiso.com/outlook/history/20260718/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260718_demand.csv",
+    "bytes": 7590,
+    "sha256": "b5e97785802dccb1bbefdf3e52c270d4113d86275f5d3f0edf9f1a858e72d4ee",
+    "downloaded_at": "2026-12-24T13:29:48+00:00",
+    "etag": "\"74e5c28ef201712a619a21b184e81649\"",
+    "last_modified": "Tue, 21 Jul 2026 23:39:57 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-19",
+    "url": "https://www.caiso.com/outlook/history/20260719/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260719_demand.csv",
+    "bytes": 7590,
+    "sha256": "d4fa14d6de4e71677b68173534965df9d98a8810e4c49af7c00fafb41d161aeb",
+    "downloaded_at": "2026-12-24T13:29:50+00:00",
+    "etag": "\"a52d795049afd3954e4beae9fa504009\"",
+    "last_modified": "Wed, 22 Jul 2026 23:12:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-20",
+    "url": "https://www.caiso.com/outlook/history/20260720/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260720_demand.csv",
+    "bytes": 7590,
+    "sha256": "ac0107530d919211e01c47d0452b42eb3f2d8ca0c5664d5402f8961616450cac",
+    "downloaded_at": "2026-12-24T13:29:53+00:00",
+    "etag": "\"8f86314a417d84c369c04be16886be17\"",
+    "last_modified": "Thu, 23 Jul 2026 23:40:36 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-21",
+    "url": "https://www.caiso.com/outlook/history/20260721/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260721_demand.csv",
+    "bytes": 7590,
+    "sha256": "3d75302565f7ca87cfe0a49803f1478f65a2d306d9b4b7e2eab2371764e744a4",
+    "downloaded_at": "2026-12-24T13:29:55+00:00",
+    "etag": "\"272bc1b36c384cc79441b574c2c46d50\"",
+    "last_modified": "Fri, 24 Jul 2026 23:32:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-22",
+    "url": "https://www.caiso.com/outlook/history/20260722/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260722_demand.csv",
+    "bytes": 7590,
+    "sha256": "540d8a014ac6e7c27c341765386c7f9dd5839cc719e49da2fb4c1b291e49ec64",
+    "downloaded_at": "2026-12-24T13:29:58+00:00",
+    "etag": "\"a0c5e8a195664c2279f352caa222bfb5\"",
+    "last_modified": "Sat, 25 Jul 2026 23:32:20 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-23",
+    "url": "https://www.caiso.com/outlook/history/20260723/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260723_demand.csv",
+    "bytes": 7590,
+    "sha256": "c63029a6b6953caf4855a231c9cd9217819505a3082933f476d88d6f1bd25333",
+    "downloaded_at": "2026-12-24T13:30:00+00:00",
+    "etag": "\"8ad7d3f7b4ac349989a43a6026196a86\"",
+    "last_modified": "Mon, 27 Jul 2026 02:03:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-24",
+    "url": "https://www.caiso.com/outlook/history/20260724/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260724_demand.csv",
+    "bytes": 7590,
+    "sha256": "8ebd2247688a480cbf1a319096fca4335acdd6e0ff3af0e3aa276e597c82d0e9",
+    "downloaded_at": "2026-12-24T13:30:03+00:00",
+    "etag": "\"02d9ddc8e60fc7312af0a8001f8bc896\"",
+    "last_modified": "Tue, 28 Jul 2026 04:33:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-25",
+    "url": "https://www.caiso.com/outlook/history/20260725/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260725_demand.csv",
+    "bytes": 7590,
+    "sha256": "928997d106074bbfa337daf255b25fd6b74ec14aa7bc4d2598eb9fa81cb82dff",
+    "downloaded_at": "2026-12-24T13:30:05+00:00",
+    "etag": "\"a304728382d67ee8b296d0949c51ee74\"",
+    "last_modified": "Tue, 28 Jul 2026 23:32:39 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-26",
+    "url": "https://www.caiso.com/outlook/history/20260726/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260726_demand.csv",
+    "bytes": 7590,
+    "sha256": "883a84b53cda34554e7fe4b22717b96c9dc43b4d236f5787096bcc93e8fd6e9e",
+    "downloaded_at": "2026-12-24T13:30:08+00:00",
+    "etag": "\"201721a115fef5f799fca6e8ed69d56f\"",
+    "last_modified": "Thu, 30 Jul 2026 00:33:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-27",
+    "url": "https://www.caiso.com/outlook/history/20260727/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260727_demand.csv",
+    "bytes": 7590,
+    "sha256": "b27f6cd5d6e81a6e0a56fbc9b0993b5e60750221aa49ba27cd2c06c353b7f7e2",
+    "downloaded_at": "2026-12-24T13:30:11+00:00",
+    "etag": "\"caff0f0cf617587ad884401765e4fb76\"",
+    "last_modified": "Fri, 31 Jul 2026 02:56:22 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-28",
+    "url": "https://www.caiso.com/outlook/history/20260728/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260728_demand.csv",
+    "bytes": 7590,
+    "sha256": "a72fe5cc5b510dc26b148b9b994cafd3808c9708450d0ca9602c04821b67907f",
+    "downloaded_at": "2026-12-24T13:30:13+00:00",
+    "etag": "\"75e3f7f707bb326e8474ce4bbe16deb6\"",
+    "last_modified": "Fri, 31 Jul 2026 23:26:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-29",
+    "url": "https://www.caiso.com/outlook/history/20260729/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260729_demand.csv",
+    "bytes": 7590,
+    "sha256": "e4a9885af825dfa895fd144dafe897cd13df1850fa827405f07fda5abe98aaa5",
+    "downloaded_at": "2026-12-24T13:30:16+00:00",
+    "etag": "\"e229d295d5ab81ae1bb59a0e697a539f\"",
+    "last_modified": "Sat, 01 Aug 2026 23:26:29 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-30",
+    "url": "https://www.caiso.com/outlook/history/20260730/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260730_demand.csv",
+    "bytes": 7590,
+    "sha256": "c1ac7478a3173798888e3f28cf5d219775a4d628f80b68906dda71f1aaaee41b",
+    "downloaded_at": "2026-12-24T13:30:19+00:00",
+    "etag": "\"11fcbe9d638797b394ceacdea836757d\"",
+    "last_modified": "Sun, 02 Aug 2026 23:26:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-07-31",
+    "url": "https://www.caiso.com/outlook/history/20260731/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260731_demand.csv",
+    "bytes": 7590,
+    "sha256": "f77d661244f0d731c9c3bfcd2dfeda4ac34ff5384bcfbf639b09f567d64ef853",
+    "downloaded_at": "2026-12-24T13:30:22+00:00",
+    "etag": "\"6e4baafa550b1b8263eaa5dc7a4b5b11\"",
+    "last_modified": "Mon, 03 Aug 2026 23:26:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-01",
+    "url": "https://www.caiso.com/outlook/history/20260801/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260801_demand.csv",
+    "bytes": 7590,
+    "sha256": "d7f1c5d367566f31d56204a2881842b36a07946732093ad013e4fc700b33e6da",
+    "downloaded_at": "2026-12-24T13:30:24+00:00",
+    "etag": "\"cee5b923201ec87d08de5ac4f62ad6f0\"",
+    "last_modified": "Tue, 04 Aug 2026 23:27:07 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-02",
+    "url": "https://www.caiso.com/outlook/history/20260802/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260802_demand.csv",
+    "bytes": 7590,
+    "sha256": "b8672a03dac9b05e63e51caa1ded538a1afbd73fb25e12494bd29bd0c09c4f65",
+    "downloaded_at": "2026-12-24T13:30:27+00:00",
+    "etag": "\"d0872e8cc29084fb61e3cae6888da9a0\"",
+    "last_modified": "Wed, 05 Aug 2026 23:26:51 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-03",
+    "url": "https://www.caiso.com/outlook/history/20260803/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260803_demand.csv",
+    "bytes": 7590,
+    "sha256": "dfe7ad1d92cf7c58d333d212f525946d03eaf8c2d490c546a8e3be3e55dce614",
+    "downloaded_at": "2026-12-24T13:30:30+00:00",
+    "etag": "\"58864a265b77e2ed14eec2b06773ce7c\"",
+    "last_modified": "Thu, 06 Aug 2026 23:26:38 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-04",
+    "url": "https://www.caiso.com/outlook/history/20260804/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260804_demand.csv",
+    "bytes": 7590,
+    "sha256": "ce68593b2241faae97ce9321844c7ec5ed5ad92dc6bbc221a8ce28da00fd9bf5",
+    "downloaded_at": "2026-12-24T13:30:33+00:00",
+    "etag": "\"d29a62345655c79765b40ee615598d2f\"",
+    "last_modified": "Fri, 07 Aug 2026 23:27:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-05",
+    "url": "https://www.caiso.com/outlook/history/20260805/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260805_demand.csv",
+    "bytes": 7590,
+    "sha256": "fa7c5e51fc9a8b097621517c7e1858f6189ec557d55284d59dde8bb4059f74b4",
+    "downloaded_at": "2026-12-24T13:30:35+00:00",
+    "etag": "\"3c17545ea3c44f4dd5dc7689d21716de\"",
+    "last_modified": "Sat, 08 Aug 2026 23:26:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-06",
+    "url": "https://www.caiso.com/outlook/history/20260806/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260806_demand.csv",
+    "bytes": 7590,
+    "sha256": "2e91113454169ea0201d6f800f6d2f3f974ebdb30b1fdf6106a86dfdcd1e8049",
+    "downloaded_at": "2026-12-24T13:30:38+00:00",
+    "etag": "\"9ef6d59314e80ea2c42abe14e49c5ff4\"",
+    "last_modified": "Sun, 09 Aug 2026 23:26:37 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-07",
+    "url": "https://www.caiso.com/outlook/history/20260807/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260807_demand.csv",
+    "bytes": 7590,
+    "sha256": "4eb3ff1c88f890784dc5af0a7d324d17065acc72f222b360552d9381d98bcd0b",
+    "downloaded_at": "2026-12-24T13:30:40+00:00",
+    "etag": "\"46b2d53c0ff01a55c29212e97f1c9f6c\"",
+    "last_modified": "Mon, 10 Aug 2026 23:27:15 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-08",
+    "url": "https://www.caiso.com/outlook/history/20260808/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260808_demand.csv",
+    "bytes": 7590,
+    "sha256": "c4b4970ba4424ad793ef3a0abde9880a2e36a083f03f64c12f2050b38c235583",
+    "downloaded_at": "2026-12-24T13:30:43+00:00",
+    "etag": "\"71aa3bb9fb8b927280bf7d6cc5f7b797\"",
+    "last_modified": "Tue, 11 Aug 2026 23:26:10 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-09",
+    "url": "https://www.caiso.com/outlook/history/20260809/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260809_demand.csv",
+    "bytes": 7590,
+    "sha256": "da5f704132e21f938a0629bdb2b11527933679454d982d904658028220888356",
+    "downloaded_at": "2026-12-24T13:30:46+00:00",
+    "etag": "\"6b7e4d766c26f2121e5fa28c7d0dc0f1\"",
+    "last_modified": "Wed, 12 Aug 2026 23:26:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-10",
+    "url": "https://www.caiso.com/outlook/history/20260810/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260810_demand.csv",
+    "bytes": 7590,
+    "sha256": "5dc5b75b309f81e6bfdaea955f1bda4e227b0d14e622941b179fd01ee84fbbe3",
+    "downloaded_at": "2026-12-24T13:30:48+00:00",
+    "etag": "\"bba19ef88b20ab124b21d061eed52b22\"",
+    "last_modified": "Thu, 13 Aug 2026 23:26:30 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-11",
+    "url": "https://www.caiso.com/outlook/history/20260811/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260811_demand.csv",
+    "bytes": 7590,
+    "sha256": "f4bb5d5f81cd8e1635ce18574d9b6e27e3e0217cdb8a16983bcc8ed879775a80",
+    "downloaded_at": "2026-12-24T13:30:51+00:00",
+    "etag": "\"54af12bb05c91ee9087aee808c7509bf\"",
+    "last_modified": "Fri, 14 Aug 2026 23:26:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-12",
+    "url": "https://www.caiso.com/outlook/history/20260812/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260812_demand.csv",
+    "bytes": 7590,
+    "sha256": "53dc682b1c448ad9c8046dc6f23554c51742ed13d952d5df0b9e75261c4d7be2",
+    "downloaded_at": "2026-12-24T13:30:54+00:00",
+    "etag": "\"8044ae1c5853ad2d9fbab9a7bb4c8f18\"",
+    "last_modified": "Sat, 15 Aug 2026 23:25:50 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-13",
+    "url": "https://www.caiso.com/outlook/history/20260813/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260813_demand.csv",
+    "bytes": 7590,
+    "sha256": "0b8dc676ff499067947b6306988147954c64b2d80d59f0224fdefab69ff18dd3",
+    "downloaded_at": "2026-12-24T13:30:56+00:00",
+    "etag": "\"54df479d73351c1d5865fc57af8d5a95\"",
+    "last_modified": "Sun, 16 Aug 2026 23:25:41 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-14",
+    "url": "https://www.caiso.com/outlook/history/20260814/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260814_demand.csv",
+    "bytes": 7590,
+    "sha256": "6a1822a40a4c595ed727f0bd8cd0981806f778d7fc0839ad31930a23f792832b",
+    "downloaded_at": "2026-12-24T13:30:59+00:00",
+    "etag": "\"47ff747c3af50a20bc45682bbeeffb3d\"",
+    "last_modified": "Mon, 17 Aug 2026 23:26:20 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-15",
+    "url": "https://www.caiso.com/outlook/history/20260815/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260815_demand.csv",
+    "bytes": 7590,
+    "sha256": "3ece8c55c85a9e1d4ea42977e82db77b8c879ebf6909be9f7dc775224150ef82",
+    "downloaded_at": "2026-12-24T13:31:01+00:00",
+    "etag": "\"d39b01d8c492e0853a2b75ec4b26776b\"",
+    "last_modified": "Tue, 18 Aug 2026 23:26:24 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-16",
+    "url": "https://www.caiso.com/outlook/history/20260816/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260816_demand.csv",
+    "bytes": 7590,
+    "sha256": "d100d98107067ef6335555e63fdb2e7b9340693d292396ba3fb39f23599dcd26",
+    "downloaded_at": "2026-12-24T13:31:04+00:00",
+    "etag": "\"e4edac65479fb3c85ab29838e0959039\"",
+    "last_modified": "Wed, 19 Aug 2026 23:25:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-17",
+    "url": "https://www.caiso.com/outlook/history/20260817/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260817_demand.csv",
+    "bytes": 7590,
+    "sha256": "d1fadf068102aab9a9a12f29d95c844f3aae624d0fb981d6720272df9363304a",
+    "downloaded_at": "2026-12-24T13:31:06+00:00",
+    "etag": "\"db4a32def532e7c058db9a34f88c4711\"",
+    "last_modified": "Thu, 20 Aug 2026 23:27:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-18",
+    "url": "https://www.caiso.com/outlook/history/20260818/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260818_demand.csv",
+    "bytes": 7604,
+    "sha256": "a167fdd4ccd8d2fbf0a0fa013fd85b06147c5a1aabec2139b1e493edc6d0f6cb",
+    "downloaded_at": "2026-12-24T13:31:09+00:00",
+    "etag": "\"123af5ec1ccec2f20381f90debc737e5\"",
+    "last_modified": "Fri, 21 Aug 2026 23:26:14 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-19",
+    "url": "https://www.caiso.com/outlook/history/20260819/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260819_demand.csv",
+    "bytes": 7590,
+    "sha256": "fba2ac6f885fdd3a3a2f59d7c5d920dae3365b7a0e16dba97b980ae0c3a43ae3",
+    "downloaded_at": "2026-12-24T13:31:11+00:00",
+    "etag": "\"53af141a75fd8902bd4a2bb473b022ed\"",
+    "last_modified": "Sat, 22 Aug 2026 23:11:11 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-20",
+    "url": "https://www.caiso.com/outlook/history/20260820/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260820_demand.csv",
+    "bytes": 7590,
+    "sha256": "f4d9faee50099a5556549444b4498988f088882626d69b5b2e6eef0829469813",
+    "downloaded_at": "2026-12-24T13:31:14+00:00",
+    "etag": "\"67707400c9ba230df6ef845552d0555e\"",
+    "last_modified": "Sun, 23 Aug 2026 23:26:45 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-21",
+    "url": "https://www.caiso.com/outlook/history/20260821/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260821_demand.csv",
+    "bytes": 7590,
+    "sha256": "d1b9bf7afdceb3d5a1719634ab8af7f675dd7786629eefb54a617b49206e0f98",
+    "downloaded_at": "2026-12-24T13:31:17+00:00",
+    "etag": "\"71a9ef8774e4ce5354f3f3de1f1138ca\"",
+    "last_modified": "Mon, 24 Aug 2026 23:27:56 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-22",
+    "url": "https://www.caiso.com/outlook/history/20260822/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260822_demand.csv",
+    "bytes": 7590,
+    "sha256": "d3b70c47c5cb67372f2e05621b1b77e1026e10cc00da6da0e8daee90441b2095",
+    "downloaded_at": "2026-12-24T13:31:19+00:00",
+    "etag": "\"9ecfc50705fb1db51a711e0ab2a20b06\"",
+    "last_modified": "Tue, 25 Aug 2026 23:26:42 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-23",
+    "url": "https://www.caiso.com/outlook/history/20260823/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260823_demand.csv",
+    "bytes": 7590,
+    "sha256": "64fde78daadf83f25edcff4413b4353e20191ca27df5f2a5893453154a08b979",
+    "downloaded_at": "2026-12-24T13:31:22+00:00",
+    "etag": "\"bcdaf7e53261dc3fdec2317a7abb7404\"",
+    "last_modified": "Wed, 26 Aug 2026 23:53:48 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-24",
+    "url": "https://www.caiso.com/outlook/history/20260824/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260824_demand.csv",
+    "bytes": 7590,
+    "sha256": "e66fe08bd7003e5fd2edd26ceeb9b9168c71b4a1b51981951ad7871dc6a5bf59",
+    "downloaded_at": "2026-12-24T13:31:24+00:00",
+    "etag": "\"72cbe11f45457e012fa10e73cbaf9ad1\"",
+    "last_modified": "Thu, 27 Aug 2026 23:21:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-25",
+    "url": "https://www.caiso.com/outlook/history/20260825/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260825_demand.csv",
+    "bytes": 7590,
+    "sha256": "01f72b2852cbdd3b8980affba046a4c46374f9267692e65634d1c82781cdd27f",
+    "downloaded_at": "2026-12-24T13:31:27+00:00",
+    "etag": "\"dc9a016e52de9968feb8e287233ec956\"",
+    "last_modified": "Sat, 29 Aug 2026 00:03:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-26",
+    "url": "https://www.caiso.com/outlook/history/20260826/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260826_demand.csv",
+    "bytes": 7585,
+    "sha256": "e9895a9abe5cf6f0108d8043d46041b4893e7c2affac8849ea1605982c638e66",
+    "downloaded_at": "2026-12-24T13:31:29+00:00",
+    "etag": "\"22e926e72e006b1bbc022340b8887b9c\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-27",
+    "url": "https://www.caiso.com/outlook/history/20260827/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260827_demand.csv",
+    "bytes": 7604,
+    "sha256": "0428b9ed10faf4fbe595736bdddf372ac73f6b6383787f7e18317dfc93a6f108",
+    "downloaded_at": "2026-12-24T13:31:31+00:00",
+    "etag": "\"a2c350d9a383d1aefdb36d3faa8b3c18\"",
+    "last_modified": "Sun, 30 Aug 2026 23:36:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-28",
+    "url": "https://www.caiso.com/outlook/history/20260828/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260828_demand.csv",
+    "bytes": 7585,
+    "sha256": "f8b36064cf2f8e68694e244faf8f9f2fa1212a37d2b356fe5c52f9d0667e65ee",
+    "downloaded_at": "2026-12-24T13:31:35+00:00",
+    "etag": "\"d2786cb3d45150129f8a664286903b4a\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-29",
+    "url": "https://www.caiso.com/outlook/history/20260829/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260829_demand.csv",
+    "bytes": 7590,
+    "sha256": "b486bbcb918252e0580a193bc08ff0d28f5bd6e02eb0eb55864a7f6d06448ab5",
+    "downloaded_at": "2026-12-24T13:31:37+00:00",
+    "etag": "\"f789a408bbc7c87f62be16ee470415bc\"",
+    "last_modified": "Tue, 01 Sep 2026 23:17:08 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-30",
+    "url": "https://www.caiso.com/outlook/history/20260830/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260830_demand.csv",
+    "bytes": 7590,
+    "sha256": "21d42d8a4ce92a67a212f63453d35bad19ccb369c3e916a3cb82dabc4ef0e979",
+    "downloaded_at": "2026-12-24T13:31:39+00:00",
+    "etag": "\"5aee75b769915a50630844f60e8de228\"",
+    "last_modified": "Wed, 02 Sep 2026 23:27:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-08-31",
+    "url": "https://www.caiso.com/outlook/history/20260831/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260831_demand.csv",
+    "bytes": 7590,
+    "sha256": "b301129f6166e4867e059dc084b6f36b90e0b558d75f9217b214617f9e2cab47",
+    "downloaded_at": "2026-12-24T13:31:42+00:00",
+    "etag": "\"5f2f9ab3c58412db252f04065ba41a8b\"",
+    "last_modified": "Thu, 03 Sep 2026 23:09:53 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-01",
+    "url": "https://www.caiso.com/outlook/history/20260901/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260901_demand.csv",
+    "bytes": 7590,
+    "sha256": "105f9fb5a9f1b362f0927f9b5ae2d2a87e64bed18184988d6cc99bff9a543ff1",
+    "downloaded_at": "2026-12-24T13:31:44+00:00",
+    "etag": "\"83e8e0f07a9989d05bd610d567559094\"",
+    "last_modified": "Fri, 04 Sep 2026 23:08:54 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-02",
+    "url": "https://www.caiso.com/outlook/history/20260902/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260902_demand.csv",
+    "bytes": 7590,
+    "sha256": "1148cabf30bacf9a524b0d1f9c4e114529801372a243ff76f7f4f5e52934de74",
+    "downloaded_at": "2026-12-24T13:31:47+00:00",
+    "etag": "\"ed245a261b6b2e110413a012618087ac\"",
+    "last_modified": "Sat, 05 Sep 2026 23:09:12 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-03",
+    "url": "https://www.caiso.com/outlook/history/20260903/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260903_demand.csv",
+    "bytes": 7590,
+    "sha256": "e337dcf3be13a409749be9ba26b76e1a640da90374ab829ddc67d5702e031121",
+    "downloaded_at": "2026-12-24T13:31:50+00:00",
+    "etag": "\"ab84dfc0a6b028634b88d681a62f7550\"",
+    "last_modified": "Sun, 06 Sep 2026 23:09:02 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-04",
+    "url": "https://www.caiso.com/outlook/history/20260904/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260904_demand.csv",
+    "bytes": 7590,
+    "sha256": "2409b0ab8a1014b0d880586d7f03a51b40980b116bf66eeb36b2ce2bc2733d17",
+    "downloaded_at": "2026-12-24T13:31:53+00:00",
+    "etag": "\"03b6c39cad87bfdb31aabdc94df44320\"",
+    "last_modified": "Mon, 07 Sep 2026 23:09:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-05",
+    "url": "https://www.caiso.com/outlook/history/20260905/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260905_demand.csv",
+    "bytes": 7590,
+    "sha256": "15bb64936ca2d11e661714f93f532cad82b866689db1cb040e0a6f685915fb23",
+    "downloaded_at": "2026-12-24T13:31:56+00:00",
+    "etag": "\"5d1e211a31af2f4b58b466e67a33ecc0\"",
+    "last_modified": "Tue, 08 Sep 2026 23:10:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-06",
+    "url": "https://www.caiso.com/outlook/history/20260906/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260906_demand.csv",
+    "bytes": 7590,
+    "sha256": "4c165a89551e004089db94a0547bda09da86d026b4c42a56b9aab1b4664a5810",
+    "downloaded_at": "2026-12-24T13:31:59+00:00",
+    "etag": "\"337c81d9f769bb6a469c9c7a6da08cee\"",
+    "last_modified": "Wed, 09 Sep 2026 23:10:16 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-07",
+    "url": "https://www.caiso.com/outlook/history/20260907/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260907_demand.csv",
+    "bytes": 7590,
+    "sha256": "62951328424eb1a7170018829d62fe809d996b83c24dcbdfceb41f1dde4db536",
+    "downloaded_at": "2026-12-24T13:32:02+00:00",
+    "etag": "\"3ac8875be5b6dbd995e75e2e105b338a\"",
+    "last_modified": "Thu, 10 Sep 2026 23:09:37 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-08",
+    "url": "https://www.caiso.com/outlook/history/20260908/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260908_demand.csv",
+    "bytes": 7590,
+    "sha256": "ffe6cac82b129bb7281f44f6abd5a6f18f6670e584ee9250ce7e7f039963d908",
+    "downloaded_at": "2026-12-24T13:32:05+00:00",
+    "etag": "\"5e691ff17c41ba15e58b2f5ee0023611\"",
+    "last_modified": "Fri, 11 Sep 2026 23:09:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-09",
+    "url": "https://www.caiso.com/outlook/history/20260909/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260909_demand.csv",
+    "bytes": 7590,
+    "sha256": "74cbc06c02b794a9508bddbb1705c8b01905cb0815fd6c39caab6680e12137cd",
+    "downloaded_at": "2026-12-24T13:32:07+00:00",
+    "etag": "\"fd70e3c6634b35357af3227644d990b6\"",
+    "last_modified": "Sat, 12 Sep 2026 23:08:33 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-10",
+    "url": "https://www.caiso.com/outlook/history/20260910/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260910_demand.csv",
+    "bytes": 7590,
+    "sha256": "2a4bbf3a99a1cd7abf9d7b9c9e63a7f75f15ae787e3bdf40e4b105dcd1764084",
+    "downloaded_at": "2026-12-24T13:32:10+00:00",
+    "etag": "\"39e8a430c39338fa9448b048f13fef7a\"",
+    "last_modified": "Sun, 13 Sep 2026 23:09:26 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-11",
+    "url": "https://www.caiso.com/outlook/history/20260911/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260911_demand.csv",
+    "bytes": 7590,
+    "sha256": "4915e6af10cf6c55828109668487d1d8ca6e58d4835b4385bda53480f499c7c4",
+    "downloaded_at": "2026-12-24T13:32:12+00:00",
+    "etag": "\"d91fd23b268a57de0dffcd7eb1bd4c94\"",
+    "last_modified": "Mon, 14 Sep 2026 23:09:17 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-12",
+    "url": "https://www.caiso.com/outlook/history/20260912/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260912_demand.csv",
+    "bytes": 7590,
+    "sha256": "3694cf0a75a925822327eb140571e3db7abc85de09ec754f7265d4feeed21a22",
+    "downloaded_at": "2026-12-24T13:32:15+00:00",
+    "etag": "\"3b7a98c362f9cf919d96b355fcefe8c2\"",
+    "last_modified": "Tue, 15 Sep 2026 23:25:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-13",
+    "url": "https://www.caiso.com/outlook/history/20260913/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260913_demand.csv",
+    "bytes": 7590,
+    "sha256": "0a589cee3cb329059a968cd7a3d02ac46b2324b6704ea9a679faf28dbd267136",
+    "downloaded_at": "2026-12-24T13:32:17+00:00",
+    "etag": "\"1514fa48e042b74ef8b5ddeb99dc92b7\"",
+    "last_modified": "Wed, 16 Sep 2026 23:10:03 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-14",
+    "url": "https://www.caiso.com/outlook/history/20260914/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260914_demand.csv",
+    "bytes": 7590,
+    "sha256": "8a01758c4d85d4a6784bd49381d7ed31e826bb3395b235eaa5038e38d8d4e046",
+    "downloaded_at": "2026-12-24T13:32:20+00:00",
+    "etag": "\"f7f371bcde7e72ab190b5e6c5afa1afd\"",
+    "last_modified": "Thu, 17 Sep 2026 23:09:31 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-15",
+    "url": "https://www.caiso.com/outlook/history/20260915/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260915_demand.csv",
+    "bytes": 7590,
+    "sha256": "bedb27ce88df1a79f3d4f128eaf5d27eb7f977935c43070065f33142c62d70d8",
+    "downloaded_at": "2026-12-24T13:32:22+00:00",
+    "etag": "\"e825a9980ba3a318ff7d84398fc37cbd\"",
+    "last_modified": "Fri, 18 Sep 2026 23:09:19 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-16",
+    "url": "https://www.caiso.com/outlook/history/20260916/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260916_demand.csv",
+    "bytes": 7590,
+    "sha256": "a49ba2638e392cb126823d558a35dace070285dbf58566899951a57b0757276b",
+    "downloaded_at": "2026-12-24T13:32:25+00:00",
+    "etag": "\"f007bad1ae58afe3c5a5264fbf6d051a\"",
+    "last_modified": "Sat, 19 Sep 2026 23:23:18 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-17",
+    "url": "https://www.caiso.com/outlook/history/20260917/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260917_demand.csv",
+    "bytes": 7590,
+    "sha256": "2c294fedca5142c9f29e8965a1b24592703980458d61e9692973d76c9aadd9a7",
+    "downloaded_at": "2026-12-24T13:32:28+00:00",
+    "etag": "\"d619a11c2f72991073753ce09cb945a1\"",
+    "last_modified": "Sun, 20 Sep 2026 23:09:01 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-18",
+    "url": "https://www.caiso.com/outlook/history/20260918/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260918_demand.csv",
+    "bytes": 7590,
+    "sha256": "98bb6298ca4864a731fee28ff81fb0d379636030d60a2e8afecbcbbce392ff1b",
+    "downloaded_at": "2026-12-24T13:32:30+00:00",
+    "etag": "\"7638531faacf1585618d5526476541c4\"",
+    "last_modified": "Mon, 21 Sep 2026 23:10:32 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-19",
+    "url": "https://www.caiso.com/outlook/history/20260919/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260919_demand.csv",
+    "bytes": 7590,
+    "sha256": "eee40dfbf118734ec78193c1ed3e1dfe443bd317eb2dca041828661e308297b5",
+    "downloaded_at": "2026-12-24T13:32:33+00:00",
+    "etag": "\"e6e8cae1eff01be2ab8fc0abdcb6e20c\"",
+    "last_modified": "Tue, 22 Sep 2026 23:09:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-20",
+    "url": "https://www.caiso.com/outlook/history/20260920/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260920_demand.csv",
+    "bytes": 7590,
+    "sha256": "557d277f675470350369520d6dcd7ec17692af3eeaabcc112592247f1c0f20c7",
+    "downloaded_at": "2026-12-24T13:32:35+00:00",
+    "etag": "\"a755e72154d82d190854ecb428d5e134\"",
+    "last_modified": "Wed, 23 Sep 2026 23:35:40 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-21",
+    "url": "https://www.caiso.com/outlook/history/20260921/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260921_demand.csv",
+    "bytes": 7590,
+    "sha256": "d45a8d75ee3ad5ce13df5f2a28db9d7b620f689e4ee74246923a865b28a1663b",
+    "downloaded_at": "2026-12-24T13:32:38+00:00",
+    "etag": "\"b26368eb46338843d533394a6cc37e0d\"",
+    "last_modified": "Thu, 24 Sep 2026 23:39:59 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-22",
+    "url": "https://www.caiso.com/outlook/history/20260922/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260922_demand.csv",
+    "bytes": 7585,
+    "sha256": "b9967874fa1940df270df2d87c765812d5e395a566d9e92ec5153252c7430ba6",
+    "downloaded_at": "2026-12-24T13:32:41+00:00",
+    "etag": "\"f9fefcc7458e4dc7eb6898caffc71f7b\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-23",
+    "url": "https://www.caiso.com/outlook/history/20260923/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260923_demand.csv",
+    "bytes": 7585,
+    "sha256": "37b5a191ba058524df2cf7ed3365ca4fa335cbfc66f8ccfdd6de51b721a43d31",
+    "downloaded_at": "2026-12-24T13:32:43+00:00",
+    "etag": "\"c1c7829d358fbed789bc7b1bf8b301ee\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:27 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-24",
+    "url": "https://www.caiso.com/outlook/history/20260924/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260924_demand.csv",
+    "bytes": 7585,
+    "sha256": "c62f0c477864366925661012e997932e1cfc78ce996dca76e71696f8ca1efab3",
+    "downloaded_at": "2026-12-24T13:32:46+00:00",
+    "etag": "\"5e94a608240238b6996e8196b14b61f4\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:28 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-25",
+    "url": "https://www.caiso.com/outlook/history/20260925/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260925_demand.csv",
+    "bytes": 7590,
+    "sha256": "879c54576ae792b31f58c676b3bc775b304e1beabf9d6b8c488c4a63ab1482d0",
+    "downloaded_at": "2026-12-24T13:32:48+00:00",
+    "etag": "\"f4711573969964f8976805c15bc71066\"",
+    "last_modified": "Mon, 28 Sep 2026 23:16:53 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-26",
+    "url": "https://www.caiso.com/outlook/history/20260926/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260926_demand.csv",
+    "bytes": 7590,
+    "sha256": "da3da81fb20175870cb84b9701c804dd4e63c71e2221b4055cfcaa7a7378d1c4",
+    "downloaded_at": "2026-12-24T13:32:51+00:00",
+    "etag": "\"5ff8a215f6202bdfcd369b9b92b47e97\"",
+    "last_modified": "Tue, 29 Sep 2026 23:45:16 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-27",
+    "url": "https://www.caiso.com/outlook/history/20260927/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260927_demand.csv",
+    "bytes": 7590,
+    "sha256": "0f18d8f1e769aa56b9b2057150801876015c29376b5f2c73bc265bff06a44ac2",
+    "downloaded_at": "2026-12-24T13:32:54+00:00",
+    "etag": "\"2620cc2372aca21c3098aadb2eb7724b\"",
+    "last_modified": "Wed, 30 Sep 2026 23:10:29 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-28",
+    "url": "https://www.caiso.com/outlook/history/20260928/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260928_demand.csv",
+    "bytes": 7590,
+    "sha256": "23f3e5b93ab9614c72d6b4c938474d5d11d0d43b2337ee0731fdc8f55a770e2a",
+    "downloaded_at": "2026-12-24T13:32:57+00:00",
+    "etag": "\"ac5ac128de1c603aab15dc6992851375\"",
+    "last_modified": "Thu, 01 Oct 2026 23:10:07 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-29",
+    "url": "https://www.caiso.com/outlook/history/20260929/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260929_demand.csv",
+    "bytes": 7590,
+    "sha256": "d8ef8b21ec77a23ded2398748aba92c19fe30bfc13c630b262bfbce15ad0ad57",
+    "downloaded_at": "2026-12-24T13:32:59+00:00",
+    "etag": "\"8f8798c85318ad63a0c1d8c22f362c3f\"",
+    "last_modified": "Fri, 02 Oct 2026 23:09:53 GMT"
+  },
+  {
+    "name": "caiso todays outlook demand 2026-09-30",
+    "url": "https://www.caiso.com/outlook/history/20260930/demand.csv",
+    "destination": "data/daily/raw/caiso/todays_outlook/20260930_demand.csv",
+    "bytes": 7590,
+    "sha256": "a45e95f2ee01524903c9ceb3f1c4067673ff37ecbd978c483ddef4faa5d236f0",
+    "downloaded_at": "2026-12-24T13:33:02+00:00",
+    "etag": "\"31d3022bfbc8c8e072d7a74d67dac488\"",
+    "last_modified": "Sat, 03 Oct 2026 23:24:49 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2026_Jan_Jun.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jan_Jun.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2026_Jan_Jun.csv",
+    "bytes": 47106615,
+    "sha256": "c4ee108252941b43117f6284bd2aa0d7f9a27cfdc9089ff4e2ba66d553b9beec",
+    "downloaded_at": "2026-12-24T13:33:47+00:00",
+    "etag": "\"0127b66f492dd1:0\"",
+    "last_modified": "Wed, 23 Dec 2026 15:43:48 GMT"
+  },
+  {
+    "name": "EIA930_BALANCE_2026_Jul_Dec.csv",
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jul_Dec.csv",
+    "destination": "data/daily/raw/eia930/EIA930_BALANCE_2026_Jul_Dec.csv",
+    "bytes": 45683760,
+    "sha256": "3b2165f961a2292a37df533ce74f442459e6ca6caa12fad17924983fc940be19",
+    "downloaded_at": "2026-12-24T13:34:29+00:00",
+    "etag": "\"099e6af492dd1:0\"",
+    "last_modified": "Wed, 23 Dec 2026 15:43:54 GMT"
   }
 ]
