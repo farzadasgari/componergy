@@ -12,6 +12,8 @@ ROBUST_OUTCOMES = ("O2", "O6")
 OUTCOMES = ("O1", "O2", "O2_reported", "O3", "O4", "O5", "O5_windEIA", "O5_supply", "O6")
 CONTROLS = ("day_of_week", "ca_holiday", "day_of_year", "year_centred", "henry_hub_usd_mmbtu")
 SOURCES = {"gas": "O2", "imports": "O4", "batteries": "O6"}
+NEED_PARTS = ("O5", "O2", "O4", "O6")
+IDENTITY_LIMIT_MW = 1.0
 RANK_TOLERANCE = 1e-9
 HOURLY_TOLERANCE_MW = 0.003
 KNOWN_REPLICATES = 2000
@@ -413,23 +415,31 @@ def hour_table(frame, hours, levels, draws=config.R1_BOOTSTRAP_DRAWS, years=conf
     )
 
 
-def robustness_tables(frame, hours, levels):
+def robustness_variants(frame, hours):
     late = {name: hour_mean(hours, source, config.R1_LATE_HOURS, frame.index) for source, name in SOURCES.items()}
     late_frame = frame.assign(**late)
     battery = frame[frame.index.year >= config.R1_BATTERY_YEARS[0]]
     last = frame.index.year.max()
-    share = battery.assign(O6=battery["O6"] / battery.groupby(battery.index.year)["O6"].transform("mean"))
-    variants = (
+    return (
         ("base", frame, {}, "MW", ROBUST_OUTCOMES),
         ("night minimum H2", frame, {"measure": "H2"}, "MW", ROBUST_OUTCOMES),
         ("three-day mean of H1", frame, {"measure": "H1_mean3"}, "MW", ROBUST_OUTCOMES),
         ("season spline by summer, 5 df", frame, {"season": "summer"}, "MW", ROBUST_OUTCOMES),
         ("hours 18 to 20", late_frame, {}, "MW", ROBUST_OUTCOMES),
         (f"base, 2021 to {last}", battery, {}, "MW", ("O6",)),
-        (f"share of mean evening discharge, 2021 to {last}", share, {}, "share", ("O6",)),
+        (f"share of mean evening discharge, 2021 to {last}", battery, {}, "share", ("O6",)),
     )
+
+
+def over_mean_discharge(data, names):
+    discharge = data.groupby(data.index.year)["O6"].transform("mean")
+    return data.assign(**{name: data[name] / discharge for name in names})
+
+
+def robustness_tables(frame, hours, levels):
     rows, detail = [], []
-    for label, data, options, unit, names in variants:
+    for label, data, options, unit, names in robustness_variants(frame, hours):
+        data = over_mean_discharge(data, names) if unit == "share" else data
         centre, hot = levels[options.get("measure", "H1")]
         summers = summer_table(data)
         for name in names:
@@ -454,6 +464,55 @@ def robustness_tables(frame, hours, levels):
                 }
             )
             detail += [{"variant": label, "outcome": name, "unit": unit, "year": int(y), "contrast": c} for y, c in zip(years, result["contrasts"])]
+    return pd.DataFrame(rows), pd.DataFrame(detail)
+
+
+def common_fit(data, levels, options):
+    rows = data[data[list(NEED_PARTS)].notna().all(axis=1)]
+    stage = first_stage(rows, levels, **options)
+    values = stage["contrast"] @ coefficient_map(stage["x"]) @ rows[list(NEED_PARTS)].to_numpy(dtype=float)
+    return pd.DataFrame(values, index=stage["years"], columns=NEED_PARTS), rows
+
+
+def separate_fits(frame, levels):
+    rows = frame[frame[list(NEED_PARTS)].notna().all(axis=1)]
+    found = {}
+    for year, part in rows.groupby(rows.index.year):
+        x, target = pooled_heat_design(part, levels)
+        found[int(year)] = (target @ coefficient_map(x) @ part[list(NEED_PARTS)].to_numpy(dtype=float))[0]
+    return pd.DataFrame.from_dict(found, orient="index", columns=list(NEED_PARTS)), rows
+
+
+def claim_passes(outcome, mean, ratio, unit):
+    if outcome == "O2":
+        return "gas covers the extra need", ratio >= config.F1_MIN_RATIO
+    if outcome == "O5" or unit != "MW":
+        return "", None
+    if outcome == "O4":
+        return "imports do not help", mean <= config.SESOI_MW
+    return "the battery response is small", abs(mean) <= config.SESOI_MW
+
+
+def need_robustness(frame, hours, levels):
+    fits = []
+    for label, data, options, unit, _ in robustness_variants(frame, hours):
+        data = data.assign(O5=data[list(LEVEL_OUTCOMES)].sum(axis=1, skipna=False))
+        data = over_mean_discharge(data, NEED_PARTS) if unit == "share" else data
+        fits.append((label, unit, *common_fit(data, levels, options)))
+    fits.append(("separate model for each summer", "MW", *separate_fits(frame, levels)))
+    rows, detail = [], []
+    for label, unit, values, days in fits:
+        gap = (values["O5"] - values[list(LEVEL_OUTCOMES)].sum(axis=1)).abs().max()
+        if gap > IDENTITY_LIMIT_MW:
+            raise ValueError(f"need is not the sum of its parts in {label}: {gap}")
+        ratio = values["O2"].mean() / values["O5"].mean()
+        hot = (days["H1"] >= config.R1_HOT_C).groupby(days.index.year).sum()
+        for name in NEED_PARTS:
+            spread = mean_interval(values[name].to_numpy())
+            claim, passed = claim_passes(name, spread["mean"], ratio, unit)
+            verdict = "" if passed is None else ("pass" if passed else "fail")
+            rows.append({"variant": label, "outcome": name, "mean": spread["mean"], "low": spread["low"], "high": spread["high"], "ratio": ratio, "pass": verdict, "claim": claim, "unit": unit, "days": len(days), "summers": spread["summers"], "t_df": spread["t_df"]})
+            detail += [{"variant": label, "outcome": name, "unit": unit, "year": int(year), "contrast": value, "days": int((days.index.year == year).sum()), "hot_days": int(hot[year])} for year, value in values[name].items()]
     return pd.DataFrame(rows), pd.DataFrame(detail)
 
 
