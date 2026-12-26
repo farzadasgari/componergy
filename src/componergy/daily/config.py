@@ -292,6 +292,43 @@ P1_REGION_LABELS_CSV = REPO_ROOT / "figures" / "figure_04" / "figure_04_region_a
 P1_REGIONS_PATH = REPO_ROOT / "data" / "raw" / "boundaries" / "california_climate_regions" / "climate_regions.geojson"
 P1_STATE_PATH = REPO_ROOT / "data" / "raw" / "boundaries" / "california" / "cb_2020_us_state_500k" / "cb_2020_us_state_500k.shp"
 
+F1_MIN_RATIO = 0.90
+F1_ROBUSTNESS_PATH = OUT_TABLES / "f1_robustness.csv"
+F1_ROBUSTNESS_SUMMERS_PATH = OUT_TABLES / "f1_robustness_summers.csv"
+F1_FIGURE_DIR = OUT_FIGURES / "final"
+F1_CHECK_DIR = F1_FIGURE_DIR / "checks"
+F1_SOURCE_DIR = OUTPUTS_DAILY / "source_data"
+F1_CAPTIONS_SOURCE = DOCS_DAILY / "figure_captions.md"
+F1_CAPTIONS_PATH = F1_FIGURE_DIR / "captions.md"
+F1_MAIN_LOG = OUT_LOGS / "f1_main_figures.json"
+F1_SUPPLEMENT_LOG = OUT_LOGS / "f1_supplement_figures.json"
+F1_MAIN_NAMES = (
+    "fig1_climate_and_fleet",
+    "fig2_nine_summers_by_hour",
+    "fig3_supply_through_the_day",
+    "fig4_every_summer_evening",
+    "fig5_heat_by_hour_and_summer",
+    "fig6_heat_and_dryness",
+    "si1_supply_all_summers",
+    "si2_closure_and_coverage",
+)
+F1_SUPPLEMENT_NAMES = (
+    "si3_monthly_trends",
+    "si4_latitude_by_year",
+    "si5_longitude_by_year",
+    "si6_six_sites",
+    "si7_generation_mix",
+    "si8_fossil_and_hydro",
+    "si9_regional_demand",
+    "si10_regions_over_time",
+    "si11_sectors",
+    "si12_high_demand_overlap",
+)
+F1_FIGURE_NAMES = (*F1_MAIN_NAMES, *F1_SUPPLEMENT_NAMES)
+F1_FIGURE_PATHS = {name: {kind: F1_FIGURE_DIR / f"{name}.{kind}" for kind in ("pdf", "png")} for name in F1_FIGURE_NAMES}
+F1_MONTHLY_PATHS = {name: DATA_PROCESSED / f"f1_monthly_{name}.csv" for name in ("cells", "mix", "regions")}
+MONTHLY_FIGURES_DIR = REPO_ROOT / "figures"
+
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
 
