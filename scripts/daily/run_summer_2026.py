@@ -13,7 +13,7 @@ import pandas as pd
 
 from componergy.daily import config
 from componergy.daily.data import atomic, caiso_fuel, eia930, outcomes
-from componergy.daily.models import main_results
+from componergy.daily.models import main_results, paper_numbers
 from scripts.daily import run_main_results
 
 KINDS = ("fuelsource", "demand")
@@ -346,8 +346,14 @@ def table_path(name):
     return config.OUT_TABLES / f"v26_{name}.csv"
 
 
+def read_gate():
+    if not config.V26_GATE_LOG.exists() and not config.REL_CHECKS_PATH.exists():
+        return {}
+    return paper_numbers.read_log(config.V26_GATE_LOG, "gate")
+
+
 def run_results():
-    gate = eia930.read_json(config.V26_GATE_LOG)
+    gate = read_gate()
     if not gate.get("passed"):
         raise caiso_fuel.Stop("the gate has not passed; no 2026 heat contrast is computed")
     if gate["outcomes_sha256"] != sha256_of(config.V26_OUTCOMES_PATH) or gate["hourly_sha256"] != sha256_of(config.V26_HOURLY_PATH):
