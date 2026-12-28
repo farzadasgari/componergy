@@ -32,7 +32,7 @@ Figure 6. **Heat and drought together.** **a**, Daily maximum temperature on 7 S
 
 ## si3_monthly_trends
 
-**Supplementary Figure 3. Temperature, drought and compound conditions in California, 1951–2026.** **a–c**, Statewide monthly STI, SAPEI and SCDHI (bars), their 12-month mean (solid line) and a linear trend (dashed). The strip below each series is the monthly share of the state’s grid cells beyond their own threshold (STI above its 90th percentile; SAPEI or SCDHI below its 10th percentile), smoothed over three months. **d–f**, Trend per decade of the annual mean in each cell, for complete years, with the sign reversed in **e** and **f**. The colour scales differ between the maps. Low SAPEI means dry, and low SCDHI means jointly hot and dry.
+**Supplementary Figure 3. Temperature, drought and compound conditions in California, 1951–2026.** **a–c**, Statewide monthly STI, SAPEI and SCDHI (three-month mean, bars), their 12-month mean (solid line) and a linear trend (dashed). The strip below each series is the monthly share of the state’s grid cells beyond their own threshold (STI above its 90th percentile; SAPEI or SCDHI below its 10th percentile), smoothed over three months. **d–f**, Trend per decade of the annual mean in each cell, for complete years, with the sign reversed in **e** and **f**. The colour scales differ between the maps. Low SAPEI means dry, and low SCDHI means jointly hot and dry.
 
 ## si4_latitude_by_year
 
@@ -48,11 +48,11 @@ Figure 6. **Heat and drought together.** **a**, Daily maximum temperature on 7 S
 
 ## si7_generation_mix
 
-**Supplementary Figure 7. Sources of in-state generation, 2001–2025.** **a**, Monthly share of each source, with compound months shaded. **b**, Difference of each share from normal months, in standard deviations, in hot (14), dry (19) and compound (63) months.
+**Supplementary Figure 7. Sources of in-state generation, 2001–2025.** **a**, Share of each source (three-month mean), with compound months shaded. **b**, Difference of each share from normal months, in standard deviations, in hot (14), dry (19) and compound (63) months.
 
 ## si8_fossil_and_hydro
 
-**Supplementary Figure 8. Fossil and hydropower shares of in-state generation, 2001–2025.** **a**,**c**, Monthly share with a descriptive straight line; compound months are shaded. **b**,**d**, Difference from normal months in standard deviations. Fossil generation (**a**,**b**) takes a larger share in all three kinds of month and hydropower (**c**,**d**) a smaller one.
+**Supplementary Figure 8. Fossil and hydropower shares of in-state generation, 2001–2025.** **a**,**c**, Share (three-month mean) with a descriptive straight line; compound months are shaded. **b**,**d**, Difference from normal months in standard deviations. Fossil generation (**a**,**b**) takes a larger share in all three kinds of month and hydropower (**c**,**d**) a smaller one.
 
 ## si9_regional_demand
 
@@ -60,7 +60,7 @@ Figure 6. **Heat and drought together.** **a**, Daily maximum temperature on 7 S
 
 ## si10_regions_over_time
 
-**Supplementary Figure 10. Climate indices and electricity demand by region, 2008–2024.** Standardized monthly anomalies of STI, SAPEI, SCDHI and electricity demand in the 11 climate regions. SAPEI and SCDHI are shown with the sign reversed.
+**Supplementary Figure 10. Climate indices and electricity demand by region, 2008–2024.** Standardized monthly anomalies (three-month mean) of STI, SAPEI, SCDHI and electricity demand in the 11 climate regions. SAPEI and SCDHI are shown with the sign reversed.
 
 ## si11_sectors
 
