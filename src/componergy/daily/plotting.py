@@ -163,13 +163,22 @@ def save(page, paths):
     plt.close(page.figure)
 
 
-def state_outline():
+def original_outline():
     states = gpd.read_file(config.P1_STATE_PATH)
     return states[states["STUSPS"] == "CA"].to_crs(ALBERS)
 
 
+def original_regions():
+    return gpd.read_file(config.P1_REGIONS_PATH).to_crs(ALBERS)
+
+
+def state_outline():
+    return gpd.read_file(config.REL_OUTLINE_PATH) if config.REL_OUTLINE_PATH.exists() else original_outline()
+
+
 def climate_regions():
-    return gpd.read_file(config.P1_REGIONS_PATH).set_index("Region").to_crs(ALBERS)
+    regions = gpd.read_file(config.REL_REGIONS_PATH) if config.REL_REGIONS_PATH.exists() else original_regions()
+    return regions.set_index("Region")
 
 
 def edges(centres):
