@@ -1,15 +1,32 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "componergy: code and analysis-plan workflow for California compound drought–heat electricity analysis"
-version: 1.0.0
+type: software
+title: "componergy: what powers California's hot summer evenings"
+version: 2.0.0
+date-released: "2026-12-28"
 authors:
   - family-names: Asgari
     given-names: Farzad
+    affiliation: "Kharazmi University"
+    orcid: "https://orcid.org/0009-0008-3800-0408"
   - family-names: Mohajeri
     given-names: Seyed Hossein
+    affiliation: "Kharazmi University"
+    orcid: "https://orcid.org/0000-0002-8056-293X"
   - family-names: Nikoo
     given-names: Mohammad Reza
+    affiliation: "Sultan Qaboos University"
+    orcid: "https://orcid.org/0000-0002-3740-4389"
   - family-names: Šimůnek
     given-names: Jiří
+    affiliation: "University of California, Riverside"
+    orcid: "https://orcid.org/0000-0002-0166-6563"
 repository-code: "https://github.com/farzadasgari/componergy"
 license: Apache-2.0
+keywords:
+  - electricity
+  - batteries
+  - natural gas
+  - extreme heat
+  - drought
+  - California
