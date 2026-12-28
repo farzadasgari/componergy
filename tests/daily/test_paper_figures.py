@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from componergy.daily import config, figure_data, plotting
+from componergy.daily import config, figure_data, plotting, supplement_source
 from componergy.daily.models import main_results, paper_numbers
 from scripts.daily import run_paper_figures, run_summer_2026, run_supplement_figures
 
@@ -152,7 +152,7 @@ def test_closure_medians_are_those_of_the_coverage_table(frame):
 def test_one_file_and_one_line_for_every_panel():
     names = {path.stem for path in config.F1_SOURCE_DIR.glob("*.csv")}
     text = (config.F1_SOURCE_DIR / "README.md").read_text(encoding="utf-8")
-    assert names == set(figure_data.NOTES) == set(re.findall(r"^- `(\w+)\.csv`", text, flags=re.MULTILINE))
+    assert names == {*figure_data.NOTES, *supplement_source.NOTES} == set(re.findall(r"^- `(\w+)\.csv`", text, flags=re.MULTILINE))
     for name in names:
         assert not any("county" in column.lower() for column in source(name, nrows=0).columns)
 
