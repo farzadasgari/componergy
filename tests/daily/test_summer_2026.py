@@ -165,8 +165,12 @@ def test_changed_predictions_stop_the_download(isolated):
     assert session.urls == []
 
 
-def test_the_committed_predictions_match_the_recorded_hash():
+def test_the_predictions_match_the_recorded_hash():
     assert hashlib.sha256(config.V26_PREDICTIONS_PATH.read_bytes()).hexdigest() == config.V26_PREDICTIONS_SHA256
+
+
+@pytest.mark.skipif(not (config.REPO_ROOT / ".git").exists(), reason="this copy has no git history")
+def test_the_committed_predictions_match_the_recorded_hash():
     done = subprocess.run(["git", "show", "HEAD:docs/daily/predictions_2026.md"], cwd=config.REPO_ROOT, capture_output=True, check=True)
     assert hashlib.sha256(done.stdout).hexdigest() == config.V26_PREDICTIONS_SHA256
 
