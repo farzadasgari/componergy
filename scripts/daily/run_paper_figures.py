@@ -8,7 +8,7 @@ from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 
-from componergy.daily import check_grey_colourblind, config, figure_data
+from componergy.daily import check_grey_colourblind, config, figure_data, supplement_source
 from componergy.daily.data import atomic
 from componergy.daily.figure_data import STATES, group_sources, stack_bands, trend_grid
 from componergy.daily.plotting import (
@@ -425,12 +425,13 @@ def draw(name, frame):
 
 def write_source_data(frame):
     rows = []
-    for name, build in figure_data.MAIN.items():
+    notes = {**figure_data.NOTES, **supplement_source.NOTES}
+    for name, build in {**figure_data.MAIN, **supplement_source.SUPPLEMENT}.items():
         for letter, table in build(frame).items():
             label = f"{name}_{letter}" if letter else name
             atomic.write_csv(table, config.F1_SOURCE_DIR / f"{label}.csv", index=False, float_format="%.6f")
-            rows.append(f"- `{label}.csv`: {figure_data.NOTES[label]}.\n")
-    head = "# Source data of the main figures\n\nOne file per panel. Units are in the column names; hours are local and mark the start of the hour.\n\n"
+            rows.append(f"- `{label}.csv`: {notes[label]}.\n")
+    head = "# Source data of the figures\n\nOne file per panel. Units are in the column names; hours are local and mark the start of the hour. An empty cell is a missing value.\n\n"
     atomic.write_text(head + "".join(rows), config.F1_SOURCE_DIR / "README.md")
 
 
