@@ -18,3 +18,5 @@ regionmask
 shapely
 holidays
 xlrd
+pillow
+pyproj
