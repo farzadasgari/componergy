@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "componergy"
-version = "1.0.0"
-description = "Compound drought-heat impacts on electricity systems"
+version = "2.0.0"
+description = "What powers California's hot summer evenings"
 requires-python = ">=3.11"
 dependencies = [
     "numpy",
@@ -27,6 +27,8 @@ dependencies = [
     "openpyxl",
     "holidays",
     "xlrd",
+    "pillow",
+    "pyproj",
 ]
 
 [project.optional-dependencies]
