@@ -302,9 +302,15 @@ def coverage(frame, closure, clocks):
     return pd.DataFrame(rows)
 
 
+def read_log(path, name):
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(config.REL_CHECKS_PATH.read_text(encoding="utf-8"))[name]
+
+
 def load_clocks():
-    first = json.loads(config.OUTCOMES_LOG.read_text(encoding="utf-8"))["clock_hourly_changes"]
-    last = json.loads(config.V26_GATE_LOG.read_text(encoding="utf-8"))["numbers"]
+    first = read_log(config.OUTCOMES_LOG, "outcomes")["clock_hourly_changes"]
+    last = read_log(config.V26_GATE_LOG, "gate")["numbers"]
     clocks = {int(year): {"best_shift": row["best_shift"], "r": {str(k): v for k, v in row["r"].items()}} for year, row in first.items()}
     clocks[config.HOLDOUT_YEAR] = {"best_shift": last["clock_shift"], "r": last["clock_correlations"]}
     return clocks
@@ -410,13 +416,18 @@ def grid_day(year, month, day, name):
     return climate_source.open_month(year, month, name).sel(time=pd.Timestamp(year, month, day)).values
 
 
-def climate_grids(frame):
-    day = hottest_day(frame)
-    normal = np.mean([grid_day(year, day.month, day.day, "tmax") for year in range(config.BASELINE_START_YEAR, config.BASELINE_END_YEAR + 1)], axis=0)
-    hot = grid_day(day.year, day.month, day.day, "tmax")
-    year = driest_summer(frame)
+def grid_info(frame):
+    day, year = hottest_day(frame), driest_summer(frame)
     end = pd.Timestamp(year, config.SEASON_MONTHS[0], 1) - pd.Timedelta(days=1)
     window = pd.date_range(end=end, periods=365, freq="D")
+    return {"hottest_day": day.date().isoformat(), "hottest_day_h1_c": float(frame.loc[day, "H1"]), "driest_summer": year, "window": [window[0].date().isoformat(), window[-1].date().isoformat()]}
+
+
+def original_grids(info):
+    day = pd.Timestamp(info["hottest_day"])
+    normal = np.mean([grid_day(year, day.month, day.day, "tmax") for year in range(config.BASELINE_START_YEAR, config.BASELINE_END_YEAR + 1)], axis=0)
+    hot = grid_day(day.year, day.month, day.day, "tmax")
+    window = pd.date_range(*info["window"], freq="D")
     months = [climate_source.open_month(m.year, m.month, "prcp").sel(time=slice(window[0], window[-1])) for m in window.to_period("M").unique()]
     if sum(part.sizes["time"] for part in months) != len(window):
         raise ValueError("the dry window is not complete")
@@ -425,9 +436,17 @@ def climate_grids(frame):
     lat, lon = climate_source.grid_axes()
     grid_lon, grid_lat = np.meshgrid(lon, lat)
     keep = land & np.isfinite(hot)
-    table = pd.DataFrame({"lat": grid_lat[keep], "lon": grid_lon[keep], "tmax_c": hot[keep], "tmax_normal_c": normal[keep], "tmax_anomaly_c": (hot - normal)[keep], "prcp_mm": total[keep], "prcp_normal_mm": clim[keep] * len(window), "prcp_percent": 100 * total[keep] / (clim[keep] * len(window))})
-    info = {"hottest_day": day.date().isoformat(), "hottest_day_h1_c": float(frame.loc[day, "H1"]), "driest_summer": year, "window": [window[0].date().isoformat(), window[-1].date().isoformat()]}
-    return table, info
+    return pd.DataFrame({"lat": grid_lat[keep], "lon": grid_lon[keep], "tmax_c": hot[keep], "tmax_normal_c": normal[keep], "tmax_anomaly_c": (hot - normal)[keep], "prcp_mm": total[keep], "prcp_normal_mm": clim[keep] * len(window), "prcp_percent": 100 * total[keep] / (clim[keep] * len(window))})
+
+
+def climate_grids(frame):
+    info = grid_info(frame)
+    if not config.REL_GRIDS_PATH.exists():
+        return original_grids(info), info
+    kept = json.loads(config.REL_CHECKS_PATH.read_text(encoding="utf-8"))["grids"]
+    if any(kept[name] != info[name] for name in ("hottest_day", "driest_summer", "window")):
+        raise ValueError("the stored grids belong to other days")
+    return pd.read_csv(config.REL_GRIDS_PATH, float_precision="round_trip"), info
 
 
 def load_rain_normal():
@@ -478,9 +497,28 @@ def installed(units, year):
     return units[(units["start"] <= last) & (units["end"].isna() | (units["end"] > last))]
 
 
+def in_operating_area(units):
+    return units["area"].eq(OPERATING_AREA).fillna(False).astype(bool)
+
+
+def without_area(units):
+    return (units["area"].isna() & (units["state"] == "CA")).fillna(False).astype(bool)
+
+
+def original_fleet():
+    units = classify_fleet(read_fleet())
+    return units[in_operating_area(units) | without_area(units)]
+
+
+def load_fleet():
+    if not config.REL_FLEET_PATH.exists():
+        return original_fleet()
+    return pd.read_csv(config.REL_FLEET_PATH, dtype={"generator_id": str}, float_precision="round_trip")
+
+
 def fleet_numbers(units):
-    area = units[units["area"] == OPERATING_AREA]
-    orphan = units[units["area"].isna() & (units["state"] == "CA")]
+    area = units[in_operating_area(units)]
+    orphan = units[without_area(units)]
     plants, totals = [], []
     for year in config.P1_FLEET_YEARS:
         now, lost = installed(area, year), installed(orphan, year)
@@ -515,7 +553,7 @@ def run(frame, levels, draws=config.R1_BOOTSTRAP_DRAWS, progress=lambda message:
     info["days_without_24_hours"] = [d.date().isoformat() for d in frame.index.difference(rows.index)]
     tables["n8_evening_check"] = evening_check(tables["n8_hours"], rows, frame, levels)
     progress("N6 to N8 done")
-    tables["n9_fleet"], tables["n9_fleet_totals"], tables["n9_no_area"] = fleet_numbers(classify_fleet(read_fleet()))
+    tables["n9_fleet"], tables["n9_fleet_totals"], tables["n9_no_area"] = fleet_numbers(load_fleet())
     progress("N9 done")
     tables["f1_day_means"] = day_means(frame, hours)
     tables["f2_lines"] = fitted_lines(frame, levels)
