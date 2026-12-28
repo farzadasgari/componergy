@@ -83,6 +83,7 @@ INDICES_LOG = OUT_LOGS / "s2_indices.json"
 CAISO_ALIGNMENT_PATH = OUT_TABLES / "caiso_alignment_periods.csv"
 OUTCOMES_DAILY_PATH = DATA_PROCESSED / "outcomes_daily.csv"
 CONTROLS_DAILY_PATH = DATA_PROCESSED / "controls_daily.csv"
+GAS_PRICE_PATH = DATA_PROCESSED / "henry_hub_daily.csv"
 OUTCOMES_EARLY_PATH = DATA_PROCESSED / "outcomes_early_daily.csv"
 OUTCOMES_COVERAGE_PATH = OUT_TABLES / "s1h_outcomes_coverage.csv"
 OUTCOMES_LOG = OUT_LOGS / "s1h_outcomes.json"
@@ -328,6 +329,16 @@ F1_FIGURE_NAMES = (*F1_MAIN_NAMES, *F1_SUPPLEMENT_NAMES)
 F1_FIGURE_PATHS = {name: {kind: F1_FIGURE_DIR / f"{name}.{kind}" for kind in ("pdf", "png")} for name in F1_FIGURE_NAMES}
 F1_MONTHLY_PATHS = {name: DATA_PROCESSED / f"f1_monthly_{name}.csv" for name in ("cells", "mix", "regions")}
 MONTHLY_FIGURES_DIR = REPO_ROOT / "figures"
+
+REL_VERSION = "2.0.0"
+REL_OUTLINE_PATH = DATA_PROCESSED / "rel_state_outline.geojson"
+REL_REGIONS_PATH = DATA_PROCESSED / "rel_climate_regions.geojson"
+REL_FLEET_PATH = DATA_PROCESSED / "rel_fleet_units.csv"
+REL_GRIDS_PATH = DATA_PROCESSED / "rel_climate_grids.csv"
+REL_CHECKS_PATH = DATA_PROCESSED / "rel_checks.json"
+REL_SMALL_PATHS = (REL_OUTLINE_PATH, REL_REGIONS_PATH, REL_FLEET_PATH, REL_GRIDS_PATH, REL_CHECKS_PATH)
+REL_README_SOURCE = DOCS_DAILY / "data_package_readme.md"
+REL_ZIP_PATH = OUTPUTS_DAILY / "release" / f"componergy_data_v{REL_VERSION}.zip"
 
 EIA930_DEMAND_START = "2015-07-01"
 EIA930_SOURCE_START = "2018-07-01"
